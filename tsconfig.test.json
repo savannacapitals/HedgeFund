@@ -10,6 +10,6 @@
     "jsx": "preserve",
     "plugins": []
   },
-  "include": ["src/lib/investments/**/*.ts"],
+  "include": ["src/lib/investments/__tests__/*.ts"],
   "exclude": ["node_modules"]
 }

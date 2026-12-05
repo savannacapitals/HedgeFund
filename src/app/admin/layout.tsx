@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getStaffAccess } from "@/lib/auth/staff";
 import { ADMIN_AREA_ROLES } from "@/lib/auth/roles";
 import AdminShell from "@/components/admin/AdminShell";
+import { hasAnyInvestmentRole } from "@/lib/investments/permissions/server";
 
 export const metadata: Metadata = {
     robots: { index: false, follow: false },
@@ -17,7 +18,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         redirect("/login");
     }
 
-    if (access.status === "forbidden") {
+    // Investment staff hold roles in a separate system (see src/lib/investments/permissions). They may enter
+    // /admin, but every other section keeps its own server-side guard, so this grants nothing else.
+    const investmentStaff = await hasAnyInvestmentRole();
+
+    if (access.status === "forbidden" && !investmentStaff) {
         return (
             <div className="min-h-screen bg-terminal-bg text-terminal-text px-6 py-24 max-w-xl mx-auto text-center">
                 <h1 className="text-2xl font-bold mb-2">No access</h1>
@@ -28,5 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         );
     }
 
-    return <AdminShell role={access.role}>{children}</AdminShell>;
+    return <AdminShell role={access.role} showInvestments={investmentStaff}>
+            {children}
+        </AdminShell>;
 }

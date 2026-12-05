@@ -17,18 +17,22 @@ const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
 
 type AdminShellProps = {
     role?: string;
+    /** True when the person holds an investment role (separate from profiles.role). */
+    showInvestments?: boolean;
     children: ReactNode;
     title?: string;
     subtitle?: string;
     actions?: ReactNode;
 };
 
-export default function AdminShell({ role, children, title, subtitle, actions }: AdminShellProps) {
+export default function AdminShell({ role, showInvestments, children, title, subtitle, actions }: AdminShellProps) {
     const navItems: ShellNavItem[] = ALL_ITEMS.filter((i) => canAccess(role, i.section)).map((i) => ({
         label: i.label,
         href: i.href,
         section: i.section,
     }));
+
+    if (showInvestments) navItems.push({ label: "Investments", href: "/admin/investments" });
 
     // Always offer a way back to the member experience and the public site.
     navItems.push({ label: "Member Dashboard", href: "/dashboard" });
