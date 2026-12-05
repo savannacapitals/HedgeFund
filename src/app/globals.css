@@ -2079,3 +2079,34 @@ a.aio-card:hover, .aio-card.hover:hover { border-color: rgb(var(--sc-green-rgb) 
     .institutional-closing-inner { padding-top: 75px; padding-bottom: 78px; }
     .institutional-closing h2 { font-size: 43px; }
 }
+
+/* Investments: the main navigation gained a sixth item, so tighten it between the mobile
+ * breakpoint (900px) and wide desktop, and keep header labels on one line. */
+.desktop-nav a,
+.sign-in-link {
+    white-space: nowrap;
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+    .desktop-nav {
+        gap: 14px;
+        margin-left: 20px;
+    }
+    .desktop-nav a {
+        font-size: 12.5px;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 980px) {
+    .desktop-nav {
+        gap: 9px;
+        margin-left: 10px;
+    }
+    .desktop-nav a {
+        font-size: 12px;
+    }
+    .header-actions,
+    .header-auth {
+        gap: 8px;
+    }
+}

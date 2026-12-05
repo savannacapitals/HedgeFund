@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "node_modules/.cache/savanna-tests",
+    "rootDir": "src/lib/investments",
+    "jsx": "preserve",
+    "plugins": []
+  },
+  "include": ["src/lib/investments/**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -1,30 +1,41 @@
-# Savanna Capitals — Phase 0: Repository Audit
+# Savanna Capitals — Phase 1: Public Investment Experience
 
-**Phase completed:** Phase 0 — Repository Audit & Implementation Planning
-**Code changes in this phase:** None. Per the delivery protocol, Phase 0 produces audit documentation only.
+Adds the public `/investments` section for the **proposed** Savanna Strategic Opportunities Fund, a receive-only investor enquiry form with its API and database table, and the navigation/footer links. Nothing here accepts investments, deposits or commitments, and no fund data is shown (none exists).
 
-## What's in this ZIP
+## Contents
 
 ```
-PHASE_README.md                                  — this file
-CHANGELOG.md                                      — what changed (docs only)
-TEST_REPORT.md                                    — baseline TypeScript/lint/build results
-docs/audit/00_REPOSITORY_AUDIT.md                 — architecture, routing, auth, data, findings
-docs/audit/01_IMPLEMENTATION_SEQUENCE.md           — phase-by-phase plan, Phase 0 → 5
-docs/audit/02_DATABASE_ARCHITECTURE_PROPOSAL.md    — new tables, migration numbering, FX/NAV/ledger design
-docs/audit/03_SECURITY_AND_PERMISSIONS_ARCHITECTURE.md — roles, RLS strategy, maker-checker, audit log
-docs/audit/04_PHASE_1_SPEC.md                     — detailed spec for the next phase (Public Investment Experience)
+src/app/(public)/investments/          layout, overview (10 sections), approach, strategies, strategies/[slug], risk, investor-relations
+src/app/api/investments/enquiries/     POST route (server-side validation, throttling, service-role insert)
+src/components/investments/            ProposedBadge, SectionHeader, KeyTerms, StrategyCard, EnquiryForm, Disclosures, ...
+src/lib/investments/                   content.ts (all public copy), api.ts, validation/investmentSchemas.ts, __tests__/
+supabase/migrations/00018_investor_enquiries.sql
+scripts/run-tests.cjs, tsconfig.test.json     dependency-free test runner
+MODIFIED: src/lib/nav.ts, src/components/SiteFooter.tsx, src/app/globals.css (append only), package.json (adds "test")
+docs/audit/phase0/                     your Phase 0 README/CHANGELOG/TEST_REPORT, preserved (see warning)
+PHASE_README.md, CHANGELOG.md, TEST_REPORT.md   (Phase 1 versions)
 ```
 
-## How to use this
+## ⚠ Before extracting
+Extracting overwrites the root `PHASE_README.md`, `CHANGELOG.md` and `TEST_REPORT.md` from Phase 0. Copies are kept in `docs/audit/phase0/`.
 
-1. Extract into your project root (or just read the docs — there's nothing to merge into `src/` yet).
-2. Read `docs/audit/00_REPOSITORY_AUDIT.md` first — it has one finding you should act on **before** anything else (see "Immediate action required" at the top).
-3. Review the proposed sequence and database/security architecture.
-4. Tell me to proceed, request changes to the plan, or ask questions — then Phase 1 starts from exactly this audited state.
+## Installation
+1. Extract into the project root, allowing merge/overwrite.
+2. **Apply the migration** (not applied automatically): `supabase db push`, or paste `supabase/migrations/00018_investor_enquiries.sql` into the Supabase SQL editor. It is additive only; it creates one table, one trigger function and indexes, and changes nothing existing.
+3. **Environment:** the enquiry API uses `SUPABASE_SERVICE_ROLE_KEY`, which your app already uses (server only). Optional new variable: `ENQUIRY_HASH_SALT` (any random string) to salt the hashed address used for throttling. Optionally set `NEXT_PUBLIC_CONTACT_EMAIL` so the form shows a fallback address on error.
+4. `npm install` (no new dependencies), then `npm test`, `npx tsc --noEmit`, `npm run build`.
+5. Smoke test: open `/investments`, submit the form, confirm a row with status `received` in `public.investor_enquiries`.
 
-## Installation instructions
+## Design decisions to review
+- **Enquiries have no anon/authenticated RLS policy at all.** The Phase 0 sketch allowed direct anonymous inserts; I tightened this so every submission passes through the server route (validation, secret screening, honeypot, throttling: 3 per email per day, 5 per hashed address per hour). Staff read/update policies come in Phase 2.
+- **All copy is in `src/lib/investments/content.ts`** and guarded by tests (no percentages, amounts, authorisation claims). Undecided terms (minimum, fees, domicile, term) display "To be confirmed in final documentation"; regulatory authorisation shows "Not obtained".
+- Strategies are typed static content for now; Phase 3 can move them to configurable DB records.
+- The enquiry status enum already lists all seven workflow values; Phase 1 only writes `received`.
 
-There is no application code in this ZIP, so there is nothing to `npm install` or migrate. Just extract and read.
+## Known limitations
+- No photography: I have no licensed images, and did not fabricate any. Add your own under `public/` when available.
+- Disclosure wording is drafted from your TERMS.md/PRIVACY.md language and the brief; **have counsel review it**. PRIVACY.md still has `[REPLACE]` placeholders and there is no site-wide privacy page to link from the form.
+- No `next lint` config exists in the repo (unchanged from Phase 0); see TEST_REPORT.
+- The pre-existing secret exposure in `docs/manual-payments.env.example` flagged in Phase 0 is still unfixed (outside this phase). Please rotate `POCHI_WEBHOOK_SECRET`.
 
-## Ready for extraction: Yes — documentation only, no risk of overwriting application files.
+**Ready for extraction: Yes.** STOP: awaiting your approval before Phase 2.

@@ -6,6 +6,8 @@ const columns = [
         title: "Platform",
         links: [
             { href: "/#platform", label: "How it works" },
+            { href: "/investments", label: "Investments (proposed)" },
+            { href: "/investments/investor-relations", label: "Investor enquiries" },
             { href: "/research", label: "Research library" },
             { href: "/academy", label: "Savanna Academy" },
             { href: "/ai-opportunities", label: "AI Opportunities" },
@@ -57,7 +59,7 @@ export default function SiteFooter() {
             </div>
             <div className="footer-bottom">
                 <span>© {year} Savanna Capitals. All rights reserved.</span>
-                <span>Research and education platform. Not investment advice.</span>
+                <span>Research and education platform. Not investment advice. Proposed fund: not an offer, not authorised.</span>
             </div>
         </footer>
     );

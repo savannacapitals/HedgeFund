@@ -2,6 +2,7 @@ export type NavItem = { label: string; href: string; highlight?: boolean };
 
 export const MAIN_NAV: NavItem[] = [
     { label: "Platform", href: "/#platform" },
+    { label: "Investments", href: "/investments" },
     { label: "Research", href: "/research" },
     { label: "Academy", href: "/academy" },
     { label: "AI Opportunities", href: "/ai-opportunities", highlight: true },

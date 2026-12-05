@@ -1,18 +1,21 @@
-# Changelog — Phase 0
+# Changelog — Phase 1
 
 ## Added
-- `docs/audit/00_REPOSITORY_AUDIT.md`
-- `docs/audit/01_IMPLEMENTATION_SEQUENCE.md`
-- `docs/audit/02_DATABASE_ARCHITECTURE_PROPOSAL.md`
-- `docs/audit/03_SECURITY_AND_PERMISSIONS_ARCHITECTURE.md`
-- `docs/audit/04_PHASE_1_SPEC.md`
-- `PHASE_README.md`, `TEST_REPORT.md` (this ZIP's own docs)
+- `supabase/migrations/00018_investor_enquiries.sql`
+- `src/app/(public)/investments/{layout,page}.tsx`, `approach/page.tsx`, `strategies/page.tsx`, `strategies/[slug]/page.tsx`, `risk/page.tsx`, `investor-relations/page.tsx`
+- `src/app/api/investments/enquiries/route.ts`
+- `src/components/investments/{Disclosures,EnquiryForm,InvestmentsSubnav,KeyTerms,ProposedBadge,ResearchIntegration,SectionHeader,StrategyCard}.tsx`
+- `src/lib/investments/{content.ts,api.ts}`, `src/lib/investments/validation/investmentSchemas.ts`
+- `src/lib/investments/__tests__/{enquiry,content}.test.ts`
+- `scripts/run-tests.cjs`, `tsconfig.test.json`
+- `docs/audit/phase0/*` (preserved Phase 0 docs)
 
-## Modified
-- None. No application source, config, or migration files were touched.
+## Modified (complete files included)
+- `src/lib/nav.ts`: adds "Investments" to MAIN_NAV.
+- `src/components/SiteFooter.tsx`: two links in Platform column; bottom line now notes the proposed fund is not an offer.
+- `src/app/globals.css`: append-only; header spacing between 901px and 1200px so the sixth nav item fits, nowrap on header labels.
+- `package.json`: adds `"test"` script only.
+- `PHASE_README.md`, `CHANGELOG.md`, `TEST_REPORT.md`: replaced with Phase 1 versions.
 
-## Deleted
-- None.
-
-## Database migrations included
-- None. First new migration (`00018_investment_foundation.sql`) ships with Phase 1/3 as scoped in `01_IMPLEMENTATION_SEQUENCE.md`.
+## Deleted / renamed
+None.
