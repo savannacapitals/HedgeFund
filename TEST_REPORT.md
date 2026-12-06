@@ -1,28 +1,25 @@
-# Test Report — Phase 3
+# Test Report — Phase 4
 
 | Check | Result | Notes |
 |---|---|---|
 | `npx tsc --noEmit` | Pass | 0 errors |
-| `npm test` | Pass, 42/42 | 28 from Phases 1-2 plus 14 new: exact decimal maths, rounding modes, FX selection/translation, revaluation sign convention, journal preview, unit truncation, shared vectors, permission drift guard now covers 00023, Phase 3 separation of duties |
-| Database tests (`scripts/db-tests/phase3.mjs`) | Pass, 174/174 | Real migrations 00018-00025 on PGlite with Supabase-style roles |
-| Database tests (`scripts/db-tests/phase2.mjs`) | Pass, 74/74 | Regression: unchanged |
-| ESLint (new/changed files) | Pass | Temporary `next/core-web-vitals` config, not shipped. 0 warnings/errors |
-| `next build` | Pass | **Caveat:** Google Fonts are blocked in my sandbox, so Next's font mocking was used. Please run the build on your machine. |
-| Runtime / UI | N/A | No pages or routes were added in this phase |
-| Real Supabase | Not run | See PHASE_README, known limitations |
+| `npm test` | Pass, 53/53 | 42 from Phases 1-3 plus 11 new: holding valuation, single-step rounding, NAV and NAV per unit, truncation, holding value, period return (zero/negative), chain-linking, simple gain, Phase 4 separation of duties; drift guard covers 00026 |
+| Database tests (`scripts/db-tests/phase4.mjs`) | Pass, 113/113 | Real migrations 00018-00027 on PGlite with Supabase-style roles |
+| Database tests (`phase3.mjs`, `phase2.mjs`) | Pass, 174/174 and 74/74 | Regression: unchanged |
+| ESLint (new/changed files) | Pass | Temporary `next/core-web-vitals` config, not shipped |
+| `next build` | Pass | **Caveat:** Google Fonts are blocked in my sandbox (mocked). Please run the build on your machine. |
+| Runtime / UI | N/A | No pages or routes in this phase |
+| Real Supabase | Not run | See PHASE_README |
 
 ## Database test coverage (all simulated data)
-- **Reference data / funds:** currencies seeded and permission-gated; a new fund is always `proposed`; funds cannot be activated or inserted by clients; one open functional-currency row per fund; inception date bounded; `operational` data refused while not active.
-- **FX:** new rate is a draft; creator cannot approve; unapproved rates never returned; rows cannot be edited or deleted; a correction is version 2 and wins; rejection needs a reason; same-pair and zero rates refused; conflicting approved sources are refused until a source is named; max-age window; direct pairs only (no inversion).
-- **Ledger:** server-side translation (100.00 x 130.0 = 13,000.00), round-half-away (129.555 -> 129.56); JSON numbers refused; too many decimals refused; zero/negative refused; single-line and unbalanced journals refused, including a direct UPDATE that tries to post one; missing, unapproved, wrong-pair, stale, future-dated FX rates refused; posting outside the period refused; operational refused for a proposed fund; duplicate reference refused.
-- **Maker-checker:** preparer cannot post; an editor cannot post; a third person can; operations/auditor cannot post or create.
-- **Immutability:** posted journal and lines cannot be updated, deleted, truncated or extended; discarded and reversed entries are final; reversal mirrors lines with sides swapped, is not editable, can occur once, and marks the original reversed; trial balance debits equal credits and reversed USD cash nets to zero.
-- **Periods / currency:** overlapping periods refused; period cannot close with drafts; closed period refuses new drafts; functional currency change blocked once journals exist, allowed (with history) when none exist.
-- **Commitments to units:** unverified or ineligible investor refused at every step; float-style and over-precise amounts refused; commitment self-approval refused; calls cannot exceed commitment; receipt must match call currency and investor; card/account-number-like reference refused; future date refused; unconfirmed receipt cannot back a subscription; receipt self-confirmation refused; receipts immutable; subscription cannot exceed receipt; one live subscription per receipt; units cannot be issued before approval, by the preparer, or by an unauthorised role; an investor who becomes ineligible blocks issuance; 400,000 / 100 = 4,000 units; 100 / 3 = 33.333333 (truncated); no double issuance; register append-only (UPDATE/DELETE/TRUNCATE) and not writable by clients; integrity check passes, and detects tampering.
-- **TS vs Postgres:** the same 15 vectors are asserted in TypeScript and against SQL `round()`/`trunc()`. (Two of my hand-written expected values were wrong; an independent Python `Decimal` check caught them before they were committed.)
-- **Audit & access:** every action above writes an audit row (journal posting records the approver); audit log still immutable; `anon` cannot read any new table; authenticated cannot insert into funds or journals directly; internal helper functions are not callable by clients.
+- **End-to-end:** ledger journals + 4,000 units issued via the Phase 3 chain -> instruments -> holdings -> three-person valuation -> NAV -> publish -> performance -> investor valuation.
+- **Holdings:** permission gates; future date and float-style quantity refused; recorder cannot approve (including an administrator); rejection needs a reason; unapproved holding cannot be priced; approved holding final and undeletable; second approved quantity for a date refused.
+- **Valuation:** JSON-number, stale, future-dated, missing-source, missing/wrong-date FX, unknown and duplicate lines refused; quantity from the holding and value = qty x price x rate (1,000 x 10.00 x 130 = 1,300,000.00); one live valuation per fund/date; preparer and editor cannot review; unpriced holding fails review; reviewed lines frozen; reviewer/operations cannot approve; rejection needs a reason; table constraint forces the approver to differ from the reviewer; approved valuation final.
+- **NAV:** needs an approved valuation; blocked by draft journals; excluded account kept out of assets; NAV = 1,050,000 + 1,402,500 - 50,000 = 2,402,500; 4,000 units -> 600.625000 per unit; duplicate date refused; draft is a frozen snapshot; arithmetic is a table constraint; computer, valuation approver and unauthorised roles cannot publish; third person publishes; published NAV immutable, undeletable, untruncatable; double publish refused; publisher cannot supersede; valuation cannot be superseded while used; supersede then recompute flow.
+- **Performance:** series in date order; return 620.125/600.625 - 1 = 0.03246618; no interpolation; inverted range refused; draft NAV never in the series.
+- **Investor reporting:** holding value 4,000 x 620.125 = 2,480,500.00, invested 400,000, simple gain 2,080,500; latest NAV on or before the date; empty result for no units; simulated data invisible to investors; investors cannot read staff tables or call staff functions; cannot value another investor's holding; with operational data (fixture) an investor sees only their own interests, register and held-fund NAV; an unverified investor sees nothing; operational valuations refused for a non-active fund.
+- **TS vs Postgres:** shared vectors (6 valuation, 4 NAV, 4 holding value, 5 period return) asserted in both. Expected values were generated independently with Python `Decimal`.
+- **Audit and access:** each action writes an audit row (NAV publication records the publisher); `anon` cannot read any new table or call reporting functions; no direct DML for authenticated; internal builders not callable by clients. Two real defects were found by these tests during development and fixed before delivery (an ambiguous column in `investor_holding_valuation`; a test using an unpriced holding).
 
 ## Known limitations of this verification
-- Concurrent transactions were not run (single-connection PGlite).
-- Not applied to a real Supabase project.
-- Fonts mocked for the build.
+- Concurrent transactions not run (single-connection PGlite). Not applied to a real Supabase project. Fonts mocked for the build.

@@ -1,22 +1,234 @@
 {
   "_note": "Shared by the TypeScript unit tests and scripts/db-tests/phase3.mjs, so the TS maths and PostgreSQL are held to the same answers. All values are simulated.",
   "translate": [
-    { "amount": "100.00", "rate": "130.0", "minor": 2, "expected": "13000.00" },
-    { "amount": "1.00", "rate": "129.555", "minor": 2, "expected": "129.56" },
-    { "amount": "1.00", "rate": "129.554", "minor": 2, "expected": "129.55" },
-    { "amount": "0.01", "rate": "129.5", "minor": 2, "expected": "1.30" },
-    { "amount": "333.33", "rate": "0.0076923077", "minor": 2, "expected": "2.56" },
-    { "amount": "1000000.00", "rate": "129.4999999999", "minor": 2, "expected": "129500000.00" },
-    { "amount": "5.00", "rate": "0.1", "minor": 0, "expected": "1" },
-    { "amount": "5.00", "rate": "0.1", "minor": 2, "expected": "0.50" },
-    { "amount": "2.50", "rate": "1.0", "minor": 0, "expected": "3" }
+    {
+      "amount": "100.00",
+      "rate": "130.0",
+      "minor": 2,
+      "expected": "13000.00"
+    },
+    {
+      "amount": "1.00",
+      "rate": "129.555",
+      "minor": 2,
+      "expected": "129.56"
+    },
+    {
+      "amount": "1.00",
+      "rate": "129.554",
+      "minor": 2,
+      "expected": "129.55"
+    },
+    {
+      "amount": "0.01",
+      "rate": "129.5",
+      "minor": 2,
+      "expected": "1.30"
+    },
+    {
+      "amount": "333.33",
+      "rate": "0.0076923077",
+      "minor": 2,
+      "expected": "2.56"
+    },
+    {
+      "amount": "1000000.00",
+      "rate": "129.4999999999",
+      "minor": 2,
+      "expected": "129500000.00"
+    },
+    {
+      "amount": "5.00",
+      "rate": "0.1",
+      "minor": 0,
+      "expected": "1"
+    },
+    {
+      "amount": "5.00",
+      "rate": "0.1",
+      "minor": 2,
+      "expected": "0.50"
+    },
+    {
+      "amount": "2.50",
+      "rate": "1.0",
+      "minor": 0,
+      "expected": "3"
+    }
   ],
   "units": [
-    { "amount": "400000.00", "price": "100.000000", "expected": "4000.000000" },
-    { "amount": "100.00", "price": "3.000000", "expected": "33.333333" },
-    { "amount": "100.00", "price": "7.000000", "expected": "14.285714" },
-    { "amount": "0.01", "price": "100.000000", "expected": "0.000100" },
-    { "amount": "1.00", "price": "3000000.000000", "expected": "0.000000" },
-    { "amount": "999999999999.99", "price": "1.234567", "expected": "810000591300.423549" }
+    {
+      "amount": "400000.00",
+      "price": "100.000000",
+      "expected": "4000.000000"
+    },
+    {
+      "amount": "100.00",
+      "price": "3.000000",
+      "expected": "33.333333"
+    },
+    {
+      "amount": "100.00",
+      "price": "7.000000",
+      "expected": "14.285714"
+    },
+    {
+      "amount": "0.01",
+      "price": "100.000000",
+      "expected": "0.000100"
+    },
+    {
+      "amount": "1.00",
+      "price": "3000000.000000",
+      "expected": "0.000000"
+    },
+    {
+      "amount": "999999999999.99",
+      "price": "1.234567",
+      "expected": "810000591300.423549"
+    }
+  ],
+  "valuation": [
+    {
+      "quantity": "1000",
+      "price": "10.00",
+      "rate": "130",
+      "originalMinor": 2,
+      "functionalMinor": 2,
+      "expectedOriginal": "10000.00",
+      "expectedFunctional": "1300000.00"
+    },
+    {
+      "quantity": "5000",
+      "price": "20.5",
+      "rate": "1",
+      "originalMinor": 2,
+      "functionalMinor": 2,
+      "expectedOriginal": "102500.00",
+      "expectedFunctional": "102500.00"
+    },
+    {
+      "quantity": "333.333333",
+      "price": "1.23456789",
+      "rate": "131.5",
+      "originalMinor": 2,
+      "functionalMinor": 2,
+      "expectedOriginal": "411.52",
+      "expectedFunctional": "54115.23"
+    },
+    {
+      "quantity": "0.5",
+      "price": "0.00000001",
+      "rate": "1",
+      "originalMinor": 2,
+      "functionalMinor": 2,
+      "expectedOriginal": "0.00",
+      "expectedFunctional": "0.00"
+    },
+    {
+      "quantity": "1",
+      "price": "0.005",
+      "rate": "129.5",
+      "originalMinor": 2,
+      "functionalMinor": 0,
+      "expectedOriginal": "0.01",
+      "expectedFunctional": "1"
+    },
+    {
+      "quantity": "12345.678901",
+      "price": "99.99999999",
+      "rate": "0.0076923077",
+      "originalMinor": 4,
+      "functionalMinor": 2,
+      "expectedOriginal": "1234567.8900",
+      "expectedFunctional": "9496.68"
+    }
+  ],
+  "nav": [
+    {
+      "ledgerAssets": "1050000.00",
+      "investments": "1402500.00",
+      "liabilities": "50000.00",
+      "units": "4000.000000",
+      "expectedNav": "2402500.00",
+      "expectedPerUnit": "600.625000"
+    },
+    {
+      "ledgerAssets": "0.00",
+      "investments": "100.00",
+      "liabilities": "0.00",
+      "units": "0.000000",
+      "expectedNav": "100.00",
+      "expectedPerUnit": null
+    },
+    {
+      "ledgerAssets": "1000.00",
+      "investments": "0.00",
+      "liabilities": "2500.00",
+      "units": "300.000000",
+      "expectedNav": "-1500.00",
+      "expectedPerUnit": "-5.000000"
+    },
+    {
+      "ledgerAssets": "10.00",
+      "investments": "0.00",
+      "liabilities": "0.01",
+      "units": "3.000000",
+      "expectedNav": "9.99",
+      "expectedPerUnit": "3.330000"
+    }
+  ],
+  "holdingValue": [
+    {
+      "units": "4000",
+      "navPerUnit": "620.125",
+      "minor": 2,
+      "expected": "2480500.00"
+    },
+    {
+      "units": "33.333333",
+      "navPerUnit": "0.999999",
+      "minor": 2,
+      "expected": "33.33"
+    },
+    {
+      "units": "1.5",
+      "navPerUnit": "1",
+      "minor": 0,
+      "expected": "2"
+    },
+    {
+      "units": "0.000001",
+      "navPerUnit": "1000000.000000",
+      "minor": 2,
+      "expected": "1.00"
+    }
+  ],
+  "periodReturn": [
+    {
+      "start": "600.625",
+      "end": "620.125",
+      "expected": "0.03246618"
+    },
+    {
+      "start": "100",
+      "end": "100",
+      "expected": "0.00000000"
+    },
+    {
+      "start": "100",
+      "end": "90.123456",
+      "expected": "-0.09876544"
+    },
+    {
+      "start": "1.000000",
+      "end": "1.000001",
+      "expected": "0.00000100"
+    },
+    {
+      "start": "3",
+      "end": "2",
+      "expected": "-0.33333333"
+    }
   ]
 }

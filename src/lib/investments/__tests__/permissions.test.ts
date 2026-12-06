@@ -66,7 +66,23 @@ test("Phase 3 separation of duties is built into the matrix", () => {
     // Compliance approves but cannot create or post anything.
     for (const p of ["commitments:create", "journals:create", "journals:post", "fx_rates:create", "subscriptions:issue", "capital_receipts:record"]) assert.ok(!has("compliance_officer", p), p);
     // Portfolio managers and analysts see reference data only.
-    for (const r of ["portfolio_manager", "investment_analyst"] as const) for (const p of PERMISSION_MATRIX[r]) assert.match(p, /:read$/);
+    for (const r of ["portfolio_manager", "investment_analyst"] as const) for (const p of PERMISSION_MATRIX[r].filter((x) => !/^(portfolio|valuations|nav):/.test(x))) assert.match(p, /:read$/);   // Phase 4 resources are covered by their own test
     // Auditor is read-only everywhere.
     for (const p of PERMISSION_MATRIX.auditor) assert.match(p, /:read$/);
+});
+
+test("Phase 4 separation of duties is built into the matrix", () => {
+    const has = (r: keyof typeof PERMISSION_MATRIX, p: string) => PERMISSION_MATRIX[r].includes(p);
+    // Preparing, reviewing and approving a valuation sit with different roles (and the database requires three people).
+    assert.ok(has("portfolio_manager", "valuations:create") && !has("portfolio_manager", "valuations:review") && !has("portfolio_manager", "valuations:approve"));
+    assert.ok(has("fund_accountant", "valuations:review") && !has("fund_accountant", "valuations:create") && !has("fund_accountant", "valuations:approve"));
+    assert.ok(has("compliance_officer", "valuations:approve") && !has("compliance_officer", "valuations:create") && !has("compliance_officer", "valuations:review"));
+    // The accountant who computes NAV cannot publish it; the publisher cannot compute it.
+    assert.ok(has("fund_accountant", "nav:create") && !has("fund_accountant", "nav:publish"));
+    assert.ok(has("compliance_officer", "nav:publish") && !has("compliance_officer", "nav:create"));
+    // Holdings are recorded by portfolio managers and approved by someone else.
+    assert.ok(has("portfolio_manager", "portfolio:record") && !has("portfolio_manager", "portfolio:approve"));
+    assert.ok(has("compliance_officer", "portfolio:approve") && !has("compliance_officer", "portfolio:record"));
+    // Read-only roles stay read-only for the new resources.
+    for (const r of ["auditor", "investment_analyst", "operations_officer"] as const) for (const p of PERMISSION_MATRIX[r].filter((x) => /^(portfolio|valuations|nav):/.test(x))) assert.match(p, /:read$/, `${r} ${p}`);
 });
