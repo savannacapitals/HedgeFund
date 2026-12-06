@@ -62,7 +62,7 @@ export default function MemberDashboardLayout({ children }: { children: ReactNod
         "/journal": "Journal",
         "/investor": "Investor Workspace",
     };
-    const title = titleMap[pathname] || "Workspace";
+    const title = titleMap[pathname] || (pathname.startsWith("/investor") ? "Investor Workspace" : "Workspace");
 
     if (!ready) {
         return (

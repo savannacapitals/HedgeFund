@@ -8,8 +8,7 @@ import { overviewCounts } from "@/lib/investments/services/investorService";
 export const dynamic = "force-dynamic";
 
 const LATER = [
-    ["Funds", "Phase 3"], ["Commitments", "Phase 3"], ["Subscriptions", "Phase 3"], ["Accounting", "Phase 3"],
-    ["Portfolio", "Phase 4"], ["Valuations and NAV", "Phase 4"], ["Risk", "Phase 4"], ["Reporting", "Phase 4"],
+    ["Risk", "Later"], ["Compliance workflows", "Later"], ["Fund activation", "Separate approval"], ["Investor-uploaded documents", "Later"],
 ];
 
 export default async function InvestmentsOverview() {
@@ -44,7 +43,7 @@ export default async function InvestmentsOverview() {
 
             <Card>
                 <h3 className="text-sm font-semibold text-terminal-text">Not yet available</h3>
-                <p className="mt-1 text-xs text-terminal-muted">These modules are planned for later phases. No investor money, units, valuations or NAV exist in the system.</p>
+                <p className="mt-1 text-xs text-terminal-muted">These are not built yet. Funds, accounting, capital, portfolio and valuation are now in the navigation above. The fund is proposed, so everything recorded there is simulated and is not shown to investors.</p>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {LATER.map(([name, phase]) => (
                         <li key={name} className="flex items-center justify-between rounded border border-dashed border-terminal-border px-3 py-2 text-xs text-terminal-muted">

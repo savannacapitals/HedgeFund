@@ -1,0 +1,87 @@
+import { createClient } from "@/lib/supabase/server";
+import { getInvestmentAccess } from "../permissions/server";
+import { can } from "../permissions/investmentPermissions";
+
+/**
+ * SERVER ONLY. Read side for the Phase 5 admin pages. Every query runs as the signed-in person, so row-level security
+ * (the permission table) decides what comes back. Money columns are selected with ::text so PostgREST never turns a
+ * numeric into a JSON float: the pages print the database's own digits.
+ */
+export type Row = Record<string, any>;
+export interface Loaded<T = Row[]> { data: T; error: boolean }
+
+async function read(table: string, cols: string, opts: { order?: [string, boolean]; limit?: number; eq?: Record<string, string> } = {}): Promise<Loaded> {
+    const supabase = await createClient();
+    let q: any = supabase.from(table).select(cols);
+    for (const [k, v] of Object.entries(opts.eq || {})) q = q.eq(k, v);
+    if (opts.order) q = q.order(opts.order[0], { ascending: opts.order[1] });
+    const { data, error } = await q.limit(opts.limit ?? 200);
+    return { data: (data as Row[]) || [], error: !!error };
+}
+
+export const listFunds = () => read("funds", "id, name, slug, status, fx_max_age_days, price_max_age_days, created_at", { order: ["created_at", true] });
+export const listFundSettings = () => read("fund_currency_settings", "fund_id, functional_currency, effective_from, effective_to", { order: ["effective_from", false] });
+export const listCurrencies = () => read("currencies", "code, name, minor_unit, is_active", { order: ["code", true] });
+export const listFxRates = () => read("fx_rates", "id, base_currency, quote_currency, rate::text, effective_date, source, rate_type, version, data_status, approval_status, created_by, approved_by", { order: ["effective_date", false] });
+export const listPeriods = (fund: string) => read("accounting_periods", "id, name, start_date, end_date, status", { eq: { fund_id: fund }, order: ["start_date", false] });
+export const listAccounts = (fund: string) => read("chart_of_accounts", "id, code, name, account_type, is_active, excluded_from_nav", { eq: { fund_id: fund }, order: ["code", true] });
+export const listJournals = (fund: string) => read("journal_entries", "id, transaction_reference, posting_date, status, data_status, description, created_by, approved_by, reversal_of", { eq: { fund_id: fund }, order: ["posting_date", false], limit: 100 });
+export const listCommitments = (fund: string) => read("investor_commitments", "id, investor_profile_id, currency, amount::text, status, data_status, created_by, created_at", { eq: { fund_id: fund }, order: ["created_at", false] });
+export const listCalls = (fund: string) => read("capital_calls", "id, commitment_id, currency, amount::text, due_date, status, created_by", { eq: { fund_id: fund }, order: ["created_at", false] });
+export const listReceipts = (fund: string) => read("capital_receipts", "id, investor_profile_id, capital_call_id, currency, amount::text, received_date, bank_reference, status, recorded_by", { eq: { fund_id: fund }, order: ["created_at", false] });
+export const listSubscriptions = (fund: string) => read("subscription_requests", "id, investor_profile_id, receipt_id, currency, amount::text, proposed_unit_price::text, pricing_basis, status, created_by, approved_by", { eq: { fund_id: fund }, order: ["created_at", false] });
+export const listRegister = (fund: string) => read("unit_register_entries", "id, investor_profile_id, units::text, unit_price::text, amount::text, currency, data_status, created_at", { eq: { fund_id: fund }, order: ["id", false] });
+export const listInstruments = (fund: string) => read("portfolio_instruments", "id, name, instrument_type, currency, identifier, is_active", { eq: { fund_id: fund }, order: ["name", true] });
+export const listHoldings = (fund: string) => read("portfolio_holdings", "id, instrument_id, as_of_date, quantity::text, status, data_status, note, created_by", { eq: { fund_id: fund }, order: ["as_of_date", false] });
+export const listBatches = (fund: string) => read("valuation_batches", "id, valuation_date, method, status, data_status, created_by, reviewed_by, approved_by", { eq: { fund_id: fund }, order: ["valuation_date", false] });
+export const listNav = (fund: string) => read("fund_nav_records", "id, valuation_date, valuation_batch_id, functional_currency, ledger_assets::text, excluded_assets::text, investments_value::text, total_liabilities::text, nav::text, units_outstanding::text, nav_per_unit::text, status, data_status, created_by, published_by", { eq: { fund_id: fund }, order: ["valuation_date", false] });
+
+export async function getJournal(id: string) {
+    const supabase = await createClient();
+    const [e, l] = await Promise.all([
+        supabase.from("journal_entries").select("id, fund_id, period_id, transaction_reference, posting_date, status, data_status, description, functional_currency, created_by, last_edited_by, approved_by, posted_at, reversal_of").eq("id", id).maybeSingle(),
+        supabase.from("journal_lines").select("line_no, account_id, debit::text, credit::text, original_currency, original_amount::text, fx_rate::text, functional_amount::text").eq("journal_entry_id", id).order("line_no"),
+    ]);
+    return { entry: (e.data as Row | null) || null, lines: ((l.data as Row[]) || []), error: !!(e.error || l.error) };
+}
+
+export async function getBatch(id: string) {
+    const supabase = await createClient();
+    const [b, l] = await Promise.all([
+        supabase.from("valuation_batches").select("id, fund_id, valuation_date, method, status, data_status, functional_currency, created_by, last_edited_by, reviewed_by, approved_by, decision_note").eq("id", id).maybeSingle(),
+        supabase.from("portfolio_valuations").select("instrument_id, quantity::text, unit_price::text, price_currency, price_source, price_date, fx_rate::text, value_original::text, value_functional::text").eq("batch_id", id),
+    ]);
+    return { batch: (b.data as Row | null) || null, lines: ((l.data as Row[]) || []), error: !!(b.error || l.error) };
+}
+
+/** Trial balance for display. The function returns numerics as JSON numbers, so very large values are for display only. */
+export async function trialBalance(fund: string, asOf: string): Promise<Loaded> {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("fund_trial_balance", { p_fund: fund, p_as_of: asOf });
+    return { data: (data as Row[]) || [], error: !!error };
+}
+export async function navSeries(fund: string, from: string, to: string, status: "simulated" | "operational"): Promise<Loaded> {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("fund_nav_series", { p_fund: fund, p_from: from, p_to: to, p_data_status: status });
+    return { data: (data as Row[]) || [], error: !!error };
+}
+
+/** id -> full name, for people the signed-in staff member is allowed to see (empty otherwise). */
+export async function investorNames(): Promise<Record<string, string>> {
+    const supabase = await createClient();
+    const { data } = await supabase.from("investor_profiles").select("id, full_name").limit(500);
+    return Object.fromEntries(((data as Row[]) || []).map((r) => [r.id, r.full_name]));
+}
+
+/** Shared page preamble: who is this, and may they see this resource? The layout has already handled anonymous users. */
+export async function pageAccess(resource: string, action = "read") {
+    const a = await getInvestmentAccess();
+    if (a.status !== "ok") return null;
+    return { access: a.access, userId: a.userId, allowed: can(a.access, resource as any, action) };
+}
+
+export function pickFund(funds: Row[], requested?: string | string[]): Row | null {
+    const id = Array.isArray(requested) ? requested[0] : requested;
+    return funds.find((f) => f.id === id) || funds[0] || null;
+}
+export const todayUtc = () => new Date().toISOString().slice(0, 10);

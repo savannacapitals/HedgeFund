@@ -1,0 +1,211 @@
+/**
+ * The ONLY actions the Phase 5 admin screens can perform. Each entry maps one form to exactly one database
+ * function. The route validates input shape and maps names; it contains NO business rules: permission checks,
+ * maker-checker, simulated-vs-operational, FX and rounding all happen inside the database function.
+ *
+ * Safety properties (all unit-tested, and checked against the migrations by a drift test):
+ *  - Only declared fields are read from the request. Anything else is ignored.
+ *  - `fixed` arguments are forced to null by the server, so a client can never choose `data_status` or a
+ *    source reference.
+ *  - Money, rates, prices and quantities stay STRINGS end to end. Numbers are rejected.
+ *  - No action activates a fund. None exists.
+ */
+export type FieldKind = "uuid" | "text" | "date" | "amount" | "rate" | "bool" | "int" | "enum" | "journal_lines" | "valuation_lines";
+export interface Field {
+    name: string;            // key in the request body
+    param: string;           // database function parameter
+    kind: FieldKind;
+    label: string;
+    required?: boolean;
+    max?: number;            // text length, or int maximum
+    min?: number;            // int minimum
+    options?: readonly string[];
+    help?: string;
+    multiline?: boolean;
+}
+export interface ActionSpec {
+    rpc: string;
+    permission: readonly [string, string];
+    label: string;
+    success: string;
+    fields: readonly Field[];
+    fixed?: Readonly<Record<string, null>>;
+}
+
+const f = (name: string, param: string, kind: FieldKind, label: string, extra: Partial<Field> = {}): Field => ({ name, param, kind, label, required: true, ...extra });
+const opt = (name: string, param: string, kind: FieldKind, label: string, extra: Partial<Field> = {}): Field => ({ name, param, kind, label, required: false, ...extra });
+
+const CUR = { max: 3 };
+const ACCOUNT_TYPES = ["asset", "liability", "equity", "income", "expense"] as const;
+const INSTRUMENT_TYPES = ["equity", "fixed_income", "money_market", "fund_interest", "cash_equivalent", "other"] as const;
+const RATE_TYPES = ["spot", "closing", "average", "budget"] as const;
+
+export const ACTIONS = {
+    // ---- funds, currencies, FX (00023)
+    create_fund: { rpc: "create_fund", permission: ["funds", "create"], label: "Create fund", success: "Fund created (status: proposed).",
+        fields: [f("name", "p_name", "text", "Fund name", { max: 120 }), f("slug", "p_slug", "text", "URL slug", { max: 60, help: "lower-case, hyphens" }), opt("description", "p_description", "text", "Description", { max: 1000, multiline: true }),
+            opt("functionalCurrency", "p_functional_currency", "text", "Functional currency", { ...CUR, help: "default KES" }), opt("inceptionDate", "p_effective_from", "date", "Inception date")] },
+    set_fund_fx_max_age: { rpc: "set_fund_fx_max_age", permission: ["funds", "manage"], label: "Set FX rate max age", success: "Saved.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("days", "p_days", "int", "Maximum age (days)", { min: 0, max: 30 })] },
+    set_fund_price_max_age: { rpc: "set_fund_price_max_age", permission: ["funds", "manage"], label: "Set price max age", success: "Saved.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("days", "p_days", "int", "Maximum age (days)", { min: 0, max: 90 })] },
+    create_currency: { rpc: "create_currency", permission: ["currencies", "manage"], label: "Add currency", success: "Currency added.",
+        fields: [f("code", "p_code", "text", "ISO code", CUR), f("name", "p_name", "text", "Name", { max: 80 }), f("minorUnit", "p_minor_unit", "int", "Decimal places", { min: 0, max: 4 })] },
+    create_fx_rate: { rpc: "create_fx_rate", permission: ["fx_rates", "create"], label: "Enter FX rate", success: "Rate entered as a draft. A different person must approve it.",
+        fields: [f("base", "p_base", "text", "Base currency", CUR), f("quote", "p_quote", "text", "Quote currency", CUR), f("rate", "p_rate", "rate", "Rate", { help: "1 base = this many quote" }),
+            f("effectiveDate", "p_effective_date", "date", "Effective date"), f("source", "p_source", "text", "Source", { max: 120 }), f("rateType", "p_rate_type", "enum", "Type", { options: RATE_TYPES })],
+        fixed: { p_data_status: null } },
+    decide_fx_rate: { rpc: "decide_fx_rate", permission: ["fx_rates", "approve"], label: "Decide FX rate", success: "Decision recorded.",
+        fields: [f("rateId", "p_rate_id", "uuid", "Rate"), f("approve", "p_approve", "bool", "Approve"), opt("note", "p_note", "text", "Note (required to reject)", { max: 500 })] },
+
+    // ---- accounting (00024)
+    create_accounting_period: { rpc: "create_accounting_period", permission: ["accounting_periods", "manage"], label: "Create period", success: "Period created.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("name", "p_name", "text", "Name", { max: 60 }), f("start", "p_start", "date", "Start"), f("end", "p_end", "date", "End")] },
+    close_accounting_period: { rpc: "close_accounting_period", permission: ["accounting_periods", "manage"], label: "Close period", success: "Period closed.", fields: [f("periodId", "p_period", "uuid", "Period")] },
+    create_account: { rpc: "create_account", permission: ["chart_of_accounts", "manage"], label: "Add account", success: "Account added.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("code", "p_code", "text", "Code", { max: 20 }), f("name", "p_name", "text", "Name", { max: 120 }), f("type", "p_type", "enum", "Type", { options: ACCOUNT_TYPES })] },
+    set_account_active: { rpc: "set_account_active", permission: ["chart_of_accounts", "manage"], label: "Activate or deactivate account", success: "Saved.",
+        fields: [f("accountId", "p_account", "uuid", "Account"), f("active", "p_active", "bool", "Active")] },
+    set_account_nav_exclusion: { rpc: "set_account_nav_exclusion", permission: ["chart_of_accounts", "manage"], label: "Exclude account from NAV", success: "Saved.",
+        fields: [f("accountId", "p_account", "uuid", "Account"), f("excluded", "p_excluded", "bool", "Exclude from NAV"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    create_journal_draft: { rpc: "create_journal_draft", permission: ["journals", "create"], label: "Create journal draft", success: "Draft saved. A different person must post it.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("periodId", "p_period", "uuid", "Period"), f("reference", "p_reference", "text", "Reference", { max: 60 }), f("postingDate", "p_posting_date", "date", "Posting date"),
+            opt("description", "p_description", "text", "Description", { max: 500 }), f("lines", "p_lines", "journal_lines", "Lines")],
+        fixed: { p_source_type: null, p_source_id: null, p_data_status: null } },
+    replace_journal_draft_lines: { rpc: "replace_journal_draft_lines", permission: ["journals", "create"], label: "Edit draft lines", success: "Draft updated.",
+        fields: [f("entryId", "p_entry", "uuid", "Journal"), f("lines", "p_lines", "journal_lines", "Lines")] },
+    discard_journal_draft: { rpc: "discard_journal_draft", permission: ["journals", "create"], label: "Discard draft", success: "Draft discarded.",
+        fields: [f("entryId", "p_entry", "uuid", "Journal"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    post_journal_entry: { rpc: "post_journal_entry", permission: ["journals", "post"], label: "Post journal", success: "Journal posted.", fields: [f("entryId", "p_entry", "uuid", "Journal")] },
+    create_reversal_draft: { rpc: "create_reversal_draft", permission: ["journals", "create"], label: "Create reversal draft", success: "Reversal drafted. A different person must post it.",
+        fields: [f("entryId", "p_entry", "uuid", "Journal"), f("postingDate", "p_posting_date", "date", "Reversal date"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+
+    // ---- commitments, receipts, subscriptions, units (00025)
+    create_investor_commitment: { rpc: "create_investor_commitment", permission: ["commitments", "create"], label: "Record commitment", success: "Commitment recorded; awaiting approval. Committed is not funded.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("investorId", "p_investor", "uuid", "Investor"), f("currency", "p_currency", "text", "Currency", CUR), f("amount", "p_amount", "amount", "Amount")], fixed: { p_data_status: null } },
+    decide_investor_commitment: { rpc: "decide_investor_commitment", permission: ["commitments", "approve"], label: "Decide commitment", success: "Decision recorded.",
+        fields: [f("id", "p_id", "uuid", "Commitment"), f("approve", "p_approve", "bool", "Approve"), opt("note", "p_note", "text", "Note (required to reject)", { max: 500 })] },
+    create_capital_call: { rpc: "create_capital_call", permission: ["capital_calls", "create"], label: "Record capital call", success: "Call recorded; awaiting approval. This does not request or move money.",
+        fields: [f("commitmentId", "p_commitment", "uuid", "Commitment"), f("amount", "p_amount", "amount", "Amount"), f("dueDate", "p_due", "date", "Due date")] },
+    decide_capital_call: { rpc: "decide_capital_call", permission: ["capital_calls", "approve"], label: "Decide capital call", success: "Decision recorded.",
+        fields: [f("id", "p_id", "uuid", "Call"), f("approve", "p_approve", "bool", "Approve")] },
+    record_capital_receipt: { rpc: "record_capital_receipt", permission: ["capital_receipts", "record"], label: "Record receipt", success: "Receipt recorded; a different person must confirm it.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("investorId", "p_investor", "uuid", "Investor"), opt("callId", "p_call", "uuid", "Capital call"), f("currency", "p_currency", "text", "Currency", CUR),
+            f("amount", "p_amount", "amount", "Amount"), f("receivedDate", "p_received", "date", "Received date"), opt("reference", "p_reference", "text", "Matching reference", { max: 60, help: "never an account or card number" })],
+        fixed: { p_data_status: null } },
+    confirm_capital_receipt: { rpc: "confirm_capital_receipt", permission: ["capital_receipts", "confirm"], label: "Confirm receipt", success: "Receipt confirmed.",
+        fields: [f("id", "p_id", "uuid", "Receipt"), opt("journalId", "p_journal", "uuid", "Posted journal (optional)")] },
+    create_subscription_request: { rpc: "create_subscription_request", permission: ["subscriptions", "create"], label: "Prepare subscription", success: "Subscription prepared; awaiting approval.",
+        fields: [f("receiptId", "p_receipt", "uuid", "Confirmed receipt"), f("amount", "p_amount", "amount", "Amount"), f("unitPrice", "p_unit_price", "amount", "Unit price"), f("pricingBasis", "p_pricing_basis", "text", "Pricing basis", { max: 500, multiline: true })] },
+    decide_subscription_request: { rpc: "decide_subscription_request", permission: ["subscriptions", "approve"], label: "Decide subscription", success: "Decision recorded.",
+        fields: [f("id", "p_id", "uuid", "Subscription"), f("approve", "p_approve", "bool", "Approve"), opt("note", "p_note", "text", "Note (required to reject)", { max: 500 })] },
+    issue_units: { rpc: "issue_units", permission: ["subscriptions", "issue"], label: "Issue units", success: "Units issued.", fields: [f("requestId", "p_request", "uuid", "Approved subscription")] },
+
+    // ---- portfolio, valuation, NAV (00026)
+    create_portfolio_instrument: { rpc: "create_portfolio_instrument", permission: ["portfolio", "manage"], label: "Add instrument", success: "Instrument added.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("name", "p_name", "text", "Name", { max: 120 }), f("type", "p_type", "enum", "Type", { options: INSTRUMENT_TYPES }), f("currency", "p_currency", "text", "Currency", CUR), opt("identifier", "p_identifier", "text", "Identifier", { max: 40 })] },
+    set_portfolio_instrument_active: { rpc: "set_portfolio_instrument_active", permission: ["portfolio", "manage"], label: "Activate or deactivate instrument", success: "Saved.",
+        fields: [f("id", "p_id", "uuid", "Instrument"), f("active", "p_active", "bool", "Active")] },
+    record_portfolio_holding: { rpc: "record_portfolio_holding", permission: ["portfolio", "record"], label: "Record holding", success: "Holding recorded; a different person must approve it.",
+        fields: [f("instrumentId", "p_instrument", "uuid", "Instrument"), f("asOf", "p_as_of", "date", "As of"), f("quantity", "p_quantity", "amount", "Quantity"), opt("note", "p_note", "text", "Note", { max: 500 })], fixed: { p_data_status: null } },
+    decide_portfolio_holding: { rpc: "decide_portfolio_holding", permission: ["portfolio", "approve"], label: "Decide holding", success: "Decision recorded.",
+        fields: [f("id", "p_id", "uuid", "Holding"), f("approve", "p_approve", "bool", "Approve"), opt("note", "p_note", "text", "Note (required to reject)", { max: 500 })] },
+    create_valuation_batch: { rpc: "create_valuation_batch", permission: ["valuations", "create"], label: "Prepare valuation", success: "Valuation drafted. It needs a reviewer and an approver, both different from you.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("valuationDate", "p_date", "date", "Valuation date"), f("method", "p_method", "text", "Method", { max: 300 }), f("lines", "p_lines", "valuation_lines", "Priced holdings")], fixed: { p_data_status: null } },
+    replace_valuation_lines: { rpc: "replace_valuation_lines", permission: ["valuations", "create"], label: "Edit valuation lines", success: "Draft updated.",
+        fields: [f("batchId", "p_batch", "uuid", "Valuation"), f("lines", "p_lines", "valuation_lines", "Priced holdings")] },
+    discard_valuation_batch: { rpc: "discard_valuation_batch", permission: ["valuations", "create"], label: "Discard valuation", success: "Valuation discarded.",
+        fields: [f("batchId", "p_batch", "uuid", "Valuation"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    review_valuation_batch: { rpc: "review_valuation_batch", permission: ["valuations", "review"], label: "Review valuation", success: "Valuation reviewed.",
+        fields: [f("batchId", "p_batch", "uuid", "Valuation"), opt("note", "p_note", "text", "Note", { max: 500 })] },
+    decide_valuation_batch: { rpc: "decide_valuation_batch", permission: ["valuations", "approve"], label: "Decide valuation", success: "Decision recorded.",
+        fields: [f("batchId", "p_batch", "uuid", "Valuation"), f("approve", "p_approve", "bool", "Approve"), opt("note", "p_note", "text", "Note (required to reject)", { max: 500 })] },
+    supersede_valuation_batch: { rpc: "supersede_valuation_batch", permission: ["valuations", "approve"], label: "Supersede valuation", success: "Valuation superseded.",
+        fields: [f("batchId", "p_batch", "uuid", "Valuation"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    compute_fund_nav: { rpc: "compute_fund_nav", permission: ["nav", "create"], label: "Compute NAV", success: "NAV computed as a draft. A different person must publish it.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("valuationDate", "p_date", "date", "Valuation date")], fixed: { p_data_status: null } },
+    discard_nav_draft: { rpc: "discard_nav_draft", permission: ["nav", "create"], label: "Discard NAV draft", success: "NAV draft discarded.",
+        fields: [f("navId", "p_nav", "uuid", "NAV"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    publish_fund_nav: { rpc: "publish_fund_nav", permission: ["nav", "publish"], label: "Publish NAV", success: "NAV published.", fields: [f("navId", "p_nav", "uuid", "NAV")] },
+    supersede_fund_nav: { rpc: "supersede_fund_nav", permission: ["nav", "publish"], label: "Supersede NAV", success: "NAV superseded.",
+        fields: [f("navId", "p_nav", "uuid", "NAV"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+} as const satisfies Record<string, ActionSpec>;
+
+export type ActionKey = keyof typeof ACTIONS;
+export const isActionKey = (k: string): k is ActionKey => Object.prototype.hasOwnProperty.call(ACTIONS, k);
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const AMOUNT = /^[0-9]{1,18}(\.[0-9]{1,8})?$/;
+const RATE = /^[0-9]{1,10}(\.[0-9]{1,10})?$/;
+/** Thrown for malformed input. The route turns it into an HTTP 422. Kept free of server-only imports so client forms can import the specs. */
+export class ActionInputError extends Error { constructor(message: string) { super(message); this.name = "ActionInputError"; } }
+const bad = (msg: string): never => { throw new ActionInputError(msg); };
+
+function text(v: unknown, fld: Field): string | null {
+    if (typeof v !== "string") { if (fld.required) bad(`${fld.label} is required.`); return null; }
+    const t = v.trim();
+    if (t === "") { if (fld.required) bad(`${fld.label} is required.`); return null; }
+    if (fld.max && t.length > fld.max) bad(`${fld.label} is too long (maximum ${fld.max} characters).`);
+    return t;
+}
+
+function journalLines(v: unknown): unknown[] {
+    if (!Array.isArray(v) || v.length < 2 || v.length > 200) bad("A journal needs between 2 and 200 lines.");
+    return (v as any[]).map((l, i) => {
+        const n = i + 1;
+        if (!l || typeof l !== "object") bad(`Line ${n}: invalid.`);
+        if (typeof l.accountId !== "string" || !UUID.test(l.accountId)) bad(`Line ${n}: choose an account.`);
+        if (l.side !== "debit" && l.side !== "credit") bad(`Line ${n}: choose debit or credit.`);
+        if (typeof l.amount !== "string" || !/^[0-9]{1,18}(\.[0-9]{1,6})?$/.test(l.amount)) bad(`Line ${n}: enter the amount as a plain number.`);
+        if (typeof l.currency !== "string" || !/^[A-Za-z]{3}$/.test(l.currency)) bad(`Line ${n}: choose a currency.`);
+        if (l.fxRateId != null && l.fxRateId !== "" && (typeof l.fxRateId !== "string" || !UUID.test(l.fxRateId))) bad(`Line ${n}: invalid FX rate.`);
+        return { account_id: l.accountId, side: l.side, original_amount: l.amount, original_currency: l.currency.toUpperCase(), ...(l.fxRateId ? { fx_rate_id: l.fxRateId } : {}) };
+    });
+}
+
+function valuationLines(v: unknown): unknown[] {
+    if (!Array.isArray(v) || v.length < 1 || v.length > 500) bad("A valuation needs between 1 and 500 priced lines.");
+    return (v as any[]).map((l, i) => {
+        const n = i + 1;
+        if (!l || typeof l !== "object") bad(`Line ${n}: invalid.`);
+        if (typeof l.instrumentId !== "string" || !UUID.test(l.instrumentId)) bad(`Line ${n}: choose an instrument.`);
+        if (typeof l.unitPrice !== "string" || !/^[0-9]{1,16}(\.[0-9]{1,8})?$/.test(l.unitPrice)) bad(`Line ${n}: enter the price as a plain number (up to 8 decimals).`);
+        if (typeof l.priceDate !== "string" || !DATE.test(l.priceDate)) bad(`Line ${n}: enter the price date.`);
+        if (typeof l.priceSource !== "string" || l.priceSource.trim().length < 3 || l.priceSource.trim().length > 120) bad(`Line ${n}: state the price source.`);
+        if (l.fxRateId != null && l.fxRateId !== "" && (typeof l.fxRateId !== "string" || !UUID.test(l.fxRateId))) bad(`Line ${n}: invalid FX rate.`);
+        return { instrument_id: l.instrumentId, unit_price: l.unitPrice, price_date: l.priceDate, price_source: l.priceSource.trim(), ...(l.fxRateId ? { fx_rate_id: l.fxRateId } : {}) };
+    });
+}
+
+/** Validates the body against the action's declared fields and returns the database function's named arguments. */
+export function buildArgs(spec: ActionSpec, body: Record<string, unknown>): Record<string, unknown> {
+    const args: Record<string, unknown> = {};
+    for (const fld of spec.fields) {
+        const v = body[fld.name];
+        const missing = v === undefined || v === null || v === "";
+        if (missing && fld.kind !== "bool") {
+            if (fld.required) bad(`${fld.label} is required.`);
+            args[fld.param] = null;
+            continue;
+        }
+        switch (fld.kind) {
+            case "uuid": if (typeof v !== "string" || !UUID.test(v)) bad(`Choose a valid ${fld.label.toLowerCase()}.`); args[fld.param] = v; break;
+            case "text": args[fld.param] = text(v, fld); break;
+            case "date": if (typeof v !== "string" || !DATE.test(v)) bad(`${fld.label} must be a date.`); args[fld.param] = v; break;
+            case "amount": if (typeof v !== "string" || !AMOUNT.test(v)) bad(`${fld.label} must be a plain number such as 1234.50.`); args[fld.param] = v; break;
+            case "rate": if (typeof v !== "string" || !RATE.test(v)) bad(`${fld.label} must be a plain number such as 130.25.`); args[fld.param] = v; break;
+            case "bool": if (typeof v !== "boolean") bad(`${fld.label} must be yes or no.`); args[fld.param] = v; break;
+            case "int": {
+                const n = typeof v === "number" ? v : typeof v === "string" && /^-?\d{1,6}$/.test(v) ? Number(v) : NaN;
+                if (!Number.isInteger(n) || (fld.min !== undefined && n < fld.min) || (fld.max !== undefined && n > fld.max)) bad(`${fld.label} must be a whole number between ${fld.min ?? 0} and ${fld.max}.`);
+                args[fld.param] = n; break;
+            }
+            case "enum": if (typeof v !== "string" || !fld.options!.includes(v)) bad(`Choose a valid ${fld.label.toLowerCase()}.`); args[fld.param] = v; break;
+            case "journal_lines": args[fld.param] = journalLines(v); break;
+            case "valuation_lines": args[fld.param] = valuationLines(v); break;
+        }
+    }
+    for (const k of Object.keys(spec.fixed || {})) args[k] = null;
+    return args;
+}
