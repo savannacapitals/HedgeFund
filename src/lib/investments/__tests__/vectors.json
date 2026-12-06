@@ -1,0 +1,22 @@
+{
+  "_note": "Shared by the TypeScript unit tests and scripts/db-tests/phase3.mjs, so the TS maths and PostgreSQL are held to the same answers. All values are simulated.",
+  "translate": [
+    { "amount": "100.00", "rate": "130.0", "minor": 2, "expected": "13000.00" },
+    { "amount": "1.00", "rate": "129.555", "minor": 2, "expected": "129.56" },
+    { "amount": "1.00", "rate": "129.554", "minor": 2, "expected": "129.55" },
+    { "amount": "0.01", "rate": "129.5", "minor": 2, "expected": "1.30" },
+    { "amount": "333.33", "rate": "0.0076923077", "minor": 2, "expected": "2.56" },
+    { "amount": "1000000.00", "rate": "129.4999999999", "minor": 2, "expected": "129500000.00" },
+    { "amount": "5.00", "rate": "0.1", "minor": 0, "expected": "1" },
+    { "amount": "5.00", "rate": "0.1", "minor": 2, "expected": "0.50" },
+    { "amount": "2.50", "rate": "1.0", "minor": 0, "expected": "3" }
+  ],
+  "units": [
+    { "amount": "400000.00", "price": "100.000000", "expected": "4000.000000" },
+    { "amount": "100.00", "price": "3.000000", "expected": "33.333333" },
+    { "amount": "100.00", "price": "7.000000", "expected": "14.285714" },
+    { "amount": "0.01", "price": "100.000000", "expected": "0.000100" },
+    { "amount": "1.00", "price": "3000000.000000", "expected": "0.000000" },
+    { "amount": "999999999999.99", "price": "1.234567", "expected": "810000591300.423549" }
+  ]
+}

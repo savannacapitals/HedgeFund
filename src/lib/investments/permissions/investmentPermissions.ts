@@ -2,7 +2,7 @@
  * Investment permission model: pure data and helpers, safe for server and browser code.
  *
  * The DATABASE is the authority. `investment_has_permission()` and the SECURITY DEFINER functions
- * enforce every rule. This matrix mirrors the seed in migration 00019 so pages can decide which
+ * enforce every rule. This matrix mirrors the seeds in migrations 00019 (access, enquiries, verification, documents) and 00023 (fund accounting) so pages can decide which
  * controls to show; `__tests__/permissions.test.ts` fails if it drifts from the SQL seed.
  */
 
@@ -38,7 +38,19 @@ export type Resource =
     | "investor_verification"
     | "investor_documents"
     | "audit_log"
-    | "access";
+    | "access"
+    // Phase 3 - fund accounting
+    | "funds"
+    | "currencies"
+    | "fx_rates"
+    | "accounting_periods"
+    | "chart_of_accounts"
+    | "journals"
+    | "commitments"
+    | "capital_calls"
+    | "capital_receipts"
+    | "subscriptions"
+    | "unit_register";
 
 export interface PermissionKey {
     resource: Resource;
@@ -53,6 +65,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "investor_verification:review", "investor_verification:approve",
         "investor_documents:read", "investor_documents:upload", "investor_documents:review", "investor_documents:publish", "investor_documents:download",
         "audit_log:read", "access:read", "access:manage",
+        // Phase 3
+        "funds:read", "funds:create", "funds:manage", "currencies:read", "currencies:manage", "fx_rates:read", "fx_rates:create", "fx_rates:approve", "accounting_periods:read", "accounting_periods:manage", "chart_of_accounts:read", "chart_of_accounts:manage", "journals:read", "journals:create", "journals:post", "commitments:read", "commitments:create", "commitments:approve", "capital_calls:read", "capital_calls:create", "capital_calls:approve", "capital_receipts:read", "capital_receipts:record", "capital_receipts:confirm", "subscriptions:read", "subscriptions:create", "subscriptions:approve", "subscriptions:issue", "unit_register:read",
     ],
     compliance_officer: [
         "enquiries:read", "enquiries:update",
@@ -60,17 +74,27 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "investor_verification:review", "investor_verification:approve",
         "investor_documents:read", "investor_documents:review", "investor_documents:publish", "investor_documents:download",
         "audit_log:read",
+        // Phase 3
+        "funds:read", "fx_rates:read", "journals:read", "commitments:read", "commitments:approve", "capital_calls:read", "capital_receipts:read", "subscriptions:read", "subscriptions:approve", "unit_register:read",
     ],
     operations_officer: [
         "enquiries:read", "enquiries:update",
         "investor_profiles:read", "investor_profiles:create", "investor_profiles:link",
         "investor_verification:review",
         "investor_documents:read", "investor_documents:upload", "investor_documents:download",
+        // Phase 3
+        "funds:read", "currencies:read", "commitments:read", "commitments:create", "capital_calls:read", "capital_calls:create", "capital_receipts:read", "capital_receipts:record", "subscriptions:read", "subscriptions:create", "subscriptions:issue", "unit_register:read",
     ],
-    auditor: ["enquiries:read", "investor_profiles:read", "investor_documents:read", "audit_log:read", "access:read"],
-    portfolio_manager: [],
-    investment_analyst: [],
-    fund_accountant: [],
+    auditor: [
+        "enquiries:read", "investor_profiles:read", "investor_documents:read", "audit_log:read", "access:read",
+        // Phase 3 (read-only)
+        "funds:read", "currencies:read", "fx_rates:read", "accounting_periods:read", "chart_of_accounts:read", "journals:read", "commitments:read", "capital_calls:read", "capital_receipts:read", "subscriptions:read", "unit_register:read",
+    ],
+    portfolio_manager: ["funds:read", "currencies:read", "fx_rates:read"],
+    investment_analyst: ["funds:read", "currencies:read", "fx_rates:read"],
+    fund_accountant: [
+        "funds:read", "currencies:read", "fx_rates:read", "fx_rates:create", "fx_rates:approve", "accounting_periods:read", "accounting_periods:manage", "chart_of_accounts:read", "chart_of_accounts:manage", "journals:read", "journals:create", "journals:post", "commitments:read", "capital_calls:read", "capital_calls:create", "capital_receipts:read", "capital_receipts:confirm", "subscriptions:read", "unit_register:read",
+    ],
     investor: [],
 };
 

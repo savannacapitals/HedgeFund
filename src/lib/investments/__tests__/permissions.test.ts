@@ -5,11 +5,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { PERMISSION_MATRIX, INVESTMENT_ROLES, ASSIGNABLE_ROLES, can, permissionsForRoles } from "../permissions/investmentPermissions";
 
-const sql = fs.readFileSync(path.resolve(__dirname, "../../../../supabase/migrations/00019_investment_access_and_audit.sql"), "utf8");
+// Every migration that seeds investment_permissions is read, so Phase 3's rows (00023) are covered too.
+const migDir = path.resolve(__dirname, "../../../../supabase/migrations");
+const sql = fs.readdirSync(migDir).filter((f) => f.endsWith(".sql")).sort()
+    .map((f) => fs.readFileSync(path.join(migDir, f), "utf8"))
+    .filter((t) => /insert into public\.investment_permissions/i.test(t)).join("\n");
 
 function seed(): Record<string, string[]> {
     const out: Record<string, string[]> = {};
     for (const m of sql.matchAll(/\('([a-z_]+)',\s*'([a-z_]+)',\s*'([a-z_]+)'\)/g)) {
+        if (!(INVESTMENT_ROLES as readonly string[]).includes(m[1])) continue;   // ignores CHECK-constraint lists such as ('proposed','active','closed')
         (out[m[1]] ||= []).push(`${m[2]}:${m[3]}`);
     }
     return out;
@@ -47,4 +52,21 @@ test("can() reads the snapshot and defaults to deny", () => {
     assert.equal(can(snap, "enquiries", "update"), false);
     assert.equal(can(null, "audit_log", "read"), false);
     assert.equal(can({ permissions: new Set() }, "access", "manage"), false);
+});
+
+test("Phase 3 separation of duties is built into the matrix", () => {
+    const has = (r: keyof typeof PERMISSION_MATRIX, p: string) => PERMISSION_MATRIX[r].includes(p);
+    // Nobody but the administrator can create funds or manage currencies; no role can activate a fund.
+    for (const r of INVESTMENT_ROLES) assert.equal(has(r, "funds:create"), r === "investment_admin");
+    for (const r of INVESTMENT_ROLES) assert.ok(!PERMISSION_MATRIX[r].some((p) => p === "funds:activate"));
+    // Operations prepares; it never approves or posts.
+    for (const p of ["commitments:approve", "capital_calls:approve", "subscriptions:approve", "journals:post", "fx_rates:approve", "capital_receipts:confirm"]) assert.ok(!has("operations_officer", p), p);
+    // Accountants keep the books but do not approve commitments or subscriptions, and cannot issue units.
+    for (const p of ["commitments:approve", "subscriptions:approve", "subscriptions:issue", "commitments:create"]) assert.ok(!has("fund_accountant", p), p);
+    // Compliance approves but cannot create or post anything.
+    for (const p of ["commitments:create", "journals:create", "journals:post", "fx_rates:create", "subscriptions:issue", "capital_receipts:record"]) assert.ok(!has("compliance_officer", p), p);
+    // Portfolio managers and analysts see reference data only.
+    for (const r of ["portfolio_manager", "investment_analyst"] as const) for (const p of PERMISSION_MATRIX[r]) assert.match(p, /:read$/);
+    // Auditor is read-only everywhere.
+    for (const p of PERMISSION_MATRIX.auditor) assert.match(p, /:read$/);
 });

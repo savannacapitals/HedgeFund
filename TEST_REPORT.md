@@ -1,26 +1,28 @@
-# Test Report — Phase 2
+# Test Report — Phase 3
 
 | Check | Result | Notes |
 |---|---|---|
 | `npx tsc --noEmit` | Pass | 0 errors |
-| `npm test` | Pass, 28/28 | 15 from Phase 1 plus 13 new: permission matrix in code equals the SQL seed (drift guard), enquiry and verification workflow graphs equal the SQL, file-signature detection, filename/path safety |
-| Database tests (`scripts/db-tests/phase2.mjs`) | Pass, 74/74 | Real migrations 00018-00022 on PGlite (a real Postgres engine) with Supabase-style roles. See list below. |
+| `npm test` | Pass, 42/42 | 28 from Phases 1-2 plus 14 new: exact decimal maths, rounding modes, FX selection/translation, revaluation sign convention, journal preview, unit truncation, shared vectors, permission drift guard now covers 00023, Phase 3 separation of duties |
+| Database tests (`scripts/db-tests/phase3.mjs`) | Pass, 174/174 | Real migrations 00018-00025 on PGlite with Supabase-style roles |
+| Database tests (`scripts/db-tests/phase2.mjs`) | Pass, 74/74 | Regression: unchanged |
 | ESLint (new/changed files) | Pass | Temporary `next/core-web-vitals` config, not shipped. 0 warnings/errors |
-| `next build` | Pass | All 6 admin pages and 13 admin API routes compile. **Caveat:** Google Fonts are blocked in my sandbox, so I used Next's font mocking; please run the build on your machine. |
-| Runtime, signed out | Pass | `/admin/investments` redirects to `/login`; admin API returns 401 |
-| Runtime, signed in (mock Supabase, simulated data) | Pass | All 6 admin pages render (200, no horizontal overflow, no page errors). API: valid status change 200; malformed id 404; non-JSON body 415; database rule violation surfaces as 422 with its message. |
-| Regression | Pass | Every other `/admin` section still has its own server guard; Phase 1 public pages, tests and build unchanged |
+| `next build` | Pass | **Caveat:** Google Fonts are blocked in my sandbox, so Next's font mocking was used. Please run the build on your machine. |
+| Runtime / UI | N/A | No pages or routes were added in this phase |
+| Real Supabase | Not run | See PHASE_README, known limitations |
 
 ## Database test coverage (all simulated data)
-- **Access:** bootstrap once only and not from the browser; no role = no permission; non-admin cannot grant; no self-grant or self-revoke; last admin cannot be revoked; revocation keeps history and removes access immediately; fund-scoped assignments do not grant global rights.
-- **Audit:** UPDATE, DELETE and TRUNCATE all blocked (even for a superuser); clients cannot insert or call the writer; only audit readers can read; permission changes and every workflow action wrote audit rows.
-- **Enquiries:** direct update/insert by staff blocked; `ip_hash` unreadable; invalid status jumps rejected; "not proceeding" needs a note; "closed" terminal; notes append-only.
-- **Verification:** cannot recommend before review or before eligibility is recorded with a basis; reviewer without approve rights cannot decide; a decision with no recommendation from a *different* person fails; verified profile is frozen except by suspension; events append-only.
-- **Investor isolation:** an investor sees only their own profile; another investor sees nothing; investors cannot change their own verification or write any table; link rejects an email mismatch and linking your own account.
-- **Documents:** uploader cannot review their own upload; wrong-profile paths and disallowed types rejected; rejected documents cannot be published; investor sees a document only if accepted, published, their own and they are verified (access disappears on suspension); `storage_path` not selectable by clients; every download authorised and audited; no delete path; bucket private with no client storage policies.
+- **Reference data / funds:** currencies seeded and permission-gated; a new fund is always `proposed`; funds cannot be activated or inserted by clients; one open functional-currency row per fund; inception date bounded; `operational` data refused while not active.
+- **FX:** new rate is a draft; creator cannot approve; unapproved rates never returned; rows cannot be edited or deleted; a correction is version 2 and wins; rejection needs a reason; same-pair and zero rates refused; conflicting approved sources are refused until a source is named; max-age window; direct pairs only (no inversion).
+- **Ledger:** server-side translation (100.00 x 130.0 = 13,000.00), round-half-away (129.555 -> 129.56); JSON numbers refused; too many decimals refused; zero/negative refused; single-line and unbalanced journals refused, including a direct UPDATE that tries to post one; missing, unapproved, wrong-pair, stale, future-dated FX rates refused; posting outside the period refused; operational refused for a proposed fund; duplicate reference refused.
+- **Maker-checker:** preparer cannot post; an editor cannot post; a third person can; operations/auditor cannot post or create.
+- **Immutability:** posted journal and lines cannot be updated, deleted, truncated or extended; discarded and reversed entries are final; reversal mirrors lines with sides swapped, is not editable, can occur once, and marks the original reversed; trial balance debits equal credits and reversed USD cash nets to zero.
+- **Periods / currency:** overlapping periods refused; period cannot close with drafts; closed period refuses new drafts; functional currency change blocked once journals exist, allowed (with history) when none exist.
+- **Commitments to units:** unverified or ineligible investor refused at every step; float-style and over-precise amounts refused; commitment self-approval refused; calls cannot exceed commitment; receipt must match call currency and investor; card/account-number-like reference refused; future date refused; unconfirmed receipt cannot back a subscription; receipt self-confirmation refused; receipts immutable; subscription cannot exceed receipt; one live subscription per receipt; units cannot be issued before approval, by the preparer, or by an unauthorised role; an investor who becomes ineligible blocks issuance; 400,000 / 100 = 4,000 units; 100 / 3 = 33.333333 (truncated); no double issuance; register append-only (UPDATE/DELETE/TRUNCATE) and not writable by clients; integrity check passes, and detects tampering.
+- **TS vs Postgres:** the same 15 vectors are asserted in TypeScript and against SQL `round()`/`trunc()`. (Two of my hand-written expected values were wrong; an independent Python `Decimal` check caught them before they were committed.)
+- **Audit & access:** every action above writes an audit row (journal posting records the approver); audit log still immutable; `anon` cannot read any new table; authenticated cannot insert into funds or journals directly; internal helper functions are not callable by clients.
 
-## Not tested
-- Against your actual Supabase project (policies/functions are standard Postgres, but Supabase's exact role setup is stubbed). Follow the smoke test in the README.
-- Real file upload/download through Supabase Storage (needs your project); the signature-check and path logic are unit-tested, the storage calls are not.
-- Concurrent updates under load, screen-reader testing, browser automation of the form actions.
-- Real Playfair Display rendering (fallback serif used in sandbox screenshots).
+## Known limitations of this verification
+- Concurrent transactions were not run (single-connection PGlite).
+- Not applied to a real Supabase project.
+- Fonts mocked for the build.
