@@ -43,7 +43,7 @@ export default async function InvestmentsOverview() {
 
             <Card>
                 <h3 className="text-sm font-semibold text-terminal-text">Not yet available</h3>
-                <p className="mt-1 text-xs text-terminal-muted">These are not built yet. Funds, accounting, capital, portfolio and valuation are now in the navigation above. The fund is proposed, so everything recorded there is simulated and is not shown to investors.</p>
+                <p className="mt-1 text-xs text-terminal-muted">These are not built yet. Funds, accounting, capital, portfolio, valuation and the strategy registry are now in the navigation above. The fund is proposed, so everything recorded there is simulated and is not shown to investors.</p>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {LATER.map(([name, phase]) => (
                         <li key={name} className="flex items-center justify-between rounded border border-dashed border-terminal-border px-3 py-2 text-xs text-terminal-muted">

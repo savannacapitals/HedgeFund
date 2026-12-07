@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DocumentsPanel, { type DocView } from "@/components/investments/admin/DocumentsPanel";
+import InvitePanel from "@/components/investments/admin/InvitePanel";
 import LinkAccountPanel from "@/components/investments/admin/LinkAccountPanel";
+import PipelineChecklist from "@/components/investments/admin/PipelineChecklist";
 import { NoAccess, Unavailable } from "@/components/investments/admin/NoAccess";
 import { Pill, Section } from "@/components/investments/admin/ui";
 import VerificationPanel from "@/components/investments/admin/VerificationPanel";
 import { fmtDateTime } from "@/lib/investments/format";
 import { getInvestmentAccess } from "@/lib/investments/permissions/server";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
-import { getProfileBundle, resolveActors } from "@/lib/investments/services/investorService";
+import { nextAction, pipelineSteps } from "@/lib/investments/pipeline";
+import { getProfileBundle, listInvitations, resolveActors } from "@/lib/investments/services/investorService";
 import { DECISION_LABEL, ELIGIBILITY_LABEL, VERIFICATION_LABEL, type EligibilityStatus, type VerificationDecision, type VerificationStatus } from "@/lib/investments/workflow";
 
 export const dynamic = "force-dynamic";
@@ -25,8 +28,9 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
     if (error) return <Unavailable />;
     if (!profile) notFound();
 
+    const invitations = await listInvitations(id);
     const actors = await resolveActors([
-        profile.user_id, profile.verified_by, profile.created_by,
+        profile.user_id, ...invitations.map((i) => i.invited_by), profile.verified_by, profile.created_by,
         ...events.map((e) => e.decided_by), ...documents.flatMap((d) => [d.uploaded_by, d.reviewed_by]),
     ]);
     const label = (uid: string | null) => (uid ? actors[uid] || "Unknown" : "System");
@@ -42,6 +46,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
         uploadedByMe: d.uploaded_by === a.userId, reviewed_by_label: d.reviewed_by ? label(d.reviewed_by) : null, review_note: d.review_note,
     }));
     const vStatus = profile.verification_status as VerificationStatus;
+    const pipe = { enquiry: null, profile, acceptedDocuments: documents.filter((d) => d.status === "accepted").length };
+    const blockedReason = vStatus === "rejected" || vStatus === "suspended" ? "A rejected or suspended profile cannot be invited." : null;
 
     return (
         <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
@@ -76,18 +82,19 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                     )}
                 </Section>
 
-                <DocumentsPanel
+                <div id="documents"><DocumentsPanel
                     profileId={profile.id}
                     documents={docViews}
                     canUpload={can(a.access, "investor_documents", "upload")}
                     canReview={can(a.access, "investor_documents", "review")}
                     canPublish={can(a.access, "investor_documents", "publish")}
                     canDownload={can(a.access, "investor_documents", "download")}
-                />
+                /></div>
             </div>
 
             <div className="grid content-start gap-4">
-                <VerificationPanel
+                <PipelineChecklist steps={pipelineSteps(pipe)} action={nextAction(pipe)} profileId={profile.id} canUpdate={false} canCreateProfile={false} />
+                <div id="verification"><span id="eligibility" /><VerificationPanel
                     profileId={profile.id}
                     status={vStatus}
                     eligibility={profile.eligibility_status as EligibilityStatus}
@@ -95,8 +102,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                     canReview={can(a.access, "investor_verification", "review")}
                     canApprove={can(a.access, "investor_verification", "approve")}
                     lastRecommendation={lastRecommendation}
-                />
-                <LinkAccountPanel profileId={profile.id} linkedEmail={profile.user_id ? actors[profile.user_id] || "linked account" : null} canLink={can(a.access, "investor_profiles", "link")} />
+                /></div>
+                <div id="login" className="grid gap-4">
+                    <InvitePanel profileId={profile.id} email={profile.email} canInvite={can(a.access, "investor_profiles", "link")} linked={!!profile.user_id} blockedReason={blockedReason}
+                        history={invitations.map((i) => ({ id: i.id, outcome: i.outcome, detail: i.detail, created_at: i.created_at, by: i.invited_by ? actors[i.invited_by] || "Unknown" : "System" }))} />
+                    <LinkAccountPanel profileId={profile.id} linkedEmail={profile.user_id ? actors[profile.user_id] || "linked account" : null} canLink={can(a.access, "investor_profiles", "link")} />
+                </div>
             </div>
         </div>
     );

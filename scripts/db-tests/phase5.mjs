@@ -1,4 +1,4 @@
-// Phase 5 schema check: every read the admin report layer issues must run against the real migrations (00018-00027).
+// Phase 5 schema check: every read the admin report layer issues must run against the real migrations (00018-00028).
 // Builds the SELECT text from src/lib/investments/services/reportService.ts, so a renamed column fails here.
 //   npm i --no-save @electric-sql/pglite ; node scripts/db-tests/phase5.mjs
 import { PGlite } from "@electric-sql/pglite";
@@ -19,7 +19,7 @@ await db.exec(`
   create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text); alter table storage.objects enable row level security;
   create table public.profiles (id uuid primary key, email text unique not null, role text default 'learner');
 `);
-for (const f of fs.readdirSync(dir).filter((f) => /^000(18|19|2[0-7])_/.test(f)).sort()) await db.exec(fs.readFileSync(path.join(dir, f), "utf8"));
+for (const f of fs.readdirSync(dir).filter((f) => /^000(18|19|2[0-8])_/.test(f)).sort()) await db.exec(fs.readFileSync(path.join(dir, f), "utf8"));
 
 const src = fs.readFileSync(path.join(root, "src/lib/investments/services/reportService.ts"), "utf8");
 // read("table", "cols", ...) helpers and the two direct selects in getJournal / getBatch

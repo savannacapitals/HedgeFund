@@ -134,3 +134,15 @@ test("optional fields become null when blank", () => {
     const a = buildArgs(ACTIONS.record_capital_receipt, { fundId: U, investorId: U, currency: "KES", amount: "10", receivedDate: "2026-01-01", callId: "", reference: "" });
     assert.equal(a.p_call, null); assert.equal(a.p_reference, null); assert.equal(a.p_data_status, null);
 });
+
+test("strategy actions: text lists are split per line, trimmed and bounded; nothing can approve or activate a strategy", () => {
+    const base = { slug: "african-equities", name: "African equities", summary: "A one line summary.", description: "Longer description text.", thesis: "Thesis text here.", scope: "Africa" };
+    const a = buildArgs(ACTIONS.create_strategy, { ...base, assetClasses: " Listed equities \n\n Depositary receipts ", principalRisks: ["Liquidity", "Currency"] });
+    assert.deepEqual(a.p_asset_classes, ["Listed equities", "Depositary receipts"]);
+    assert.deepEqual(a.p_principal_risks, ["Liquidity", "Currency"]);
+    assert.throws(() => buildArgs(ACTIONS.create_strategy, { ...base, assetClasses: "   ", principalRisks: "x" }), ActionInputError);
+    assert.throws(() => buildArgs(ACTIONS.create_strategy, { ...base, assetClasses: [1, 2], principalRisks: "x" }), ActionInputError);
+    assert.throws(() => buildArgs(ACTIONS.create_strategy, { ...base, assetClasses: Array(21).fill("x"), principalRisks: "x" }), ActionInputError);
+    assert.throws(() => buildArgs(ACTIONS.create_strategy, { ...base, assetClasses: "x".repeat(301), principalRisks: "x" }), ActionInputError);
+    assert.ok(!Object.keys(ACTIONS).some((k) => /strateg/.test(k) && /(approve|activate|allocate)/.test(k)));
+});

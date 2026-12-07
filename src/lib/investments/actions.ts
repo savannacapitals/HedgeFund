@@ -10,7 +10,7 @@
  *  - Money, rates, prices and quantities stay STRINGS end to end. Numbers are rejected.
  *  - No action activates a fund. None exists.
  */
-export type FieldKind = "uuid" | "text" | "date" | "amount" | "rate" | "bool" | "int" | "enum" | "journal_lines" | "valuation_lines";
+export type FieldKind = "uuid" | "text" | "date" | "amount" | "rate" | "bool" | "int" | "enum" | "journal_lines" | "valuation_lines" | "text_list";
 export interface Field {
     name: string;            // key in the request body
     param: string;           // database function parameter
@@ -129,6 +129,26 @@ export const ACTIONS = {
     publish_fund_nav: { rpc: "publish_fund_nav", permission: ["nav", "publish"], label: "Publish NAV", success: "NAV published.", fields: [f("navId", "p_nav", "uuid", "NAV")] },
     supersede_fund_nav: { rpc: "supersede_fund_nav", permission: ["nav", "publish"], label: "Supersede NAV", success: "NAV superseded.",
         fields: [f("navId", "p_nav", "uuid", "NAV"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    // ---- strategies (00028)
+    create_strategy: { rpc: "create_strategy", permission: ["strategies", "create"], label: "Draft strategy", success: "Strategy drafted. A different person must publish it.",
+        fields: [f("slug", "p_slug", "text", "URL slug", { max: 60, help: "lower-case, hyphens" }), f("name", "p_name", "text", "Name", { max: 120 }), f("summary", "p_summary", "text", "One-line summary", { max: 300 }),
+            f("description", "p_description", "text", "Description", { max: 4000, multiline: true }), f("thesis", "p_thesis", "text", "Thesis", { max: 4000, multiline: true }), f("scope", "p_scope", "text", "Geographic scope", { max: 500 }),
+            f("assetClasses", "p_asset_classes", "text_list", "Asset classes", { multiline: true, help: "one per line" }), f("principalRisks", "p_principal_risks", "text_list", "Principal risks", { multiline: true, help: "one per line" })] },
+    update_strategy: { rpc: "update_strategy", permission: ["strategies", "create"], label: "Save draft", success: "Draft saved.",
+        fields: [f("id", "p_id", "uuid", "Strategy"), f("name", "p_name", "text", "Name", { max: 120 }), f("summary", "p_summary", "text", "One-line summary", { max: 300 }),
+            f("description", "p_description", "text", "Description", { max: 4000, multiline: true }), f("thesis", "p_thesis", "text", "Thesis", { max: 4000, multiline: true }), f("scope", "p_scope", "text", "Geographic scope", { max: 500 }),
+            f("assetClasses", "p_asset_classes", "text_list", "Asset classes", { multiline: true, help: "one per line" }), f("principalRisks", "p_principal_risks", "text_list", "Principal risks", { multiline: true, help: "one per line" })] },
+    discard_strategy: { rpc: "discard_strategy", permission: ["strategies", "create"], label: "Discard draft", success: "Draft discarded.",
+        fields: [f("id", "p_id", "uuid", "Strategy"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    publish_strategy: { rpc: "publish_strategy", permission: ["strategies", "publish"], label: "Publish strategy", success: "Strategy published (internal registry).", fields: [f("id", "p_id", "uuid", "Strategy")] },
+    archive_strategy: { rpc: "archive_strategy", permission: ["strategies", "publish"], label: "Archive strategy", success: "Strategy archived.",
+        fields: [f("id", "p_id", "uuid", "Strategy"), f("reason", "p_reason", "text", "Reason", { max: 500 })] },
+    // ---- onboarding pipeline (00029)
+    set_enquiry_follow_up: { rpc: "set_enquiry_follow_up", permission: ["enquiries", "update"], label: "Save follow-up", success: "Follow-up saved.",
+        fields: [f("id", "p_enquiry_id", "uuid", "Enquiry"), opt("owner", "p_owner", "uuid", "Owner"), opt("nextFollowUp", "p_next_follow_up", "date", "Next follow-up")] },
+    log_enquiry_contact: { rpc: "log_enquiry_contact", permission: ["enquiries", "update"], label: "Log contact", success: "Contact logged.",
+        fields: [f("id", "p_enquiry_id", "uuid", "Enquiry"), f("channel", "p_channel", "enum", "How", { options: ["phone", "email", "whatsapp", "meeting", "other"] }),
+            f("summary", "p_summary", "text", "What was discussed", { max: 1500, multiline: true }), opt("nextFollowUp", "p_next_follow_up", "date", "Next follow-up", { help: "Leave blank to clear the current follow-up date." })] },
 } as const satisfies Record<string, ActionSpec>;
 
 export type ActionKey = keyof typeof ACTIONS;
@@ -179,6 +199,16 @@ function valuationLines(v: unknown): unknown[] {
 }
 
 /** Validates the body against the action's declared fields and returns the database function's named arguments. */
+/** One item per line (or an array of strings). Shapes only: the database trims, limits and validates again. */
+function textList(v: unknown, fld: Field): string[] {
+    const items = typeof v === "string" ? v.split(/\r?\n/) : Array.isArray(v) ? v : null;
+    if (!items || items.some((x) => typeof x !== "string")) throw new ActionInputError(`${fld.label} must be a list of text lines.`);
+    const out = (items as string[]).map((x) => x.trim()).filter(Boolean);
+    if (out.length < 1 || out.length > 20) throw new ActionInputError(`${fld.label} needs between 1 and 20 lines.`);
+    if (out.some((x) => x.length > 300)) throw new ActionInputError(`Each line of ${fld.label.toLowerCase()} must be 300 characters or fewer.`);
+    return out;
+}
+
 export function buildArgs(spec: ActionSpec, body: Record<string, unknown>): Record<string, unknown> {
     const args: Record<string, unknown> = {};
     for (const fld of spec.fields) {
@@ -202,6 +232,7 @@ export function buildArgs(spec: ActionSpec, body: Record<string, unknown>): Reco
                 args[fld.param] = n; break;
             }
             case "enum": if (typeof v !== "string" || !fld.options!.includes(v)) bad(`Choose a valid ${fld.label.toLowerCase()}.`); args[fld.param] = v; break;
+            case "text_list": args[fld.param] = textList(v, fld); break;
             case "journal_lines": args[fld.param] = journalLines(v); break;
             case "valuation_lines": args[fld.param] = valuationLines(v); break;
         }

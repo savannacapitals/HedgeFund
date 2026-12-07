@@ -1,11 +1,11 @@
-# Changelog — Phase 5
+# Changelog — Phase 7
 ## Added
-- Admin screens: Funds & FX, Accounting (+journal detail), Capital, Portfolio, Valuation & NAV (+batch detail).
-- Single guarded mutation route `/api/admin/investments/fa/[action]` with declarative action registry and drift tests against migrations.
-- Investor portal: overview, holdings, performance, transactions, statements, documents; server-side guard; investor document download route.
-- `reportService` read layer (money selected as text), `fmtDecimal`, `scripts/db-tests/phase5.mjs` (schema check of every read).
+- Migration 00029: follow-up columns, `set_enquiry_follow_up`, `log_enquiry_contact`, `investor_invitations`, `authorize_investor_invitation`, `complete_investor_invitation`.
+- Onboarding pipeline checklist and next-action button (enquiry and profile pages).
+- Follow-up panel, owner/next-follow-up columns and Needs follow-up / Mine / Unassigned filters.
+- `POST /api/admin/investments/profiles/[id]/invite` and Invite panel with history.
+- Tests: `pipeline.test.ts` (11), `scripts/db-tests/phase7.mjs` (49).
 ## Changed
-- Admin nav shows module entries by permission; overview "not yet available" list updated.
-- `/investor` illustrative placeholder replaced by real, empty-state-honest pages.
-## Migrations
-None.
+- `actions.ts` registry (+2 actions); `investorService.ts` (new columns, `listInvitations`, `listStaffOwners`); enquiry list, enquiry and profile pages.
+## Removed
+- Nothing. Earlier migrations untouched.

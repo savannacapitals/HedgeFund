@@ -26,7 +26,7 @@ export default async function InvestmentsAdminLayout({ children }: { children: R
 
     const items: InvNavItem[] = [{ label: "Overview", href: "/admin/investments", exact: true }];
     if (can(a.access, "enquiries", "read") || can(a.access, "investor_profiles", "read")) items.push({ label: "Investors", href: "/admin/investments/investors" });
-    const mods: [string, string, string][] = [["Funds & FX", "funds", "funds"], ["Accounting", "accounting", "journals"], ["Capital", "capital", "commitments"], ["Portfolio", "portfolio", "portfolio"], ["Valuation & NAV", "valuation", "valuations"]];
+    const mods: [string, string, string][] = [["Funds & FX", "funds", "funds"], ["Accounting", "accounting", "journals"], ["Capital", "capital", "commitments"], ["Portfolio", "portfolio", "portfolio"], ["Valuation & NAV", "valuation", "valuations"], ["Strategies", "strategies", "strategies"]];
     for (const [label, path, res] of mods) if (can(a.access, res as any, "read")) items.push({ label, href: `/admin/investments/${path}` });
     if (can(a.access, "audit_log", "read")) items.push({ label: "Audit", href: "/admin/investments/audit" });
     if (can(a.access, "access", "read")) items.push({ label: "Access", href: "/admin/investments/access" });

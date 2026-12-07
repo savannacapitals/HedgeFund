@@ -12,9 +12,10 @@ export interface EnquiryRow {
     investment_interests: string[]; indicative_capacity: string | null; message: string | null;
     status: string; source: string; created_at: string; status_changed_at: string | null;
     status_changed_by: string | null; investor_profile_id: string | null;
+    owner_id: string | null; last_contacted_at: string | null; next_follow_up_on: string | null;
 }
 const ENQUIRY_COLS =
-    "id, full_name, email, country, investor_category, investment_interests, indicative_capacity, message, status, source, created_at, status_changed_at, status_changed_by, investor_profile_id";
+    "id, full_name, email, country, investor_category, investment_interests, indicative_capacity, message, status, source, created_at, status_changed_at, status_changed_by, investor_profile_id, owner_id, last_contacted_at, next_follow_up_on";
 
 export interface ProfileRow {
     id: string; user_id: string | null; source_enquiry_id: string | null; full_name: string; email: string; country: string;
@@ -140,4 +141,19 @@ export async function resolveActors(ids: (string | null | undefined)[]): Promise
     } catch {
         return {};
     }
+}
+
+export async function listInvitations(profileId: string) {
+    const supabase = await createClient();
+    const { data } = await supabase.from("investor_invitations").select("id, outcome, detail, invited_by, created_at").eq("investor_profile_id", profileId).order("created_at", { ascending: false }).limit(20);
+    return ((data as { id: string; outcome: string; detail: string | null; invited_by: string | null; created_at: string }[]) || []);
+}
+
+/** Active staff (non-investor roles) who can own a follow-up, with their email for display. */
+export async function listStaffOwners(): Promise<{ id: string; email: string }[]> {
+    const supabase = await createClient();
+    const { data } = await supabase.from("investment_role_assignments").select("user_id, role").is("revoked_at", null).neq("role", "investor").limit(300);
+    const ids = Array.from(new Set(((data as { user_id: string }[]) || []).map((r) => r.user_id)));
+    const names = await resolveActors(ids);
+    return ids.map((id) => ({ id, email: names[id] || id.slice(0, 8) }));
 }

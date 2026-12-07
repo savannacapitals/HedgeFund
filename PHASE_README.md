@@ -1,34 +1,40 @@
-# Phase 5 — Investor Portal and Admin Terminal
+# Phase 7 — Investor Onboarding Pipeline (internal)
 
-Wires the Phase 3–4 services into screens. **No migrations. No new financial logic.** Every figure shown is produced by the database.
+**Why.** An admin could see an enquiry as "Received" but had no guided way to move the person to a working portal, and nowhere to follow up. This phase adds both. Nothing about the fund's status or the verification rules changes.
 
-## Admin terminal (`/admin/investments/...`)
-Navigation entries appear only for people holding the matching read permission; every page also re-checks on the server.
-- **Funds & FX** — funds (create as *proposed* only), FX/price max age, currencies, FX rates (draft → approve by a different person).
-- **Accounting** — periods, chart of accounts, NAV exclusion flag, journals, journal detail (post by a different person, discard, reversal draft, replace draft lines), trial balance.
-- **Capital** — commitments, calls, receipts, subscription requests, issue units, unit register (read-only).
-- **Portfolio** — instruments, holdings (quantities only; approval by a different person).
-- **Valuation & NAV** — valuation batches (prepare → review → approve, three people), batch detail, NAV compute / publish / supersede / discard.
+## What it adds
+- **Migration `00029_investor_onboarding_pipeline.sql`** (additive)
+  - `investor_enquiries`: `owner_id`, `last_contacted_at`, `next_follow_up_on`.
+  - `set_enquiry_follow_up` (owner must be active staff; date today..+366 days; none on closed/not-proceeding enquiries).
+  - `log_enquiry_contact` (channel + 3–1500 char summary; written as an immutable note; sets last contact; sets or clears next follow-up).
+  - `investor_invitations` (append-only, RLS forced, readable by `investor_profiles:read`).
+  - `authorize_investor_invitation` / `complete_investor_invitation` (permission `investor_profiles:link`; the invite email address comes from the database, never from the request; 10-minute resend limit after a successful send; rejected/suspended profiles cannot be invited; account linking reuses the existing email-match, no-self-link, one-profile-per-account rules).
+  - All writes are audited (`enquiry.follow_up_set`, `enquiry.contact_logged`, `investor_profile.invitation_*`). No new permission resource.
+- **Pipeline checklist** on every enquiry and profile: Reviewed, Qualified, Profile, Documents, Eligibility, Verified, Login linked, Portal. Exactly one "next action" button.
+- **Follow-up tracking** on the enquiry page (owner, last contact, next follow-up, contact log form) and on the list (Owner and Next follow-up columns; quick filters **Needs follow-up**, **Mine**, **Unassigned**).
+- **Invite to portal** panel on the profile page, with invitation history. Uses Supabase Auth `inviteUserByEmail` through the service role; the investor sets their own password on `/reset-password/update`. If the person already has an account it is linked without an email.
 
-All mutations go through ONE route, `POST /api/admin/investments/fa/[action]`, driven by the declarative registry `src/lib/investments/actions.ts`. Each action maps to exactly one SECURITY DEFINER function. The route validates shapes and forwards; the database re-checks permission, maker-checker, status and data rules. Clients cannot choose `data_status` or source fields, and **no action can activate a fund**.
-
-## Investor portal (`/investor/...`)
-Overview, Holdings, Performance, Transactions, Statements (printable account summary), Documents (download via existing audited signed-URL flow, `/api/investor/documents/[id]/download`).
-- Server-side guard on every page (`requireInvestor`): anonymous → /login; no linked profile / not verified → explanatory panel; verified → data.
-- Data is read under row-level security, which only exposes **operational** data of the investor's own verified profile. While the fund is proposed every page shows an honest "nothing to show yet" state. No illustrative or simulated figure is ever displayed. The old illustrative `/investor` placeholder is replaced.
+## Rules unchanged
+Two-person verification, no self-linking, portal shows data only for a verified profile with operational data, fund never activated, no money collected.
 
 ## Files
-Added: reportService, actions registry, fa components, investor lib/components/pages, FA route, investor download route, tests, `scripts/db-tests/phase5.mjs`.
-Modified: `(dashboard)/layout.tsx` (title for /investor/*), `admin/investments/layout.tsx` (nav), `admin/investments/page.tsx` (planned-modules list), `format.ts` (+`fmtDecimal`), `(dashboard)/investor/page.tsx` (replaced).
-Deleted: none.
+Added: migration 00029, `scripts/db-tests/phase7.mjs`, `src/lib/investments/pipeline.ts` (+ test), invite API route, `PipelineChecklist.tsx`, `InvitePanel.tsx`.
+Modified: `actions.ts` (+2 actions), `investorService.ts`, enquiry list / enquiry detail / profile pages, `actions.test.ts` drift coverage inherits automatically.
+Deleted: none. Phase 6 docs preserved in `docs/audit/phase6/`.
 
 ## Install
-Extract over the repo (after Phases 1–4). No migration to run. `npm run build`.
+1. Extract over the repo (after Phases 1–6).
+2. **Apply migration `00029`** (SQL editor or `supabase db push`). Apply it before deploying: the enquiry pages now select the new columns and will show "could not be loaded" until it is applied.
+3. Supabase dashboard, for the invite email to arrive:
+   - Authentication → URL configuration: allow `<your site>/reset-password/update` as a redirect URL.
+   - Authentication → Email templates → "Invite user": review the wording.
+   - Configure custom SMTP (the default mailer is heavily rate-limited and not for production).
+4. Optional env `NEXT_PUBLIC_SITE_URL` (http/https origin) to fix the link base; otherwise the request origin is used. `SUPABASE_SERVICE_ROLE_KEY` must already be set.
+5. `npm run build`.
 
 ## Known limitations
-- The `(dashboard)` layout is a client component (pre-existing); it is not the security boundary. Investor pages enforce access server-side themselves, but the layout's own client-side check still runs first.
-- Investors cannot read the `funds` table (staff-only RLS), so the portal labels the fund with its fixed name. A multi-fund future needs a small read policy/view (separate approved change).
-- RPC-returned numerics (trial balance, investor holding valuation) arrive as JSON numbers; table reads use `::text`. Very large values (> ~1e11 with decimals) could lose precision in those few displays.
-- Statements are a derived view, not an official statement. Transactions show unit-register issuances only (receipts/commitments are staff-only data). Investor-side document upload is not included. Investor names in admin lists show short ids if the role lacks `investor_profiles:read`.
-- Annualised return is intentionally not provided.
-- The fund remains **Proposed**; no part of the app can activate it.
+- The invite email is sent by Supabase, not by this app; I could not send a real email from the test environment. Delivery was verified only up to the Supabase call (tested with the database side; the Auth call is untested live).
+- Logging a contact without a date clears the next follow-up (stated on the form).
+- Filters work over the latest 200 enquiries.
+- No automatic reminders/notifications; overdue items are shown in the list.
+- Payments remain deferred. Rotate `POCHI_WEBHOOK_SECRET` (exposed in `docs/manual-payments.env.example`) before payments resume.

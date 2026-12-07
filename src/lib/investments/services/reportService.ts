@@ -36,6 +36,8 @@ export const listHoldings = (fund: string) => read("portfolio_holdings", "id, in
 export const listBatches = (fund: string) => read("valuation_batches", "id, valuation_date, method, status, data_status, created_by, reviewed_by, approved_by", { eq: { fund_id: fund }, order: ["valuation_date", false] });
 export const listNav = (fund: string) => read("fund_nav_records", "id, valuation_date, valuation_batch_id, functional_currency, ledger_assets::text, excluded_assets::text, investments_value::text, total_liabilities::text, nav::text, units_outstanding::text, nav_per_unit::text, status, data_status, created_by, published_by", { eq: { fund_id: fund }, order: ["valuation_date", false] });
 
+export const listStrategies = () => read("investment_strategies", "id, slug, name, summary, description, thesis, geographic_scope, asset_classes, principal_risks, publication_status, created_by, last_edited_by, published_by, published_at, closed_reason, created_at", { order: ["created_at", false] });
+
 export async function getJournal(id: string) {
     const supabase = await createClient();
     const [e, l] = await Promise.all([

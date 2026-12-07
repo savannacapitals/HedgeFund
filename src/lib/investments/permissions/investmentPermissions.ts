@@ -54,7 +54,9 @@ export type Resource =
     // Phase 4 - portfolio, valuation, NAV
     | "portfolio"
     | "valuations"
-    | "nav";
+    | "nav"
+    // Phase 6 - strategy registry
+    | "strategies";
 
 export interface PermissionKey {
     resource: Resource;
@@ -73,6 +75,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "funds:read", "funds:create", "funds:manage", "currencies:read", "currencies:manage", "fx_rates:read", "fx_rates:create", "fx_rates:approve", "accounting_periods:read", "accounting_periods:manage", "chart_of_accounts:read", "chart_of_accounts:manage", "journals:read", "journals:create", "journals:post", "commitments:read", "commitments:create", "commitments:approve", "capital_calls:read", "capital_calls:create", "capital_calls:approve", "capital_receipts:read", "capital_receipts:record", "capital_receipts:confirm", "subscriptions:read", "subscriptions:create", "subscriptions:approve", "subscriptions:issue", "unit_register:read",
         // Phase 4
         "portfolio:read", "portfolio:manage", "portfolio:record", "portfolio:approve", "valuations:read", "valuations:create", "valuations:review", "valuations:approve", "nav:read", "nav:create", "nav:publish",
+        // Phase 6
+        "strategies:read", "strategies:create", "strategies:publish",
     ],
     compliance_officer: [
         "enquiries:read", "enquiries:update",
@@ -84,6 +88,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "funds:read", "fx_rates:read", "journals:read", "commitments:read", "commitments:approve", "capital_calls:read", "capital_receipts:read", "subscriptions:read", "subscriptions:approve", "unit_register:read",
         // Phase 4
         "portfolio:read", "portfolio:approve", "valuations:read", "valuations:approve", "nav:read", "nav:publish",
+        // Phase 6
+        "strategies:read", "strategies:publish",
     ],
     operations_officer: [
         "enquiries:read", "enquiries:update",
@@ -94,6 +100,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "funds:read", "currencies:read", "commitments:read", "commitments:create", "capital_calls:read", "capital_calls:create", "capital_receipts:read", "capital_receipts:record", "subscriptions:read", "subscriptions:create", "subscriptions:issue", "unit_register:read",
         // Phase 4
         "portfolio:read", "valuations:read", "nav:read",
+        // Phase 6
+        "strategies:read",
     ],
     auditor: [
         "enquiries:read", "investor_profiles:read", "investor_documents:read", "audit_log:read", "access:read",
@@ -101,9 +109,11 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "funds:read", "currencies:read", "fx_rates:read", "accounting_periods:read", "chart_of_accounts:read", "journals:read", "commitments:read", "capital_calls:read", "capital_receipts:read", "subscriptions:read", "unit_register:read",
         // Phase 4
         "portfolio:read", "valuations:read", "nav:read",
+        // Phase 6
+        "strategies:read",
     ],
-    portfolio_manager: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "portfolio:manage", "portfolio:record", "valuations:read", "valuations:create", "nav:read"],
-    investment_analyst: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "valuations:read", "nav:read"],
+    portfolio_manager: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "portfolio:manage", "portfolio:record", "valuations:read", "valuations:create", "nav:read", "strategies:read", "strategies:create"],
+    investment_analyst: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "valuations:read", "nav:read", "strategies:read", "strategies:create"],
     fund_accountant: [
         "funds:read", "currencies:read", "fx_rates:read", "fx_rates:create", "fx_rates:approve", "accounting_periods:read", "accounting_periods:manage", "chart_of_accounts:read", "chart_of_accounts:manage", "journals:read", "journals:create", "journals:post", "commitments:read", "capital_calls:read", "capital_calls:create", "capital_receipts:read", "capital_receipts:confirm", "subscriptions:read", "unit_register:read",
         // Phase 4

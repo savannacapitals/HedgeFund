@@ -66,7 +66,7 @@ test("Phase 3 separation of duties is built into the matrix", () => {
     // Compliance approves but cannot create or post anything.
     for (const p of ["commitments:create", "journals:create", "journals:post", "fx_rates:create", "subscriptions:issue", "capital_receipts:record"]) assert.ok(!has("compliance_officer", p), p);
     // Portfolio managers and analysts see reference data only.
-    for (const r of ["portfolio_manager", "investment_analyst"] as const) for (const p of PERMISSION_MATRIX[r].filter((x) => !/^(portfolio|valuations|nav):/.test(x))) assert.match(p, /:read$/);   // Phase 4 resources are covered by their own test
+    for (const r of ["portfolio_manager", "investment_analyst"] as const) for (const p of PERMISSION_MATRIX[r].filter((x) => !/^(portfolio|valuations|nav|strategies):/.test(x))) assert.match(p, /:read$/);   // Phase 4 resources are covered by their own test
     // Auditor is read-only everywhere.
     for (const p of PERMISSION_MATRIX.auditor) assert.match(p, /:read$/);
 });
@@ -85,4 +85,14 @@ test("Phase 4 separation of duties is built into the matrix", () => {
     assert.ok(has("compliance_officer", "portfolio:approve") && !has("compliance_officer", "portfolio:record"));
     // Read-only roles stay read-only for the new resources.
     for (const r of ["auditor", "investment_analyst", "operations_officer"] as const) for (const p of PERMISSION_MATRIX[r].filter((x) => /^(portfolio|valuations|nav):/.test(x))) assert.match(p, /:read$/, `${r} ${p}`);
+});
+
+test("Phase 6 strategy registry: drafting and publishing sit with different roles; no role can do both except the administrator", () => {
+    const has = (r: keyof typeof PERMISSION_MATRIX, p: string) => PERMISSION_MATRIX[r].includes(p);
+    for (const r of ["portfolio_manager", "investment_analyst"] as const) assert.ok(has(r, "strategies:create") && !has(r, "strategies:publish"), r);
+    assert.ok(has("compliance_officer", "strategies:publish") && !has("compliance_officer", "strategies:create"));
+    for (const r of ["operations_officer", "auditor", "fund_accountant"] as const) assert.ok(!has(r, "strategies:create") && !has(r, "strategies:publish"), r);
+    assert.deepEqual(PERMISSION_MATRIX.investor, []);
+    // No role can mark a strategy approved, active or allocated: there is no such permission.
+    for (const r of INVESTMENT_ROLES) assert.ok(!PERMISSION_MATRIX[r].some((p) => /^strategies:(approve|activate|allocate)$/.test(p)));
 });
