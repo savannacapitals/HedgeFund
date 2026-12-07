@@ -23,7 +23,7 @@ export async function requireInvestor(): Promise<{ profile: ProfileRow; blocked?
     if (s.status === "unavailable") return { blocked: <Panel title="Temporarily unavailable"><p>We could not load your investor records. Please try again shortly.</p></Panel> };
     const st = s.state;
     if (st.kind === "not_linked") return { blocked: <Panel title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation after verification.</p><p><Link className="text-terminal-gold" href="/invest">About the fund</Link></p></Panel> };
-    if (st.kind === "not_verified") return { blocked: <Panel title="Verification in progress"><p>{VERIFICATION_COPY[st.profile.verification_status] || "Your verification is not complete."}</p><p>Holdings, performance and statements appear here once you are verified and the fund is operational.</p></Panel> };
+    if (st.kind === "not_verified") return { blocked: <Panel title="Verification in progress"><p>{VERIFICATION_COPY[st.profile.verification_status] || "Your verification is not complete."}</p><p>Holdings, performance and statements appear here once you are verified and the fund is operational.</p><p><Link className="text-terminal-gold" href="/investor/verification">Send your verification documents</Link></p></Panel> };
     return { profile: st.profile };
 }
 

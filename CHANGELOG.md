@@ -1,11 +1,10 @@
-# Changelog — Phase 7
+# Changelog — Phase 8
 ## Added
-- Migration 00029: follow-up columns, `set_enquiry_follow_up`, `log_enquiry_contact`, `investor_invitations`, `authorize_investor_invitation`, `complete_investor_invitation`.
-- Onboarding pipeline checklist and next-action button (enquiry and profile pages).
-- Follow-up panel, owner/next-follow-up columns and Needs follow-up / Mine / Unassigned filters.
-- `POST /api/admin/investments/profiles/[id]/invite` and Invite panel with history.
-- Tests: `pipeline.test.ts` (11), `scripts/db-tests/phase7.mjs` (49).
+- Migration 00030: `my_upload_profile`, `register_my_investor_document`, own-uploads read policy.
+- `/investor/verification` page and `POST /api/investor/documents`.
+- "Sent by investor" tag, reject-reason warning and "Documents to review" column in the admin.
+- Tests: `uploads.test.ts` (3), `scripts/db-tests/phase8.mjs` (25).
 ## Changed
-- `actions.ts` registry (+2 actions); `investorService.ts` (new columns, `listInvitations`, `listStaffOwners`); enquiry list, enquiry and profile pages.
+- Investor "Verification in progress" panel links to the new page; investor nav has a Verification tab.
 ## Removed
 - Nothing. Earlier migrations untouched.

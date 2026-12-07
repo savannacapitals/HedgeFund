@@ -43,7 +43,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
     const docViews: DocView[] = documents.map((d) => ({
         id: d.id, document_type: d.document_type, title: d.title, original_filename: d.original_filename, size_bytes: Number(d.size_bytes),
         sha256: d.sha256, visibility: d.visibility, status: d.status, uploaded_at: d.uploaded_at, uploaded_by_label: label(d.uploaded_by),
-        uploadedByMe: d.uploaded_by === a.userId, reviewed_by_label: d.reviewed_by ? label(d.reviewed_by) : null, review_note: d.review_note,
+        uploadedByMe: d.uploaded_by === a.userId, fromInvestor: !!profile.user_id && d.uploaded_by === profile.user_id, reviewed_by_label: d.reviewed_by ? label(d.reviewed_by) : null, review_note: d.review_note,
     }));
     const vStatus = profile.verification_status as VerificationStatus;
     const pipe = { enquiry: null, profile, acceptedDocuments: documents.filter((d) => d.status === "accepted").length };

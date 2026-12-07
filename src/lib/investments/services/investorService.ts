@@ -157,3 +157,12 @@ export async function listStaffOwners(): Promise<{ id: string; email: string }[]
     const names = await resolveActors(ids);
     return ids.map((id) => ({ id, email: names[id] || id.slice(0, 8) }));
 }
+
+/** How many documents are waiting for review, per profile (RLS: empty unless the caller may read documents). */
+export async function pendingDocumentCounts(): Promise<Record<string, number>> {
+    const supabase = await createClient();
+    const { data } = await supabase.from("investor_documents").select("investor_profile_id").eq("status", "pending_review").limit(1000);
+    const out: Record<string, number> = {};
+    for (const r of (data as { investor_profile_id: string }[]) || []) out[r.investor_profile_id] = (out[r.investor_profile_id] || 0) + 1;
+    return out;
+}

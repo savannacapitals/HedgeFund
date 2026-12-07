@@ -7,7 +7,7 @@ import { Feedback, Pill, Section, btn, btnPrimary, input, label, useAction } fro
 
 export interface DocView {
     id: string; document_type: string; title: string; original_filename: string; size_bytes: number; sha256: string;
-    visibility: string; status: string; uploaded_at: string; uploaded_by_label: string; uploadedByMe: boolean;
+    visibility: string; status: string; uploaded_at: string; uploaded_by_label: string; uploadedByMe: boolean; fromInvestor?: boolean;
     reviewed_by_label: string | null; review_note: string | null;
 }
 
@@ -57,6 +57,7 @@ export default function DocumentsPanel({
                                 <span className="text-sm text-terminal-text">{d.title}</span>
                                 <Pill>{DOCUMENT_TYPE_LABEL[d.document_type as keyof typeof DOCUMENT_TYPE_LABEL] || d.document_type}</Pill>
                                 <Pill tone={d.status === "accepted" ? "good" : d.status === "rejected" ? "bad" : "warn"}>{d.status.replace("_", " ")}</Pill>
+                                {d.fromInvestor && <Pill tone="warn">sent by investor</Pill>}
                                 <Pill tone={d.visibility === "investor_visible" ? "good" : "neutral"}>{d.visibility === "investor_visible" ? "shown to investor" : "internal only"}</Pill>
                             </div>
                             <p className="mt-1 break-all font-mono text-[10px] text-terminal-muted">
@@ -92,7 +93,7 @@ export default function DocumentsPanel({
                             </div>
                             {rejecting === d.id && (
                                 <div className="mt-2 grid gap-2">
-                                    <label htmlFor={`rej-${d.id}`} className={label}>Reason (required)</label>
+                                    <label htmlFor={`rej-${d.id}`} className={label}>Reason (required){d.fromInvestor ? " — the investor will see this reason" : ""}</label>
                                     <textarea id={`rej-${d.id}`} rows={2} className={input} value={rejectNote} onChange={(e) => setRejectNote(e.target.value)} />
                                     <div>
                                         <button className={btn} disabled={act.busy || rejectNote.trim().length < 3} onClick={async () => { if (await act.run(`/api/admin/investments/documents/${d.id}/review`, { status: "rejected", note: rejectNote }, { success: "Rejected." })) { setRejecting(null); setRejectNote(""); } }}>Confirm rejection</button>

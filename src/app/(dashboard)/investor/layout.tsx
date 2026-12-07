@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const TABS = [["Overview", "/investor"], ["Holdings", "/investor/holdings"], ["Performance", "/investor/performance"], ["Transactions", "/investor/transactions"], ["Statements", "/investor/statements"], ["Documents", "/investor/documents"]];
+const TABS = [["Overview", "/investor"], ["Holdings", "/investor/holdings"], ["Performance", "/investor/performance"], ["Transactions", "/investor/transactions"], ["Statements", "/investor/statements"], ["Documents", "/investor/documents"], ["Verification", "/investor/verification"]];
 
 export default function InvestorLayout({ children }: { children: React.ReactNode }) {
     return (

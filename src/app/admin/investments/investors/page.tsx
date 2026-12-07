@@ -5,7 +5,7 @@ import { fmtDateTime } from "@/lib/investments/format";
 import { getInvestmentAccess } from "@/lib/investments/permissions/server";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { followUpState } from "@/lib/investments/pipeline";
-import { listEnquiries, listProfiles, resolveActors } from "@/lib/investments/services/investorService";
+import { listEnquiries, listProfiles, pendingDocumentCounts, resolveActors } from "@/lib/investments/services/investorService";
 import {
     ELIGIBILITY_LABEL, ENQUIRY_STATUSES, ENQUIRY_STATUS_LABEL, VERIFICATION_LABEL, VERIFICATION_STATUSES,
     isEnquiryStatus, type EligibilityStatus, type VerificationStatus,
@@ -86,6 +86,7 @@ export default async function InvestorsPage({ searchParams }: { searchParams: Pr
     const filter = (VERIFICATION_STATUSES as readonly string[]).includes(status) ? status : "";
     const { data, error } = await listProfiles(filter || undefined);
     if (error) return <Unavailable />;
+    const pendingDocs = await pendingDocumentCounts();
     return (
         <div>
             {tabs}
@@ -97,9 +98,9 @@ export default async function InvestorsPage({ searchParams }: { searchParams: Pr
             </div>
             <div className="overflow-x-auto rounded-lg border border-terminal-border">
                 <table className="w-full min-w-[720px] text-terminal-text">
-                    <thead className="border-b border-terminal-border bg-terminal-surface"><tr><th className={th}>Name</th><th className={th}>Category</th><th className={th}>Eligibility</th><th className={th}>Verification</th><th className={th}>Account</th></tr></thead>
+                    <thead className="border-b border-terminal-border bg-terminal-surface"><tr><th className={th}>Name</th><th className={th}>Category</th><th className={th}>Eligibility</th><th className={th}>Verification</th><th className={th}>Account</th><th className={th}>Documents to review</th></tr></thead>
                     <tbody className="divide-y divide-terminal-border">
-                        {data.length === 0 && <tr><td className={`${td} text-terminal-muted`} colSpan={5}>No investor profiles yet. Create one from an enquiry.</td></tr>}
+                        {data.length === 0 && <tr><td className={`${td} text-terminal-muted`} colSpan={6}>No investor profiles yet. Create one from an enquiry.</td></tr>}
                         {data.map((p) => (
                             <tr key={p.id} className="hover:bg-terminal-surface/60">
                                 <td className={td}><Link className="text-terminal-gold hover:underline" href={`/admin/investments/investors/profiles/${p.id}`}>{p.full_name}</Link><div className="text-[10px] text-terminal-muted">{p.email}</div></td>
@@ -107,6 +108,7 @@ export default async function InvestorsPage({ searchParams }: { searchParams: Pr
                                 <td className={td}><Pill tone={p.eligibility_status === "eligible" ? "good" : p.eligibility_status === "not_eligible" ? "bad" : "neutral"}>{ELIGIBILITY_LABEL[p.eligibility_status as EligibilityStatus] || p.eligibility_status}</Pill></td>
                                 <td className={td}><Pill tone={p.verification_status === "verified" ? "good" : p.verification_status === "rejected" || p.verification_status === "suspended" ? "bad" : "warn"}>{VERIFICATION_LABEL[p.verification_status as VerificationStatus] || p.verification_status}</Pill></td>
                                 <td className={td}>{p.user_id ? "Linked" : "Not linked"}</td>
+                                <td className={td}>{pendingDocs[p.id] ? <Pill tone="warn">{pendingDocs[p.id]} waiting</Pill> : <span className="text-terminal-muted">—</span>}</td>
                             </tr>
                         ))}
                     </tbody>

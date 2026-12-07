@@ -1,40 +1,37 @@
-# Phase 7 — Investor Onboarding Pipeline (internal)
+# Phase 8 — Investor-uploaded verification documents
 
-**Why.** An admin could see an enquiry as "Received" but had no guided way to move the person to a working portal, and nowhere to follow up. This phase adds both. Nothing about the fund's status or the verification rules changes.
+**Scope.** After the Phase 7 invitation, a linked investor can send their own identity and eligibility documents from the portal, instead of by email. Review, publishing and downloading are unchanged and stay staff-only. This is the "Investor-uploaded documents" item that the admin overview listed as "Later".
 
 ## What it adds
-- **Migration `00029_investor_onboarding_pipeline.sql`** (additive)
-  - `investor_enquiries`: `owner_id`, `last_contacted_at`, `next_follow_up_on`.
-  - `set_enquiry_follow_up` (owner must be active staff; date today..+366 days; none on closed/not-proceeding enquiries).
-  - `log_enquiry_contact` (channel + 3–1500 char summary; written as an immutable note; sets last contact; sets or clears next follow-up).
-  - `investor_invitations` (append-only, RLS forced, readable by `investor_profiles:read`).
-  - `authorize_investor_invitation` / `complete_investor_invitation` (permission `investor_profiles:link`; the invite email address comes from the database, never from the request; 10-minute resend limit after a successful send; rejected/suspended profiles cannot be invited; account linking reuses the existing email-match, no-self-link, one-profile-per-account rules).
-  - All writes are audited (`enquiry.follow_up_set`, `enquiry.contact_logged`, `investor_profile.invitation_*`). No new permission resource.
-- **Pipeline checklist** on every enquiry and profile: Reviewed, Qualified, Profile, Documents, Eligibility, Verified, Login linked, Portal. Exactly one "next action" button.
-- **Follow-up tracking** on the enquiry page (owner, last contact, next follow-up, contact log form) and on the list (Owner and Next follow-up columns; quick filters **Needs follow-up**, **Mine**, **Unassigned**).
-- **Invite to portal** panel on the profile page, with invitation history. Uses Supabase Auth `inviteUserByEmail` through the service role; the investor sets their own password on `/reset-password/update`. If the person already has an account it is linked without an email.
+- **Migration `00030_investor_self_upload.sql`** (additive)
+  - `my_upload_profile()` — finds the caller's own linked profile from `auth.uid()` and says whether they may upload now (and why not).
+  - `register_my_investor_document(...)` — records the upload on that profile only. Types allowed: identity, proof of address, source of funds, entity documents, other (agreements and statements stay staff-only). Audited as `investor_document.uploaded_by_investor`.
+  - Policy `investor_documents_own_uploads_select` — an investor can read the metadata and status of the documents THEY uploaded (also before verification). Storage paths remain unreadable to clients.
+- **Investor portal page `/investor/verification`** (new "Verification" tab). Reachable before verification, because it is where verification is completed. Upload form, plus "Documents you have sent" with plain-language status ("Waiting for review", "Accepted", "Needs a new copy" with the reviewer's reason).
+- **`POST /api/investor/documents`** — profile comes from the database, never from the request; file type decided by the file's own first bytes (PDF/PNG/JPEG, max 10 MB); stored in the private bucket by the server; the stored file is removed if registration fails.
+- **Admin**: documents sent by the investor are tagged "sent by investor"; the reject form warns that the investor will see the reason; the profiles list has a **Documents to review** column.
 
-## Rules unchanged
-Two-person verification, no self-linking, portal shows data only for a verified profile with operational data, fund never activated, no money collected.
+## Rules enforced in the database
+- An upload is always `pending_review` and `internal_only`. A staff member (never the uploader) must accept it, as before. Investors cannot review, publish, download, update or delete.
+- Only the caller's own linked profile can be targeted; another investor's storage path is refused.
+- Rejected or suspended profiles cannot upload.
+- Limits per investor: 10 documents waiting for review, 50 in total.
+- No delete path exists (retention is still a legal decision).
 
 ## Files
-Added: migration 00029, `scripts/db-tests/phase7.mjs`, `src/lib/investments/pipeline.ts` (+ test), invite API route, `PipelineChecklist.tsx`, `InvitePanel.tsx`.
-Modified: `actions.ts` (+2 actions), `investorService.ts`, enquiry list / enquiry detail / profile pages, `actions.test.ts` drift coverage inherits automatically.
-Deleted: none. Phase 6 docs preserved in `docs/audit/phase6/`.
+Added: migration 00030, `scripts/db-tests/phase8.mjs`, `src/lib/investments/investor/uploads.ts` (+ test `uploads.test.ts`), `src/app/api/investor/documents/route.ts`, `src/app/(dashboard)/investor/verification/page.tsx`, `src/components/investor/UploadForm.tsx`.
+Modified: `investor/server.ts` (+`myUploads`), `investorService.ts` (+`pendingDocumentCounts`), `components/investor/Gate.tsx` (link to Verification), investor `layout.tsx` (tab), `DocumentsPanel.tsx`, admin profile page and investors list page.
+Deleted: none. Phase 7 docs preserved in `docs/audit/phase7/`.
 
 ## Install
-1. Extract over the repo (after Phases 1–6).
-2. **Apply migration `00029`** (SQL editor or `supabase db push`). Apply it before deploying: the enquiry pages now select the new columns and will show "could not be loaded" until it is applied.
-3. Supabase dashboard, for the invite email to arrive:
-   - Authentication → URL configuration: allow `<your site>/reset-password/update` as a redirect URL.
-   - Authentication → Email templates → "Invite user": review the wording.
-   - Configure custom SMTP (the default mailer is heavily rate-limited and not for production).
-4. Optional env `NEXT_PUBLIC_SITE_URL` (http/https origin) to fix the link base; otherwise the request origin is used. `SUPABASE_SERVICE_ROLE_KEY` must already be set.
-5. `npm run build`.
+1. Extract over the repo (after Phases 1–7).
+2. **Apply migration `00030`** (SQL editor or `supabase db push`). Apply it before deploying: the new page and the admin list call its functions. Nothing else changes until it is applied.
+3. No new environment variables. The `investor-documents` bucket from migration 00022 is used. `SUPABASE_SERVICE_ROLE_KEY` must already be set. `npm run build`.
 
 ## Known limitations
-- The invite email is sent by Supabase, not by this app; I could not send a real email from the test environment. Delivery was verified only up to the Supabase call (tested with the database side; the Auth call is untested live).
-- Logging a contact without a date clears the next follow-up (stated on the form).
-- Filters work over the latest 200 enquiries.
-- No automatic reminders/notifications; overdue items are shown in the list.
+- Verified by database tests and a build/render check only. A real upload (file into Supabase Storage) was not run live from the test environment.
+- No malware scanning; files are type-checked by content and size only.
+- Investors cannot withdraw or delete a document; they send a corrected copy and staff reject the old one.
+- No email/notification to staff when a document arrives; the profiles list shows the count.
+- A rejection reason is shown to the investor, so staff should write it for them.
 - Payments remain deferred. Rotate `POCHI_WEBHOOK_SECRET` (exposed in `docs/manual-payments.env.example`) before payments resume.

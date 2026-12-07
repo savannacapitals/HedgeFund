@@ -1,12 +1,12 @@
-# Test report — Phase 7
+# Test report — Phase 8
 | Check | Result |
 |---|---|
 | `tsc --noEmit` | clean |
-| Lint (temporary next/core-web-vitals config on investments dirs) | no warnings or errors |
-| Unit tests (`node scripts/run-tests.cjs`) | 85 pass, 0 fail (11 new) |
-| DB suites on PGlite, phase 2 / 3 / 4 / 5 / 6 / 7 | 74 / 174 / 113 / 26 / 50 / 49 passed, 0 failed |
-| `next build` | succeeds |
-| Smoke render (mock Supabase, simulated data) | list, filters, enquiry and profile pages render, no page errors; overdue follow-up shown and counted |
+| Lint (temporary next/core-web-vitals config on admin, investor, api and lib dirs) | no warnings or errors |
+| Unit tests | 88 pass, 0 fail (3 new) |
+| DB suites on PGlite, phases 2 / 3 / 4 / 5 / 6 / 7 / 8 | 74 / 174 / 113 / 26 / 50 / 49 / 25 passed, 0 failed |
+| `next build` | succeeds; `/investor/verification` and `/api/investor/documents` built |
+| Smoke render (mock Supabase, simulated data) | admin profiles list shows "1 waiting"; investor Verification page renders its server content and ships the upload form chunk |
 ## Not tested
-- A real invitation email through Supabase Auth/SMTP.
+- A real file upload into Supabase Storage and the full browser round trip.
 - Real Supabase RLS beyond the PGlite model.

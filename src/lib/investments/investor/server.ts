@@ -52,3 +52,10 @@ export async function myDocuments(): Promise<Row[]> {
     const { data } = await supabase.from("investor_documents").select("id, document_type, title, original_filename, size_bytes, uploaded_at").eq("visibility", "investor_visible").eq("status", "accepted").order("uploaded_at", { ascending: false }).limit(200);
     return (data as Row[]) || [];
 }
+
+/** Documents THIS investor sent (RLS: own uploads only; storage paths are not readable). Works before verification. */
+export async function myUploads(userId: string): Promise<Row[]> {
+    const supabase = await createClient();
+    const { data } = await supabase.from("investor_documents").select("id, document_type, title, original_filename, size_bytes, status, review_note, uploaded_at").eq("uploaded_by", userId).order("uploaded_at", { ascending: false }).limit(200);
+    return (data as Row[]) || [];
+}
