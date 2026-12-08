@@ -66,7 +66,7 @@ test("Phase 3 separation of duties is built into the matrix", () => {
     // Compliance approves but cannot create or post anything.
     for (const p of ["commitments:create", "journals:create", "journals:post", "fx_rates:create", "subscriptions:issue", "capital_receipts:record"]) assert.ok(!has("compliance_officer", p), p);
     // Portfolio managers and analysts see reference data only.
-    for (const r of ["portfolio_manager", "investment_analyst"] as const) for (const p of PERMISSION_MATRIX[r].filter((x) => !/^(portfolio|valuations|nav|strategies):/.test(x))) assert.match(p, /:read$/);   // Phase 4 resources are covered by their own test
+    for (const r of ["portfolio_manager", "investment_analyst"] as const) for (const p of PERMISSION_MATRIX[r].filter((x) => !/^(portfolio|valuations|nav|strategies|risk):/.test(x))) assert.match(p, /:read$/);   // Phase 4 resources are covered by their own test
     // Auditor is read-only everywhere.
     for (const p of PERMISSION_MATRIX.auditor) assert.match(p, /:read$/);
 });
@@ -95,4 +95,20 @@ test("Phase 6 strategy registry: drafting and publishing sit with different role
     assert.deepEqual(PERMISSION_MATRIX.investor, []);
     // No role can mark a strategy approved, active or allocated: there is no such permission.
     for (const r of INVESTMENT_ROLES) assert.ok(!PERMISSION_MATRIX[r].some((p) => /^strategies:(approve|activate|allocate)$/.test(p)));
+});
+
+test("Phase 9: compliance tasks - managing and signing off sit with different roles; auditors and investors only read or nothing", () => {
+    const has = (r: keyof typeof PERMISSION_MATRIX, p: string) => PERMISSION_MATRIX[r].includes(p);
+    assert.ok(has("compliance_officer", "compliance:manage") && has("compliance_officer", "compliance:sign_off"));
+    assert.ok(has("operations_officer", "compliance:manage") && !has("operations_officer", "compliance:sign_off"));
+    assert.ok(has("auditor", "compliance:read") && !has("auditor", "compliance:manage") && !has("auditor", "compliance:sign_off"));
+    for (const r of ["portfolio_manager", "investment_analyst", "fund_accountant", "investor"] as const) assert.ok(!PERMISSION_MATRIX[r].some((p) => p.startsWith("compliance:")), r);
+});
+
+test("Phase 10: risk register - owners manage, a different approver accepts or closes; read-only roles cannot write", () => {
+    const has = (r: keyof typeof PERMISSION_MATRIX, p: string) => PERMISSION_MATRIX[r].includes(p);
+    assert.ok(has("compliance_officer", "risk:approve") && has("investment_admin", "risk:approve"));
+    for (const r of ["portfolio_manager", "operations_officer"] as const) assert.ok(has(r, "risk:manage") && !has(r, "risk:approve"), r);
+    for (const r of ["auditor", "investment_analyst", "fund_accountant"] as const) assert.ok(has(r, "risk:read") && !has(r, "risk:manage") && !has(r, "risk:approve"), r);
+    assert.ok(!PERMISSION_MATRIX.investor.some((p) => p.startsWith("risk:")));
 });

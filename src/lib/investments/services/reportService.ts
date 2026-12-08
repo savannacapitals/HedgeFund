@@ -38,6 +38,12 @@ export const listNav = (fund: string) => read("fund_nav_records", "id, valuation
 
 export const listStrategies = () => read("investment_strategies", "id, slug, name, summary, description, thesis, geographic_scope, asset_classes, principal_risks, publication_status, created_by, last_edited_by, published_by, published_at, closed_reason, created_at", { order: ["created_at", false] });
 
+export const listCompliance = () => read("compliance_items", "id, title, category, description, reference, owner_id, due_on, recurrence, status, evidence_note, submitted_by, submitted_at, closed_by, closed_at, closed_note, previous_item_id, created_by, created_at", { order: ["due_on", true], limit: 500 });
+export const listComplianceEvents = () => read("compliance_item_events", "id, item_id, action, actor_id, note, created_at", { order: ["id", true], limit: 1000 });
+
+export const listRisks = () => read("risk_items", "id, title, category, description, owner_id, likelihood, impact, score, mitigation, next_review_on, status, decided_by, decided_at, decision_note, created_by, created_at", { order: ["score", false], limit: 500 });
+export const listRiskEvents = () => read("risk_events", "id, risk_id, action, actor_id, note, likelihood, impact, created_at", { order: ["id", true], limit: 1000 });
+
 export async function getJournal(id: string) {
     const supabase = await createClient();
     const [e, l] = await Promise.all([

@@ -150,8 +150,11 @@ export async function listInvitations(profileId: string) {
 }
 
 /** Active staff (non-investor roles) who can own a follow-up, with their email for display. */
+/** Staff who can own a follow-up or task. Server only; callers have already passed a page permission check.
+ *  Uses the service role because row-level security shows ordinary staff only their own assignment. */
 export async function listStaffOwners(): Promise<{ id: string; email: string }[]> {
-    const supabase = await createClient();
+    let supabase: ReturnType<typeof createAdminClient> | Awaited<ReturnType<typeof createClient>>;
+    try { supabase = createAdminClient(); } catch { supabase = await createClient(); }
     const { data } = await supabase.from("investment_role_assignments").select("user_id, role").is("revoked_at", null).neq("role", "investor").limit(300);
     const ids = Array.from(new Set(((data as { user_id: string }[]) || []).map((r) => r.user_id)));
     const names = await resolveActors(ids);

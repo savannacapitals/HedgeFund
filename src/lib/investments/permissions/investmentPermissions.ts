@@ -56,7 +56,11 @@ export type Resource =
     | "valuations"
     | "nav"
     // Phase 6 - strategy registry
-    | "strategies";
+    | "strategies"
+    // Phase 9 - compliance workflows
+    | "compliance"
+    // Phase 10 - risk register
+    | "risk";
 
 export interface PermissionKey {
     resource: Resource;
@@ -77,6 +81,10 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "portfolio:read", "portfolio:manage", "portfolio:record", "portfolio:approve", "valuations:read", "valuations:create", "valuations:review", "valuations:approve", "nav:read", "nav:create", "nav:publish",
         // Phase 6
         "strategies:read", "strategies:create", "strategies:publish",
+        // Phase 9
+        "compliance:read", "compliance:manage", "compliance:sign_off",
+        // Phase 10
+        "risk:read", "risk:manage", "risk:approve",
     ],
     compliance_officer: [
         "enquiries:read", "enquiries:update",
@@ -90,6 +98,10 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "portfolio:read", "portfolio:approve", "valuations:read", "valuations:approve", "nav:read", "nav:publish",
         // Phase 6
         "strategies:read", "strategies:publish",
+        // Phase 9
+        "compliance:read", "compliance:manage", "compliance:sign_off",
+        // Phase 10
+        "risk:read", "risk:manage", "risk:approve",
     ],
     operations_officer: [
         "enquiries:read", "enquiries:update",
@@ -102,6 +114,10 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "portfolio:read", "valuations:read", "nav:read",
         // Phase 6
         "strategies:read",
+        // Phase 9
+        "compliance:read", "compliance:manage",
+        // Phase 10
+        "risk:read", "risk:manage",
     ],
     auditor: [
         "enquiries:read", "investor_profiles:read", "investor_documents:read", "audit_log:read", "access:read",
@@ -111,13 +127,19 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "portfolio:read", "valuations:read", "nav:read",
         // Phase 6
         "strategies:read",
+        // Phase 9
+        "compliance:read",
+        // Phase 10
+        "risk:read",
     ],
-    portfolio_manager: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "portfolio:manage", "portfolio:record", "valuations:read", "valuations:create", "nav:read", "strategies:read", "strategies:create"],
-    investment_analyst: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "valuations:read", "nav:read", "strategies:read", "strategies:create"],
+    portfolio_manager: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "portfolio:manage", "portfolio:record", "valuations:read", "valuations:create", "nav:read", "strategies:read", "strategies:create", "risk:read", "risk:manage"],
+    investment_analyst: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "valuations:read", "nav:read", "strategies:read", "strategies:create", "risk:read"],
     fund_accountant: [
         "funds:read", "currencies:read", "fx_rates:read", "fx_rates:create", "fx_rates:approve", "accounting_periods:read", "accounting_periods:manage", "chart_of_accounts:read", "chart_of_accounts:manage", "journals:read", "journals:create", "journals:post", "commitments:read", "capital_calls:read", "capital_calls:create", "capital_receipts:read", "capital_receipts:confirm", "subscriptions:read", "unit_register:read",
         // Phase 4
         "portfolio:read", "valuations:read", "valuations:review", "nav:read", "nav:create",
+        // Phase 10
+        "risk:read",
     ],
     investor: [],
 };

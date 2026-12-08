@@ -4,11 +4,14 @@ import { Pill } from "@/components/investments/admin/ui";
 import { getInvestmentAccess } from "@/lib/investments/permissions/server";
 import { can, ROLE_LABELS } from "@/lib/investments/permissions/investmentPermissions";
 import { overviewCounts } from "@/lib/investments/services/investorService";
+import { listCompliance, listRisks, todayUtc } from "@/lib/investments/services/reportService";
+import { dueState } from "@/lib/investments/compliance";
+import { reviewState } from "@/lib/investments/risk";
 
 export const dynamic = "force-dynamic";
 
 const LATER = [
-    ["Risk", "Later"], ["Compliance workflows", "Later"], ["Fund activation", "Separate approval"], ["Investor-uploaded documents", "Later"],
+    ["Fund activation", "Separate approval"],
 ];
 
 export default async function InvestmentsOverview() {
@@ -16,6 +19,12 @@ export default async function InvestmentsOverview() {
     if (a.status !== "ok") return null; // layout has already handled these cases
     const canEnq = can(a.access, "enquiries", "read");
     const counts = canEnq ? await overviewCounts() : null;
+    const comp = can(a.access, "compliance" as any, "read") ? await listCompliance() : null;
+    const compOverdue = comp && !comp.error ? comp.data.filter((i: any) => dueState(i, todayUtc()) === "overdue").length : null;
+    const risks = can(a.access, "risk" as any, "read") ? await listRisks() : null;
+    const riskOverdue = risks && !risks.error ? risks.data.filter((i: any) => reviewState(i, todayUtc()) === "overdue").length : null;
+    const riskUnreviewed = risks && !risks.error ? risks.data.filter((i: any) => i.status === "identified").length : null;
+    const compAwaiting = comp && !comp.error ? comp.data.filter((i: any) => i.status === "submitted").length : null;
     const tile = (label: string, value: number | null, href: string) => (
         <Link href={href} className="block rounded-lg border border-terminal-border bg-terminal-surface p-5 hover:border-terminal-gold/50">
             <span className="block text-[10px] font-mono uppercase tracking-[.16em] text-terminal-muted">{label}</span>
@@ -41,9 +50,23 @@ export default async function InvestmentsOverview() {
                 </div>
             )}
 
+            {comp && (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {tile("Compliance tasks overdue", compOverdue, "/admin/investments/compliance?f=attention")}
+                    {tile("Compliance awaiting sign-off", compAwaiting, "/admin/investments/compliance?f=submitted")}
+                </div>
+            )}
+
+            {risks && (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {tile("Risk reviews overdue", riskOverdue, "/admin/investments/risk?f=attention")}
+                    {tile("Risks without a plan or decision", riskUnreviewed, "/admin/investments/risk?f=attention")}
+                </div>
+            )}
+
             <Card>
                 <h3 className="text-sm font-semibold text-terminal-text">Not yet available</h3>
-                <p className="mt-1 text-xs text-terminal-muted">These are not built yet. Funds, accounting, capital, portfolio, valuation and the strategy registry are now in the navigation above. The fund is proposed, so everything recorded there is simulated and is not shown to investors.</p>
+                <p className="mt-1 text-xs text-terminal-muted">These are not built yet. Funds, accounting, capital, portfolio, valuation, the strategy registry, compliance workflows and the risk register are now in the navigation above. Investors can upload their own verification documents. The fund is proposed, so everything recorded there is simulated and is not shown to investors.</p>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {LATER.map(([name, phase]) => (
                         <li key={name} className="flex items-center justify-between rounded border border-dashed border-terminal-border px-3 py-2 text-xs text-terminal-muted">
