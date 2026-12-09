@@ -10,7 +10,7 @@ export interface ComplianceItemLite { status: string; owner_id: string; submitte
 export type DueState = "closed" | "overdue" | "today" | "soon" | "later";
 
 /** Dates are ISO yyyy-mm-dd, compared as strings. "soon" is within 7 days. */
-export function dueState(item: Pick<ComplianceItemLite, "status" | "due_on">, today: string): DueState {
+export function dueState(item: { status?: any; due_on?: any }, today: string): DueState {
     if (["completed", "waived", "cancelled"].includes(item.status)) return "closed";
     if (item.due_on < today) return "overdue";
     if (item.due_on === today) return "today";

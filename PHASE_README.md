@@ -1,31 +1,28 @@
-# Phase 10 — Risk register (internal)
+# Phase 11 — Admin Fund Dashboard
 
-**Scope.** A register of the risks the firm has identified: owner, likelihood x impact rating, mitigation plan, review date, and an independent decision to accept or close. It is a register of staff judgements, not a risk model: it calculates no exposure, VaR or limit, defines no thresholds, and is not legal or investment advice. Nothing is seeded.
+Route: `/admin/investments/dashboard` (nav: Investments → Dashboard). Requires `funds:read`.
 
-## What it adds
-- **Migration `00032_risk_register.sql`** (additive): tables `risk_items` (score is a generated column, likelihood x impact) and `risk_events` (append-only, keeps the rating at each step), permission resource `risk` (read / manage / approve), and six SECURITY DEFINER functions: `create_risk`, `update_risk`, `reassess_risk`, `record_risk_treatment`, `accept_risk`, `close_risk`. RLS on and forced; clients have SELECT only.
-- **Workflow:** identified -> mitigating (the OWNER records the plan) -> accepted or closed by a DIFFERENT person than the owner, with a reason. Re-rating keeps a full history; re-rating an ACCEPTED risk withdraws the acceptance (it was given for the old rating) and returns it to identified. An accepted risk cannot change owner. Closed risks are immutable; nothing is deleted.
-- **Who can do what:** administrator and compliance officer manage and approve; portfolio manager and operations officer manage; analyst, fund accountant and auditor read. Investors have no access.
-- **Admin page `/admin/investments/risk`:** a likelihood x impact count grid of open risks, views (Needs attention / Mine / Accepted / All / Closed), per-risk history, forms. Overview tiles: "Risk reviews overdue" and "Risks without a plan or decision". The "Not yet available" list now holds only Fund activation (a separate approval; no action in the app can activate a fund).
-- 6 registry actions in `actions.ts` (the drift test checks them against the migration).
+## What it shows (all read live from your database; nothing is estimated)
+- Header: fund switcher, Simulated / Operational mode switch (`?fund=`, `?mode=`), fund status pill (the fund stays **Proposed**; the dashboard never activates it).
+- Needs-attention chips: pending commitments, capital calls, receipts, subscriptions, journals, batches, NAV drafts, verifications, documents, follow-ups, overdue/sign-off compliance, overdue risk reviews. Counts the role cannot see are omitted, never shown as 0.
+- KPIs: NAV, NAV per unit (with change vs previous published NAV), units outstanding + holders, investments value (% of NAV).
+- NAV-per-unit line chart (hover/touch read-out, accessible table).
+- Portfolio by instrument type (latest approved valuation batch).
+- Capital panel: commitments approved, receipts confirmed, subscriptions issued — per currency, never summed across currencies.
+- Investor pipeline and verification status bars; highest open risks; next compliance tasks.
 
-## Not changed
-The public `/investments/risk` page keeps its reviewed static content and is unrelated to this register.
+## Rules kept
+Exact decimal math (BigInt, no floats); simulated and operational data kept separate and labelled; sections gated by existing permissions/RLS; no new migration; no new dependency (hand-written SVG charts); no payments touched.
 
 ## Files
-Added: migration 00032, `scripts/db-tests/phase10.mjs`, `src/lib/investments/risk.ts` (+ test), `src/app/admin/investments/risk/page.tsx`.
-Modified: `investmentPermissions.ts`, `actions.ts`, `reportService.ts`, admin layout and overview page, `permissions.test.ts` (Phase 10 test; risk added to the read-only-roles exemption), `scripts/db-tests/phase5.mjs` (loads 00031-00032).
-Deleted: none. Phase 9 docs preserved in `docs/audit/phase9/`.
+New: `src/lib/investments/dashboard.ts`, `__tests__/dashboard.test.ts`, `src/components/investments/admin/dashboard/{LineChart,Kpi,Breakdown}.tsx`, `src/app/admin/investments/dashboard/page.tsx`.
+Modified: `src/app/admin/investments/layout.tsx` (nav item), `compliance.ts`, `risk.ts` (helper param types loosened, no behaviour change).
 
 ## Install
-1. Extract over the repo (after Phases 1–9).
-2. **Apply migration `00032`** (SQL editor or `supabase db push`). Not applied by extracting. Until it is applied the Risk page says the register could not be loaded; the overview tiles show a dash.
-3. No environment changes. `npm run build`.
+Extract over the repo root, `npm run build`. No migration. Migrations 00029–00032 from earlier phases must already be applied.
 
 ## Known limitations
-- No reminders or notifications; overdue reviews appear in the register and on the overview.
-- Ratings are judgements; there is no scoring policy, appetite or limit, and no link to portfolio or NAV data. Those would be separate, explicit decisions.
-- No attachments; mitigation and reasons are written notes.
-- Acceptance and closure cannot be undone; re-rate (accepted) or add a new risk instead.
-- Fund activation remains a separate approval and is not in the app.
-- Payments remain deferred. Rotate `POCHI_WEBHOOK_SECRET` (exposed in `docs/manual-payments.env.example`) before payments resume.
+- % change is between the two latest published NAVs, not time-weighted return.
+- Enquiry/profile counts cover the latest 200 rows.
+- Operational view is empty until real published data exists; defaults to Operational only when published operational NAV exists, else Simulated.
+- Payments remain deferred. Rotate the exposed `POCHI_WEBHOOK_SECRET` (docs/manual-payments.env.example) before payments resume.

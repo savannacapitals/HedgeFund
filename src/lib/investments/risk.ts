@@ -11,7 +11,7 @@ export interface RiskLite { status: string; owner_id: string; likelihood: number
 export const riskScore = (r: Pick<RiskLite, "likelihood" | "impact">) => r.likelihood * r.impact;
 export type ReviewState = "closed" | "overdue" | "today" | "soon" | "later";
 
-export function reviewState(r: Pick<RiskLite, "status" | "next_review_on">, today: string): ReviewState {
+export function reviewState(r: { status?: any; next_review_on?: any }, today: string): ReviewState {
     if (r.status === "closed") return "closed";
     if (r.next_review_on < today) return "overdue";
     if (r.next_review_on === today) return "today";
