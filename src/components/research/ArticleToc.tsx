@@ -49,7 +49,7 @@ export default function ArticleToc({ items, variant }: Props) {
     }, [items, variant]);
 
     const list = (
-        <ol className="space-y-0.5 text-[13px] leading-5">
+        <ol className="space-y-0.5 text-sm leading-5">
             {items.map((item) => {
                 const current = variant === "sidebar" && active === item.id;
                 return (
@@ -65,7 +65,7 @@ export default function ArticleToc({ items, variant }: Props) {
                                 item.level === 3 ? "pl-7 text-[12px]" : "pl-4"
                             } ${
                                 current
-                                    ? "border-terminal-gold text-terminal-gold"
+                                    ? "border-terminal-text font-medium text-terminal-text"
                                     : "border-terminal-border text-terminal-muted hover:border-terminal-muted hover:text-terminal-text"
                             }`}
                         >
@@ -82,11 +82,11 @@ export default function ArticleToc({ items, variant }: Props) {
             <details
                 open={open}
                 onToggle={(event) => setOpen((event.currentTarget as HTMLDetailsElement).open)}
-                className="group mb-10 rounded-md border border-terminal-border bg-terminal-surface"
+                className="group mb-10 rounded-2xl border border-terminal-border bg-terminal-surface"
             >
-                <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-5 font-mono text-[11px] uppercase tracking-[.18em] text-terminal-text [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-5 text-sm font-medium text-terminal-text [&::-webkit-details-marker]:hidden">
                     In this report
-                    <span aria-hidden="true" className="text-terminal-gold transition-transform group-open:rotate-45">
+                    <span aria-hidden="true" className="text-terminal-muted transition-transform group-open:rotate-45">
                         +
                     </span>
                 </summary>
@@ -99,7 +99,7 @@ export default function ArticleToc({ items, variant }: Props) {
 
     return (
         <nav aria-label="Table of contents">
-            <p className="mb-4 font-mono text-[10px] uppercase tracking-[.2em] text-terminal-muted">In this report</p>
+            <p className="mb-4 text-sm font-medium text-terminal-text">In this report</p>
             {list}
         </nav>
     );

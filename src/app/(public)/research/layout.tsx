@@ -1,9 +1,15 @@
-import { Playfair_Display, Source_Serif_4 } from "next/font/google";
+import type { CSSProperties } from "react";
 
-// Editorial typefaces are loaded for the research section only, so the rest of the site is unaffected.
-const headline = Playfair_Display({ subsets: ["latin"], variable: "--font-headline", display: "swap" });
-const editorial = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-editorial", display: "swap" });
+// Apple-system type stack: SF Pro on Apple devices, Inter (already loaded site-wide) everywhere else.
+// Overriding --font-inter for this section switches every `font-sans` element below to it, without touching the rest of the site.
+const SF_STACK = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif';
 
 export default function ResearchLayout({ children }: { children: React.ReactNode }) {
-    return <div className={`${headline.variable} ${editorial.variable}`}>{children}</div>;
+    return (
+        <div style={{ "--sf-stack": SF_STACK } as CSSProperties}>
+            <div className="antialiased" style={{ "--font-inter": "var(--sf-stack)", fontFamily: "var(--sf-stack)" } as CSSProperties}>
+                {children}
+            </div>
+        </div>
+    );
 }

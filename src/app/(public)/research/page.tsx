@@ -57,67 +57,52 @@ export default async function ResearchLibraryPage({
     return (
         <>
             {/* ---------------------------------------------------------------- Hero */}
-            <section className="relative border-b border-terminal-border">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-[.5] [mask-image:linear-gradient(to_bottom,black,transparent)]"
-                    style={{
-                        backgroundImage:
-                            "linear-gradient(to right, rgb(var(--t-border) / .55) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--t-border) / .55) 1px, transparent 1px)",
-                        backgroundSize: "64px 64px",
-                    }}
-                />
-                <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-16 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-16 lg:pb-24 lg:pt-24">
-                    <div className="lg:col-span-7">
-                        <p className="mb-7 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">
-                            <span className="h-px w-8 bg-terminal-gold" aria-hidden="true" />
-                            Savanna Research
-                        </p>
-                        <h1 className="font-sans text-[2.75rem] leading-[1.06] tracking-[-0.02em] text-terminal-text sm:text-6xl lg:text-[4.5rem]">
-                            See <span className="text-terminal-gold">beyond</span> the headline.
+            <section className="border-b border-terminal-border">
+                <div className="mx-auto grid max-w-[1240px] gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.25fr_.75fr] lg:items-end lg:gap-16 lg:px-12 lg:pb-24 lg:pt-28">
+                    <div>
+                        <p className="text-sm font-medium text-terminal-emerald">Savanna Research</p>
+                        <h1 className="mt-4 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] text-terminal-text sm:text-6xl lg:text-[4.5rem]">
+                            See beyond the headline.
                         </h1>
-                        <p className="mt-7 max-w-xl text-base leading-8 text-terminal-muted sm:text-lg">
+                        <p className="mt-6 max-w-xl text-lg leading-8 text-terminal-muted">
                             Independent analysis of African and global markets &mdash; policy, rates, credit and listed companies &mdash; written for
                             people who allocate capital carefully.
                         </p>
                         <div className="mt-9 flex flex-wrap gap-3">
                             <a
                                 href="#library"
-                                className="inline-flex min-h-[48px] items-center gap-3 rounded-[4px] bg-terminal-gold px-5 text-[13px] font-semibold text-terminal-bg transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
+                                className="inline-flex h-12 items-center gap-2 rounded-full bg-terminal-gold px-7 text-[15px] font-semibold text-terminal-bg transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
                             >
-                                Browse the library <span aria-hidden="true">&darr;</span>
+                                Browse the library
                             </a>
                             <a
                                 href="#philosophy"
-                                className="inline-flex min-h-[48px] items-center rounded-[4px] border border-terminal-border px-5 text-[13px] font-semibold text-terminal-text transition-colors hover:border-terminal-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
+                                className="inline-flex h-12 items-center rounded-full border border-terminal-border px-7 text-[15px] font-medium text-terminal-text transition hover:border-terminal-text/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
                             >
-                                Our research philosophy
+                                Our approach
                             </a>
                         </div>
                     </div>
 
-                    <aside aria-label="Research coverage" className="lg:col-span-5">
-                        <div className="rounded-md border border-terminal-border bg-terminal-surface">
-                            <div className="flex items-center justify-between border-b border-terminal-border px-5 py-3.5 font-mono text-[10px] uppercase tracking-[.18em] text-terminal-muted">
-                                <span>Coverage index</span>
-                                <span>{failed ? "Unavailable" : `${articles.length} published`}</span>
+                    <aside aria-label="Research coverage">
+                        <div className="overflow-hidden rounded-3xl border border-terminal-border bg-terminal-surface">
+                            <div className="flex items-center justify-between px-6 pb-3 pt-5 text-sm text-terminal-muted">
+                                <span>Coverage</span>
+                                <span className="tabular-nums">{failed ? "Unavailable" : `${articles.length} published`}</span>
                             </div>
                             <ul>
-                                {CORE_CATEGORIES.map((category, index) => (
-                                    <li key={category} className={index > 0 ? "border-t border-terminal-border" : undefined}>
+                                {CORE_CATEGORIES.map((category) => (
+                                    <li key={category} className="border-t border-terminal-border">
                                         <Link
                                             href={categoryHref(category)}
-                                            className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-terminal-bg/60 focus-visible:bg-terminal-bg/60 focus-visible:outline-none"
+                                            className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-terminal-text/[0.04] focus-visible:bg-terminal-text/[0.04] focus-visible:outline-none"
                                         >
-                                            <span className="w-5 font-mono text-[10px] text-terminal-gold">{String(index + 1).padStart(2, "0")}</span>
                                             <span className="min-w-0 flex-1">
-                                                <span className="block font-sans text-lg leading-tight text-terminal-text group-hover:text-terminal-gold">
-                                                    {category}
-                                                </span>
-                                                <span className="mt-1 block text-xs leading-5 text-terminal-muted">{CATEGORY_SCOPE[category]}</span>
+                                                <span className="block text-base font-semibold leading-tight text-terminal-text">{category}</span>
+                                                <span className="mt-1 block text-sm leading-5 text-terminal-muted">{CATEGORY_SCOPE[category]}</span>
                                             </span>
-                                            <span className="font-mono text-xs text-terminal-muted">{countFor(category)}</span>
-                                            <span aria-hidden="true" className="text-terminal-muted transition-transform group-hover:translate-x-0.5 group-hover:text-terminal-gold">
+                                            <span className="text-sm tabular-nums text-terminal-muted">{countFor(category)}</span>
+                                            <span aria-hidden="true" className="text-terminal-muted transition-transform group-hover:translate-x-0.5 group-hover:text-terminal-text">
                                                 &rarr;
                                             </span>
                                         </Link>
@@ -125,7 +110,7 @@ export default async function ResearchLibraryPage({
                                 ))}
                             </ul>
                             {featured && (
-                                <div className="border-t border-terminal-border px-5 py-3.5 font-mono text-[10px] uppercase tracking-[.14em] text-terminal-muted">
+                                <div className="border-t border-terminal-border px-6 py-4 text-sm text-terminal-muted">
                                     Latest publication &middot; {formatDate(featured.publishedAt)}
                                 </div>
                             )}
@@ -137,43 +122,38 @@ export default async function ResearchLibraryPage({
             {/* ---------------------------------------------------------------- Featured */}
             {featured && (
                 <section aria-labelledby="featured-heading" className="border-b border-terminal-border">
-                    <div className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
-                        <p id="featured-heading" className="mb-8 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">
-                            <span className="h-px w-8 bg-terminal-gold" aria-hidden="true" />
-                            Featured publication
-                        </p>
-                        <article className="group relative grid overflow-hidden rounded-md border border-terminal-border bg-[rgb(var(--sc-green-rgb)/0.04)] transition-colors focus-within:border-terminal-gold hover:border-terminal-gold/50 lg:grid-cols-12">
-                            <div className="relative min-h-[220px] border-b border-terminal-border bg-terminal-bg lg:col-span-5 lg:min-h-[360px] lg:border-b-0 lg:border-r">
+                    <div className="mx-auto max-w-[1240px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+                        <h2 id="featured-heading" className="mb-8 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+                            Latest report
+                        </h2>
+                        <article className="group relative grid overflow-hidden rounded-3xl border border-terminal-border bg-terminal-surface transition-colors focus-within:border-terminal-text/40 hover:border-terminal-text/25 lg:grid-cols-[.9fr_1.1fr]">
+                            <div className="relative min-h-[220px] border-b border-terminal-border bg-terminal-bg lg:min-h-[360px] lg:border-b-0 lg:border-r">
                                 <PublicationArt slug={featured.slug} category={featured.category} />
-                                <span className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[.18em] text-terminal-gold">
-                                    {featured.category}
-                                </span>
                             </div>
-                            <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7 lg:p-14">
-                                <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[.12em] text-terminal-muted">
-                                    <span className="text-terminal-gold">{featured.category}</span>
+                            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-terminal-muted">
+                                    <span className="font-medium text-terminal-emerald">{featured.category}</span>
                                     <span aria-hidden="true">&middot;</span>
                                     <time dateTime={featured.publishedAt}>{formatDate(featured.publishedAt, "long")}</time>
                                     <span aria-hidden="true">&middot;</span>
                                     <span>{featured.readingMinutes} min read</span>
                                 </div>
-                                <h2 className="font-sans text-3xl leading-[1.15] tracking-[-0.01em] text-terminal-text sm:text-4xl">
+                                <h3 className="text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-terminal-text sm:text-4xl">
                                     <Link
                                         href={`/research/${encodeURIComponent(featured.slug)}`}
-                                        className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:text-terminal-gold"
+                                        className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
                                     >
                                         {featured.title}
                                     </Link>
-                                </h2>
+                                </h3>
                                 {featured.summary && (
-                                    <p className="mt-5 line-clamp-5 max-w-2xl font-sans text-lg leading-8 text-terminal-muted">{featured.summary}</p>
+                                    <p className="mt-5 line-clamp-5 max-w-2xl text-base leading-7 text-terminal-muted">{featured.summary}</p>
                                 )}
-                                <p className="mt-8 flex items-center gap-4 text-xs text-terminal-muted">
-                                    <span className="font-semibold tracking-wide text-terminal-gold">
+                                <p className="mt-8 flex items-center gap-4 border-t border-terminal-border pt-6 text-sm text-terminal-muted">
+                                    <span className="font-medium text-terminal-emerald transition group-hover:underline">
                                         Read the report <span aria-hidden="true">&rarr;</span>
                                     </span>
-                                    <span className="h-3 w-px bg-terminal-border" aria-hidden="true" />
-                                    <span>{featured.author}</span>
+                                    <span className="ml-auto">{featured.author}</span>
                                 </p>
                             </div>
                         </article>
@@ -183,27 +163,21 @@ export default async function ResearchLibraryPage({
 
             {/* ---------------------------------------------------------------- Library */}
             <section id="library" aria-labelledby="library-heading" className="scroll-mt-24">
-                <div className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
-                    <div className="mb-10 max-w-2xl">
-                        <p className="mb-4 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">
-                            <span className="h-px w-8 bg-terminal-gold" aria-hidden="true" />
-                            Publication library
-                        </p>
-                        <h2 id="library-heading" className="font-sans text-3xl leading-tight tracking-[-0.01em] text-terminal-text sm:text-4xl">
-                            Every report, in one place.
-                        </h2>
-                    </div>
+                <div className="mx-auto max-w-[1240px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+                    <h2 id="library-heading" className="mb-10 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+                        All research
+                    </h2>
 
                     {failed ? (
-                        <div className="rounded-md border border-terminal-border bg-terminal-surface px-6 py-12 text-center">
-                            <p className="font-sans text-xl text-terminal-text">The library is temporarily unavailable.</p>
+                        <div className="rounded-3xl border border-terminal-border bg-terminal-surface px-6 py-12 text-center">
+                            <p className="text-xl font-semibold tracking-[-0.02em] text-terminal-text">The library is temporarily unavailable.</p>
                             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-terminal-muted">
                                 We could not load the publications just now. Please refresh the page in a moment.
                             </p>
                         </div>
                     ) : articles.length === 0 ? (
-                        <div className="rounded-md border border-terminal-border bg-terminal-surface px-6 py-14 text-center">
-                            <p className="font-sans text-xl text-terminal-text">No publications are live yet.</p>
+                        <div className="rounded-3xl border border-terminal-border bg-terminal-surface px-6 py-14 text-center">
+                            <p className="text-xl font-semibold tracking-[-0.02em] text-terminal-text">No publications are live yet.</p>
                             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-terminal-muted">
                                 Reports appear here as soon as the research desk publishes them.
                             </p>
@@ -222,27 +196,23 @@ export default async function ResearchLibraryPage({
 
             {/* ---------------------------------------------------------------- Philosophy */}
             <section id="philosophy" aria-labelledby="philosophy-heading" className="scroll-mt-24 border-t border-terminal-border bg-[var(--sc-section-alt)]">
-                <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
-                    <div className="lg:col-span-5">
-                        <p className="mb-5 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">
-                            <span className="h-px w-8 bg-terminal-gold" aria-hidden="true" />
-                            Research philosophy
-                        </p>
-                        <h2 id="philosophy-heading" className="font-sans text-3xl leading-[1.15] tracking-[-0.01em] text-terminal-text sm:text-4xl lg:text-[2.6rem]">
+                <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:px-12 lg:py-24">
+                    <div>
+                        <h2 id="philosophy-heading" className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-terminal-text sm:text-4xl lg:text-5xl">
                             Rigour before narrative.
                         </h2>
-                        <p className="mt-6 max-w-md font-sans text-lg leading-8 text-terminal-muted">
+                        <p className="mt-6 max-w-md text-lg leading-8 text-terminal-muted">
                             African markets are too often read through borrowed frameworks. Our research starts from how institutions, liquidity and
                             policy actually work on the ground, and holds every conclusion to a global standard of evidence.
                         </p>
                     </div>
-                    <ol className="lg:col-span-7">
+                    <ol>
                         {PRINCIPLES.map((principle, index) => (
-                            <li key={principle.title} className={`grid grid-cols-[2.5rem_1fr] gap-4 py-7 sm:grid-cols-[3.5rem_1fr] ${index === 0 ? "border-t" : ""} border-b border-terminal-border`}>
-                                <span className="pt-1 font-mono text-xs text-terminal-gold">{String(index + 1).padStart(2, "0")}</span>
+                            <li key={principle.title} className={`grid grid-cols-[2.5rem_1fr] gap-4 border-b border-terminal-border py-7 sm:grid-cols-[3.5rem_1fr] ${index === 0 ? "border-t" : ""}`}>
+                                <span className="pt-0.5 text-base text-terminal-muted tabular-nums">{index + 1}</span>
                                 <div>
-                                    <h3 className="font-sans text-xl leading-snug text-terminal-text">{principle.title}</h3>
-                                    <p className="mt-2 max-w-xl text-sm leading-7 text-terminal-muted">{principle.body}</p>
+                                    <h3 className="text-xl font-semibold leading-snug tracking-[-0.02em] text-terminal-text">{principle.title}</h3>
+                                    <p className="mt-2 max-w-xl text-base leading-7 text-terminal-muted">{principle.body}</p>
                                 </div>
                             </li>
                         ))}

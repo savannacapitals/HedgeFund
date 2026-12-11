@@ -40,41 +40,40 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
         <article>
             {/* ---------------------------------------------------------------- Header */}
             <header className="border-b border-terminal-border">
-                <div className="mx-auto max-w-7xl px-6 pb-10 pt-8 sm:pb-14 sm:pt-10">
+                <div className="mx-auto max-w-[1240px] px-5 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-10 lg:px-12">
                     <Link
                         href="/research#library"
-                        className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[.16em] text-terminal-muted transition-colors hover:text-terminal-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
+                        className="inline-flex min-h-[44px] items-center gap-2 text-sm text-terminal-muted transition-colors hover:text-terminal-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
                     >
-                        <span aria-hidden="true">&larr;</span> Research library
+                        <span aria-hidden="true">&larr;</span> Research
                     </Link>
 
                     <div className="mt-8 max-w-4xl">
-                        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[.14em] text-terminal-muted">
-                            <Link
-                                href={categoryHref(article.category)}
-                                className="rounded-[3px] border border-terminal-gold/50 px-2.5 py-1 text-terminal-gold transition-colors hover:bg-terminal-gold hover:text-terminal-bg"
-                            >
+                        <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-terminal-muted">
+                            <Link href={categoryHref(article.category)} className="font-medium text-terminal-emerald hover:underline">
                                 {article.category}
                             </Link>
+                            <span aria-hidden="true">&middot;</span>
                             <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, "long")}</time>
+                            <span aria-hidden="true">&middot;</span>
                             <span>{article.readingMinutes} min read</span>
                         </div>
-                        <h1 className="font-sans text-[1.85rem] leading-[1.15] tracking-[-0.02em] text-terminal-text sm:text-4xl lg:text-[2.75rem]">
+                        <h1 className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.035em] text-terminal-text sm:text-5xl lg:text-[3.5rem]">
                             {article.title}
                         </h1>
-                        <p className="mt-7 text-sm text-terminal-muted">
-                            By <span className="font-semibold text-terminal-text">{article.author}</span>
+                        <p className="mt-6 text-base text-terminal-muted">
+                            By <span className="font-medium text-terminal-text">{article.author}</span>
                         </p>
                     </div>
 
-                    <div className="mt-10 h-20 overflow-hidden rounded-md border border-terminal-border bg-terminal-bg sm:h-28">
+                    <div className="mt-10 h-20 overflow-hidden rounded-2xl border border-terminal-border bg-terminal-bg sm:h-28">
                         <PublicationArt slug={article.slug} category={article.category} />
                     </div>
                 </div>
             </header>
 
             {/* ---------------------------------------------------------------- Reading area */}
-            <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+            <div className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
                 <div className={showToc ? "grid gap-x-16 lg:grid-cols-[15rem_minmax(0,44rem)] lg:justify-center" : "mx-auto max-w-[44rem]"}>
                     {showToc && (
                         <aside className="hidden lg:block">
@@ -86,14 +85,11 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
 
                     <div className="min-w-0">
                         {article.summary && (
-                            <section
-                                aria-labelledby="executive-summary"
-                                className="mb-12 rounded-md border border-terminal-border border-l-[3px] border-l-terminal-gold bg-terminal-surface p-6 sm:p-8"
-                            >
-                                <h2 id="executive-summary" className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">
-                                    Executive summary
+                            <section aria-labelledby="executive-summary" className="mb-12 rounded-3xl bg-terminal-surface p-6 sm:p-8">
+                                <h2 id="executive-summary" className="mb-3 text-sm font-medium text-terminal-emerald">
+                                    Summary
                                 </h2>
-                                <p className="font-sans text-[1.2rem] leading-[1.7] text-terminal-text sm:text-[1.35rem]">{article.summary}</p>
+                                <p className="text-[1.2rem] leading-[1.6] tracking-[-0.01em] text-terminal-text sm:text-[1.35rem]">{article.summary}</p>
                             </section>
                         )}
 
@@ -108,13 +104,13 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                         {/* ------------------------------------------------ Tags */}
                         {article.tags.length > 0 && (
                             <div className="mt-14 border-t border-terminal-border pt-8">
-                                <p className="mb-4 font-mono text-[10px] uppercase tracking-[.2em] text-terminal-muted">Topics</p>
+                                <p className="mb-4 text-sm text-terminal-muted">Topics</p>
                                 <ul className="flex flex-wrap gap-2">
                                     {article.tags.map((tag) => (
                                         <li key={tag}>
                                             <Link
                                                 href={tagHref(tag)}
-                                                className="inline-flex min-h-[36px] items-center rounded-[4px] border border-terminal-border px-3 font-mono text-[11px] text-terminal-muted transition-colors hover:border-terminal-gold/60 hover:text-terminal-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold"
+                                                className="inline-flex min-h-[36px] items-center rounded-full bg-terminal-text/[0.06] px-4 text-sm text-terminal-muted transition-colors hover:text-terminal-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold"
                                             >
                                                 {tag}
                                             </Link>
@@ -125,8 +121,8 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                         )}
 
                         {/* ------------------------------------------------ Disclaimer */}
-                        <aside role="note" aria-labelledby="research-disclaimer" className="mt-12 rounded-md border border-terminal-border bg-terminal-surface p-6">
-                            <h2 id="research-disclaimer" className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[.2em] text-terminal-gold">
+                        <aside role="note" aria-labelledby="research-disclaimer" className="mt-12 rounded-2xl border border-terminal-border p-6">
+                            <h2 id="research-disclaimer" className="mb-3 text-sm font-semibold text-terminal-text">
                                 Research disclaimer
                             </h2>
                             <p className="text-[13px] leading-6 text-terminal-muted">
@@ -143,9 +139,9 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                         <div className="mt-10 border-t border-terminal-border pt-8">
                             <Link
                                 href="/research#library"
-                                className="inline-flex min-h-[48px] items-center gap-3 rounded-[4px] border border-terminal-border px-5 text-[13px] font-semibold text-terminal-text transition-colors hover:border-terminal-gold/60 hover:text-terminal-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
+                                className="inline-flex h-12 items-center gap-2 rounded-full border border-terminal-border px-7 text-[15px] font-medium text-terminal-text transition hover:border-terminal-text/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
                             >
-                                <span aria-hidden="true">&larr;</span> Return to the research library
+                                <span aria-hidden="true">&larr;</span> Back to research
                             </Link>
                         </div>
                     </div>

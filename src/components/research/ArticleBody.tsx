@@ -30,7 +30,7 @@ function renderInline(text: string): ReactNode[] {
                     key={index}
                     href={link[2]}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="text-terminal-gold underline decoration-terminal-gold/40 underline-offset-4 transition-colors hover:decoration-terminal-gold"
+                    className="text-terminal-emerald underline decoration-terminal-emerald/40 underline-offset-4 transition-colors hover:decoration-terminal-emerald"
                 >
                     {link[1]}
                 </a>
@@ -42,7 +42,7 @@ function renderInline(text: string): ReactNode[] {
 
 export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
     return (
-        <div className="font-sans text-[1.0625rem] leading-[1.8] text-terminal-text/90 sm:text-[1.1875rem] sm:leading-[1.85]">
+        <div className="font-sans text-[1.0625rem] leading-[1.75] text-terminal-text/90 sm:text-[1.1875rem] sm:leading-[1.8]">
             {blocks.map((block, index) => {
                 switch (block.type) {
                     case "heading":
@@ -50,7 +50,7 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                             <h2
                                 key={index}
                                 id={block.id}
-                                className="mb-5 mt-14 scroll-mt-28 border-t border-terminal-border pt-8 font-sans text-[1.6rem] leading-[1.25] tracking-[-0.01em] text-terminal-text first:mt-0 first:border-t-0 first:pt-0 sm:text-[1.9rem]"
+                                className="mb-5 mt-14 scroll-mt-28 border-t border-terminal-border pt-8 font-sans text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.03em] text-terminal-text first:mt-0 first:border-t-0 first:pt-0 sm:text-[1.9rem]"
                             >
                                 {block.text}
                             </h2>
@@ -58,7 +58,7 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                             <h3
                                 key={index}
                                 id={block.id}
-                                className="mb-3 mt-10 scroll-mt-28 font-sans text-[1.2rem] font-semibold leading-snug text-terminal-text sm:text-[1.35rem]"
+                                className="mb-3 mt-10 scroll-mt-28 font-sans text-[1.2rem] font-semibold leading-snug tracking-[-0.02em] text-terminal-text sm:text-[1.35rem]"
                             >
                                 {block.text}
                             </h3>
@@ -70,11 +70,11 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                             </li>
                         ));
                         return block.ordered ? (
-                            <ol key={index} className="mb-6 list-decimal space-y-3 pl-7 marker:font-mono marker:text-[.8em] marker:text-terminal-gold">
+                            <ol key={index} className="mb-6 list-decimal space-y-3 pl-7 marker:text-terminal-muted">
                                 {items}
                             </ol>
                         ) : (
-                            <ul key={index} className="mb-6 list-disc space-y-3 pl-6 marker:text-terminal-gold">
+                            <ul key={index} className="mb-6 list-disc space-y-3 pl-6 marker:text-terminal-muted">
                                 {items}
                             </ul>
                         );
@@ -83,7 +83,7 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                         return (
                             <blockquote
                                 key={index}
-                                className="my-9 whitespace-pre-line border-l-2 border-terminal-gold pl-6 text-[1.2em] italic leading-[1.6] text-terminal-text"
+                                className="my-9 whitespace-pre-line border-l-2 border-terminal-text/30 pl-6 text-[1.15em] leading-[1.6] text-terminal-text"
                             >
                                 {renderInline(block.text)}
                             </blockquote>

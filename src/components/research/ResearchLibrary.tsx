@@ -76,7 +76,7 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
 
     return (
         <div>
-            <div className="mb-8 border-y border-terminal-border py-5">
+            <div className="mb-8">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     <div role="group" aria-label="Filter by category" className="-mx-1 flex flex-wrap gap-2">
                         {categories.map((item) => {
@@ -88,14 +88,14 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                                     type="button"
                                     aria-pressed={active}
                                     onClick={() => selectCategory(item)}
-                                    className={`inline-flex min-h-[40px] items-center gap-2 rounded-[4px] border px-3.5 text-[13px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold ${
+                                    className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold ${
                                         active
-                                            ? "border-terminal-gold bg-terminal-gold font-semibold text-terminal-bg"
-                                            : "border-terminal-border text-terminal-muted hover:border-terminal-gold/60 hover:text-terminal-text"
+                                            ? "bg-terminal-text text-terminal-bg"
+                                            : "bg-terminal-text/[0.06] text-terminal-muted hover:text-terminal-text"
                                     }`}
                                 >
                                     {item}
-                                    <span className={`font-mono text-[10px] ${active ? "text-terminal-bg/70" : "text-terminal-muted/70"}`}>{count}</span>
+                                    <span className={`text-xs tabular-nums ${active ? "text-terminal-bg/60" : "text-terminal-muted/70"}`}>{count}</span>
                                 </button>
                             );
                         })}
@@ -107,7 +107,7 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                         </label>
                         <svg
                             viewBox="0 0 20 20"
-                            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-terminal-muted"
+                            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-terminal-muted"
                             fill="none"
                             stroke="currentColor"
                             strokeWidth={1.6}
@@ -123,14 +123,14 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                             onChange={(event) => setQuery(event.target.value)}
                             placeholder="Search titles, summaries, categories"
                             autoComplete="off"
-                            className="h-11 w-full rounded-[4px] border border-terminal-border bg-terminal-bg pl-10 pr-10 text-base text-terminal-text placeholder:text-terminal-muted/70 focus:border-terminal-gold focus:outline-none sm:text-sm"
+                            className="h-11 w-full rounded-full border border-terminal-border bg-terminal-surface pl-11 pr-10 text-base text-terminal-text placeholder:text-terminal-muted/70 focus:border-terminal-emerald focus:outline-none sm:text-sm"
                         />
                         {query && (
                             <button
                                 type="button"
                                 onClick={() => setQuery("")}
                                 aria-label="Clear search"
-                                className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-[4px] text-terminal-muted hover:text-terminal-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold"
+                                className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-terminal-muted hover:text-terminal-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold"
                             >
                                 <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true">
                                     <path d="M5 5l10 10M15 5L5 15" />
@@ -139,7 +139,7 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                         )}
                     </div>
                 </div>
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[.14em] text-terminal-muted" role="status" aria-live="polite">
+                <p className="mt-4 text-sm text-terminal-muted" role="status" aria-live="polite">
                     {status}
                 </p>
             </div>
@@ -149,30 +149,29 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                     {visible.map((article) => (
                         <article
                             key={article.id}
-                            className="group relative flex flex-col overflow-hidden rounded-md border border-terminal-border bg-terminal-surface transition-colors focus-within:border-terminal-gold hover:border-terminal-gold/50"
+                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-terminal-border bg-terminal-surface transition-colors focus-within:border-terminal-text/40 hover:border-terminal-text/25"
                         >
                             <div className="relative h-36 border-b border-terminal-border bg-terminal-bg">
                                 <PublicationArt slug={article.slug} category={article.category} />
-                                <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[.18em] text-terminal-gold">
-                                    {article.category}
-                                </span>
                             </div>
                             <div className="flex flex-1 flex-col p-5 sm:p-6">
-                                <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-terminal-muted">
+                                <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-terminal-muted">
+                                    <span className="font-medium text-terminal-emerald">{article.category}</span>
+                                    <span aria-hidden="true">&middot;</span>
                                     <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
                                     <span aria-hidden="true">&middot;</span>
                                     <span>{article.readingMinutes} min read</span>
                                 </div>
-                                <h3 className="font-sans text-[1.3rem] leading-snug text-terminal-text">
+                                <h3 className="text-xl font-semibold leading-snug tracking-[-0.02em] text-terminal-text">
                                     <Link
                                         href={`/research/${encodeURIComponent(article.slug)}`}
-                                        className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:text-terminal-gold"
+                                        className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
                                     >
                                         {article.title}
                                     </Link>
                                 </h3>
-                                {article.summary && <p className="mt-3 line-clamp-3 text-sm leading-6 text-terminal-muted">{article.summary}</p>}
-                                <span className="mt-auto pt-6 text-xs font-semibold tracking-wide text-terminal-gold">
+                                {article.summary && <p className="mt-3 line-clamp-3 text-[15px] leading-6 text-terminal-muted">{article.summary}</p>}
+                                <span className="mt-auto pt-6 text-sm font-medium text-terminal-emerald">
                                     Read the report <span aria-hidden="true">&rarr;</span>
                                 </span>
                             </div>
@@ -182,8 +181,8 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
             )}
 
             {visible.length === 0 && filtering && (
-                <div className="rounded-md border border-terminal-border bg-terminal-surface px-6 py-12 text-center">
-                    <p className="font-sans text-xl text-terminal-text">No publications match.</p>
+                <div className="rounded-3xl border border-terminal-border bg-terminal-surface px-6 py-12 text-center">
+                    <p className="text-xl font-semibold tracking-[-0.02em] text-terminal-text">No publications match.</p>
                     <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-terminal-muted">
                         {category !== ALL && !tokens.length
                             ? `There is nothing published under ${category} yet. New reports appear here as soon as they are released.`
@@ -192,7 +191,7 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                     <button
                         type="button"
                         onClick={clearAll}
-                        className="mt-6 inline-flex min-h-[40px] items-center rounded-[4px] border border-terminal-border px-4 text-[13px] text-terminal-text hover:border-terminal-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold"
+                        className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-terminal-border px-5 text-sm font-medium text-terminal-text hover:border-terminal-text/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold"
                     >
                         Show all publications
                     </button>
@@ -200,7 +199,7 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
             )}
 
             {visible.length === 0 && !filtering && articles.length > 0 && (
-                <p className="rounded-md border border-dashed border-terminal-border px-6 py-10 text-center text-sm leading-6 text-terminal-muted">
+                <p className="rounded-2xl border border-dashed border-terminal-border px-6 py-10 text-center text-sm leading-6 text-terminal-muted">
                     The featured report above is the only publication so far. Further reports appear here as soon as they are released.
                 </p>
             )}
