@@ -7,6 +7,9 @@ import { createClient } from "@/lib/supabase/client";
 import BrandMark from "@/components/BrandMark";
 import ManualPayPanel from "@/components/ManualPayPanel";
 
+// Apple-system type stack: SF Pro on Apple devices, Inter (already loaded) everywhere else.
+const SF_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif';
+
 const POLL_EVERY_MS = 8000;
 
 interface Token {
@@ -231,11 +234,11 @@ export default function CheckoutPage() {
     };
 
     const shell = (title: string, text: string, action?: React.ReactNode, success?: boolean) => (
-        <div className="min-h-screen bg-terminal-bg text-terminal-text flex flex-col">
+        <div className="min-h-screen bg-terminal-bg text-terminal-text antialiased flex flex-col" style={{ fontFamily: SF_FONT }}>
             <header className="border-b border-terminal-border/80 bg-terminal-bg/95 backdrop-blur-md sticky top-0 z-20">
                 <div className="max-w-3xl mx-auto px-5 h-14 flex items-center justify-between">
                     <BrandMark height={44} />
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-terminal-muted">
+                    <div className="flex items-center gap-1.5 text-xs text-terminal-muted">
                         <LockIcon />
                         <span>Secure checkout</span>
                     </div>
@@ -252,7 +255,7 @@ export default function CheckoutPage() {
                         {success ? <CheckCircle className="w-7 h-7" /> : <ShieldIcon className="w-6 h-6" />}
                     </div>
                     <h1 className="text-xl sm:text-2xl font-semibold tracking-tight mb-2">{title}</h1>
-                    <p className="text-sm text-terminal-muted leading-relaxed mb-8 font-mono">{text}</p>
+                    <p className="text-sm text-terminal-muted leading-relaxed mb-8">{text}</p>
                     {action}
                 </div>
             </div>
@@ -260,13 +263,13 @@ export default function CheckoutPage() {
     );
 
     const goldBtn =
-        "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-terminal-gold text-terminal-bg text-xs font-mono font-bold tracking-wide hover:bg-terminal-gold/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-terminal-bg";
+        "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-terminal-gold text-terminal-bg text-xs font-bold hover:bg-terminal-gold/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-terminal-bg";
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-terminal-bg text-terminal-text flex flex-col items-center justify-center gap-4">
+            <div className="min-h-screen bg-terminal-bg text-terminal-text antialiased flex flex-col items-center justify-center gap-4" style={{ fontFamily: SF_FONT }}>
                 <Spinner className="w-6 h-6 text-terminal-gold" />
-                <p className="font-mono text-[11px] tracking-widest text-terminal-muted uppercase">Loading secure checkout</p>
+                <p className="text-xs text-terminal-muted">Loading checkout…</p>
             </div>
         );
     }
@@ -276,7 +279,7 @@ export default function CheckoutPage() {
             "Order not found",
             "This transaction reference is invalid or has expired.",
             <Link href="/academy" className={goldBtn}>
-                Return to Academy
+                Back to courses
             </Link>
         );
     }
@@ -326,7 +329,7 @@ export default function CheckoutPage() {
             "Order unavailable",
             "This order can no longer be paid. Please start a new enrolment.",
             <Link href="/academy" className={goldBtn}>
-                Return to Academy
+                Back to courses
             </Link>
         );
     }
@@ -336,7 +339,7 @@ export default function CheckoutPage() {
             "Payment window closed",
             "This payment expired before it was received. If you already sent funds, contact support with your transaction ID.",
             <Link href="/academy" className={goldBtn}>
-                Return to Academy
+                Back to courses
             </Link>
         );
     }
@@ -364,19 +367,15 @@ export default function CheckoutPage() {
                     : order.courses?.title || "Academy Course Access";
 
     return (
-        <div className="min-h-screen bg-terminal-bg text-terminal-text flex flex-col">
+        <div className="min-h-screen bg-terminal-bg text-terminal-text antialiased flex flex-col" style={{ fontFamily: SF_FONT }}>
             {/* Top bar */}
             <header className="border-b border-terminal-border/80 bg-terminal-bg/95 backdrop-blur-md sticky top-0 z-20">
                 <div className="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
                     <BrandMark height={44} />
                     <div className="flex items-center gap-3">
-                        <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-terminal-muted">
+                        <div className="flex items-center gap-1.5 text-xs text-terminal-muted">
                             <LockIcon />
-                            <span>Encrypted · TLS 1.3</span>
-                        </div>
-                        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terminal-emerald/10 border border-terminal-emerald/25 text-terminal-emerald text-[10px] font-mono font-semibold tracking-wide">
-                            <span className="w-1.5 h-1.5 rounded-full bg-terminal-emerald animate-pulse" />
-                            Secure
+                            <span>Secure checkout</span>
                         </div>
                     </div>
                 </div>
@@ -385,13 +384,10 @@ export default function CheckoutPage() {
             <main className="flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12">
                 {/* Page intro */}
                 <div className="mb-8 sm:mb-10">
-                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-terminal-gold mb-2">
-                        Institutional checkout
-                    </p>
-                    <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-terminal-text">
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-terminal-text">
                         Complete your payment
                     </h1>
-                    <p className="mt-2 text-sm text-terminal-muted max-w-xl leading-relaxed">
+                    <p className="mt-3 text-base text-terminal-muted max-w-xl leading-7">
                         Choose how you want to pay. Access unlocks automatically once payment is confirmed.
                     </p>
                 </div>
@@ -400,32 +396,32 @@ export default function CheckoutPage() {
                     {/* Left: order summary (sticky on desktop) */}
                     <aside className="lg:col-span-4 order-2 lg:order-1">
                         <div className="lg:sticky lg:top-24 space-y-4">
-                            <div className="rounded-xl border border-terminal-border bg-terminal-surface overflow-hidden shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset]">
+                            <div className="rounded-2xl border border-terminal-border bg-terminal-surface overflow-hidden shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset]">
                                 <div className="px-5 py-4 border-b border-terminal-border/70">
-                                    <h2 className="text-[11px] font-mono uppercase tracking-wider text-terminal-muted">Order summary</h2>
+                                    <h2 className="text-xs text-terminal-muted">Order summary</h2>
                                 </div>
                                 <div className="p-5 space-y-4">
                                     <div>
                                         <p className="text-sm font-medium text-terminal-text leading-snug">{productTitle}</p>
-                                        <p className="mt-1 text-[11px] font-mono text-terminal-muted">Order · {orderId.slice(0, 8)}…</p>
+                                        <p className="mt-1 text-xs text-terminal-muted">Order · {orderId.slice(0, 8)}…</p>
                                     </div>
 
                                     <div className="space-y-2.5 pt-1 border-t border-terminal-border/60">
-                                        <div className="flex justify-between text-xs font-mono text-terminal-muted">
+                                        <div className="flex justify-between text-xs text-terminal-muted">
                                             <span>Subtotal</span>
                                             <span className="text-terminal-text">
                                                 {discount > 0 ? subtotal : total} {order.currency}
                                             </span>
                                         </div>
                                         {discount > 0 && (
-                                            <div className="flex justify-between text-xs font-mono text-terminal-emerald">
+                                            <div className="flex justify-between text-xs text-terminal-emerald">
                                                 <span>{order.promotion_code ? `Promo · ${order.promotion_code}` : "Opening offer"}</span>
                                                 <span>−{discount.toFixed(2)} {order.currency}</span>
                                             </div>
                                         )}
                                         <div className="flex justify-between items-baseline pt-2 border-t border-terminal-border/60">
-                                            <span className="text-xs font-mono font-semibold text-terminal-text">Total due</span>
-                                            <span className="text-lg font-mono font-bold text-terminal-gold tabular-nums">
+                                            <span className="text-xs font-semibold text-terminal-text">Total due</span>
+                                            <span className="text-lg font-bold text-terminal-gold tabular-nums">
                                                 {method === "crypto"
                                                     ? payment
                                                         ? `${payment.amountDue} ${coin}`
@@ -435,7 +431,7 @@ export default function CheckoutPage() {
                                         </div>
                                     </div>
 
-                                    <p className="text-[11px] text-terminal-muted leading-relaxed pt-1">
+                                    <p className="text-xs text-terminal-muted leading-relaxed pt-1">
                                         {method === "crypto"
                                             ? "USDC and USDT are dollar-pegged. 1 coin ≈ 1 USD."
                                             : "Exact amount in local currency is shown with the payment instructions."}
@@ -444,11 +440,11 @@ export default function CheckoutPage() {
                             </div>
 
                             {/* Trust strip */}
-                            <div className="rounded-xl border border-terminal-border/70 bg-terminal-surface/50 px-4 py-3.5 flex items-start gap-3">
+                            <div className="rounded-2xl border border-terminal-border/70 bg-terminal-surface/50 px-4 py-3.5 flex items-start gap-3">
                                 <ShieldIcon className="w-4 h-4 text-terminal-gold shrink-0 mt-0.5" />
                                 <div>
-                                    <p className="text-[11px] font-medium text-terminal-text">Protected payment</p>
-                                    <p className="text-[11px] text-terminal-muted leading-relaxed mt-0.5">
+                                    <p className="text-xs font-medium text-terminal-text">Protected payment</p>
+                                    <p className="text-xs text-terminal-muted leading-relaxed mt-0.5">
                                         Your funds go directly to Savanna Capitals. Access is granted only after confirmation.
                                     </p>
                                 </div>
@@ -460,7 +456,7 @@ export default function CheckoutPage() {
                     <section className="lg:col-span-8 order-1 lg:order-2 space-y-6">
                         {/* Method selector — card style */}
                         <div>
-                            <h2 className="text-[11px] font-mono uppercase tracking-wider text-terminal-muted mb-3">
+                            <h2 className="text-sm font-medium text-terminal-muted mb-3">
                                 Payment method
                             </h2>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -472,15 +468,13 @@ export default function CheckoutPage() {
                                             key={id}
                                             type="button"
                                             onClick={() => setMethod(id)}
-                                            className={`relative text-left rounded-xl border px-4 py-3.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-terminal-bg ${active
+                                            className={`relative text-left rounded-2xl border px-4 py-3.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-terminal-bg ${active
                                                     ? "border-terminal-gold bg-terminal-gold/5 shadow-[0_0_0_1px_rgba(212,175,55,0.25)]"
                                                     : "border-terminal-border bg-terminal-surface hover:border-terminal-border hover:bg-terminal-surface/80"
                                                 }`}
                                         >
                                             {meta.recommended && (
-                                                <span className="absolute -top-2 right-3 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold tracking-wide bg-terminal-gold text-terminal-bg">
-                                                    RECOMMENDED
-                                                </span>
+                                                <span className="absolute top-3.5 right-4 text-xs font-medium text-terminal-emerald">Recommended</span>
                                             )}
                                             <div className="flex items-center gap-2 mb-1">
                                                 <span
@@ -493,7 +487,7 @@ export default function CheckoutPage() {
                                                     {meta.label}
                                                 </span>
                                             </div>
-                                            <p className="text-[11px] text-terminal-muted leading-snug pl-[22px]">{meta.description}</p>
+                                            <p className="text-xs text-terminal-muted leading-snug pl-[22px]">{meta.description}</p>
                                         </button>
                                     );
                                 })}
@@ -501,13 +495,13 @@ export default function CheckoutPage() {
                         </div>
 
                         {/* Payment panel */}
-                        <div className="rounded-xl border border-terminal-border bg-terminal-surface overflow-hidden shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset]">
+                        <div className="rounded-2xl border border-terminal-border bg-terminal-surface overflow-hidden shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset]">
                             <div className="px-5 py-4 border-b border-terminal-border/70 flex items-center justify-between gap-3">
-                                <h2 className="text-[11px] font-mono uppercase tracking-wider text-terminal-muted">
+                                <h2 className="text-xs text-terminal-muted">
                                     {METHOD_META[method].label}
                                 </h2>
                                 {method === "crypto" && payment?.status === "pending" && (
-                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-terminal-muted">
+                                    <span className="inline-flex items-center gap-1.5 text-xs text-terminal-muted">
                                         <Spinner className="w-3 h-3" />
                                         Listening for payment…
                                     </span>
@@ -522,7 +516,7 @@ export default function CheckoutPage() {
                                 {method === "crypto" && (
                                     <>
                                         {info && !info.available && (
-                                            <div className="rounded-lg border border-terminal-gold/30 bg-terminal-gold/5 px-4 py-3.5 text-xs font-mono text-terminal-gold">
+                                            <div className="rounded-xl border border-terminal-gold/30 bg-terminal-gold/5 px-4 py-3.5 text-xs text-terminal-gold">
                                                 Crypto payments are not available yet. Please check back soon or use another method.
                                             </div>
                                         )}
@@ -535,7 +529,7 @@ export default function CheckoutPage() {
                                                     on-chain.
                                                 </p>
                                                 {errorMessage && (
-                                                    <p className="text-xs font-mono text-red-400 bg-red-500/5 border border-red-500/20 rounded-lg px-3 py-2">
+                                                    <p className="text-xs text-red-400 bg-red-500/5 border border-red-500/20 rounded-xl px-3 py-2">
                                                         {errorMessage}
                                                     </p>
                                                 )}
@@ -543,7 +537,7 @@ export default function CheckoutPage() {
                                                     type="button"
                                                     onClick={startPayment}
                                                     disabled={starting}
-                                                    className="w-full py-3 rounded-md bg-terminal-gold text-terminal-bg font-semibold text-xs font-mono tracking-wider hover:bg-terminal-gold/90 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-terminal-surface"
+                                                    className="w-full py-3 rounded-full bg-terminal-gold text-terminal-bg font-semibold text-xs hover:bg-terminal-gold/90 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-terminal-surface"
                                                 >
                                                     {starting ? (
                                                         <>
@@ -567,7 +561,7 @@ export default function CheckoutPage() {
                                                                 key={c}
                                                                 type="button"
                                                                 onClick={() => setCoin(c)}
-                                                                className={`px-3.5 py-1.5 rounded-md border text-xs font-mono font-bold transition-colors ${coin === c
+                                                                className={`px-3.5 py-1.5 rounded-full border text-xs font-bold transition-colors ${coin === c
                                                                         ? "border-terminal-gold text-terminal-gold bg-terminal-gold/5"
                                                                         : "border-terminal-border text-terminal-muted hover:text-terminal-text"
                                                                     }`}
@@ -582,7 +576,7 @@ export default function CheckoutPage() {
                                                                 key={n.id}
                                                                 type="button"
                                                                 onClick={() => setNetworkId(n.id)}
-                                                                className={`px-3 py-1.5 rounded-md border text-xs font-mono transition-colors ${n.id === networkId
+                                                                className={`px-3 py-1.5 rounded-full border text-xs transition-colors ${n.id === networkId
                                                                         ? "border-terminal-gold text-terminal-gold bg-terminal-gold/5"
                                                                         : "border-terminal-border text-terminal-muted hover:text-terminal-text"
                                                                     }`}
@@ -598,11 +592,11 @@ export default function CheckoutPage() {
                                                         <div className="flex flex-col sm:flex-row gap-6">
                                                             <div className="shrink-0 mx-auto sm:mx-0">
                                                                 {qr ? (
-                                                                    <div className="rounded-xl bg-white p-2.5 shadow-sm">
-                                                                        <img src={qr} alt="Payment QR code" className="w-52 h-52 rounded-md" />
+                                                                    <div className="rounded-2xl bg-white p-2.5 shadow-sm">
+                                                                        <img src={qr} alt="Payment QR code" className="w-52 h-52 rounded-xl" />
                                                                     </div>
                                                                 ) : (
-                                                                    <div className="w-52 h-52 rounded-xl bg-terminal-bg border border-terminal-border flex items-center justify-center">
+                                                                    <div className="w-52 h-52 rounded-2xl bg-terminal-bg border border-terminal-border flex items-center justify-center">
                                                                         <Spinner className="w-5 h-5 text-terminal-muted" />
                                                                     </div>
                                                                 )}
@@ -610,39 +604,39 @@ export default function CheckoutPage() {
 
                                                             <div className="space-y-4 min-w-0 flex-1">
                                                                 <div>
-                                                                    <span className="block font-mono text-[10px] uppercase tracking-wider text-terminal-muted mb-1.5">
+                                                                    <span className="block text-xs text-terminal-muted mb-1.5">
                                                                         Send exactly
                                                                     </span>
                                                                     <div className="flex items-center gap-2.5 flex-wrap">
-                                                                        <span className="text-2xl sm:text-3xl font-mono font-bold text-terminal-gold tabular-nums tracking-tight">
+                                                                        <span className="text-2xl sm:text-3xl font-bold text-terminal-gold tabular-nums tracking-tight">
                                                                             {payment.amountDue}{" "}
                                                                             <span className="text-base font-semibold text-terminal-gold/80">{coin}</span>
                                                                         </span>
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => copy(payment.amountDue, "amount")}
-                                                                            className="px-2.5 py-1 rounded-md border border-terminal-border text-[10px] font-mono font-semibold hover:bg-terminal-bg transition-colors"
+                                                                            className="px-2.5 py-1 rounded-full border border-terminal-border text-xs font-semibold hover:bg-terminal-bg transition-colors"
                                                                         >
                                                                             {copied === "amount" ? "Copied" : "Copy"}
                                                                         </button>
                                                                     </div>
-                                                                    <p className="text-[11px] text-terminal-gold/90 mt-1.5 leading-snug">
+                                                                    <p className="text-xs text-terminal-gold/90 mt-1.5 leading-snug">
                                                                         Do not round. All decimals identify this order.
                                                                     </p>
                                                                 </div>
 
                                                                 <div>
-                                                                    <span className="block font-mono text-[10px] uppercase tracking-wider text-terminal-muted mb-1.5">
+                                                                    <span className="block text-xs text-terminal-muted mb-1.5">
                                                                         Address · {network.name}
                                                                     </span>
-                                                                    <p className="font-mono text-[11px] sm:text-xs break-all bg-terminal-bg border border-terminal-border rounded-lg px-3 py-2.5 leading-relaxed">
+                                                                    <p className="font-mono text-xs sm:text-xs break-all bg-terminal-bg border border-terminal-border rounded-xl px-3 py-2.5 leading-relaxed">
                                                                         {network.address}
                                                                     </p>
                                                                     <div className="flex flex-wrap gap-2 mt-2.5">
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => copy(network.address, "address")}
-                                                                            className="px-2.5 py-1 rounded-md border border-terminal-border text-[10px] font-mono font-semibold hover:bg-terminal-bg transition-colors"
+                                                                            className="px-2.5 py-1 rounded-full border border-terminal-border text-xs font-semibold hover:bg-terminal-bg transition-colors"
                                                                         >
                                                                             {copied === "address" ? "Copied" : "Copy address"}
                                                                         </button>
@@ -650,7 +644,7 @@ export default function CheckoutPage() {
                                                                             href={network.addressUrl}
                                                                             target="_blank"
                                                                             rel="noopener noreferrer"
-                                                                            className="px-2.5 py-1 rounded-md border border-terminal-border text-[10px] font-mono font-semibold hover:bg-terminal-bg transition-colors"
+                                                                            className="px-2.5 py-1 rounded-full border border-terminal-border text-xs font-semibold hover:bg-terminal-bg transition-colors"
                                                                         >
                                                                             View on explorer ↗
                                                                         </a>
@@ -660,12 +654,12 @@ export default function CheckoutPage() {
                                                         </div>
 
                                                         {network.warning && (
-                                                            <p className="text-[11px] text-terminal-gold bg-terminal-gold/5 border border-terminal-gold/20 rounded-lg px-3 py-2 leading-relaxed">
+                                                            <p className="text-xs text-terminal-gold bg-terminal-gold/5 border border-terminal-gold/20 rounded-xl px-3 py-2 leading-relaxed">
                                                                 {network.warning}
                                                             </p>
                                                         )}
 
-                                                        <ul className="text-[11px] text-terminal-muted leading-relaxed space-y-2 list-none">
+                                                        <ul className="text-xs text-terminal-muted leading-relaxed space-y-2 list-none">
                                                             <li className="flex gap-2">
                                                                 <span className="text-terminal-gold/70 shrink-0">•</span>
                                                                 <span>
@@ -689,9 +683,9 @@ export default function CheckoutPage() {
                                                     </div>
                                                 )}
 
-                                                <div className="rounded-lg bg-terminal-bg border border-terminal-border px-4 py-3 flex items-start gap-3">
+                                                <div className="rounded-xl bg-terminal-bg border border-terminal-border px-4 py-3 flex items-start gap-3">
                                                     <Spinner className="w-3.5 h-3.5 text-terminal-muted shrink-0 mt-0.5" />
-                                                    <p className="text-[11px] font-mono text-terminal-muted leading-relaxed">
+                                                    <p className="text-xs text-terminal-muted leading-relaxed">
                                                         Waiting for your payment. This page updates automatically. You can leave and return — your{" "}
                                                         {unlockWord} unlocks as soon as the network confirms the transfer.
                                                     </p>
@@ -700,7 +694,7 @@ export default function CheckoutPage() {
                                         )}
 
                                         {errorMessage && payment && (
-                                            <p className="mt-4 text-xs font-mono text-red-400">{errorMessage}</p>
+                                            <p className="mt-4 text-xs text-red-400">{errorMessage}</p>
                                         )}
                                     </>
                                 )}
@@ -712,9 +706,9 @@ export default function CheckoutPage() {
                                 type="button"
                                 onClick={simulate}
                                 disabled={starting}
-                                className="w-full py-2.5 rounded-md border border-dashed border-terminal-border text-[10px] font-mono text-terminal-muted hover:text-terminal-text hover:border-terminal-muted/60 disabled:opacity-50 transition-colors"
+                                className="w-full py-2.5 rounded-full border border-dashed border-terminal-border text-xs text-terminal-muted hover:text-terminal-text hover:border-terminal-muted/60 disabled:opacity-50 transition-colors"
                             >
-                                DEV ONLY · Simulate payment
+                                Dev only · Simulate payment
                             </button>
                         )}
                     </section>
@@ -722,8 +716,8 @@ export default function CheckoutPage() {
             </main>
 
             <footer className="border-t border-terminal-border/60 mt-auto">
-                <div className="max-w-5xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-terminal-muted">
-                    <span>© Savanna Capitals · Secure institutional payments</span>
+                <div className="max-w-5xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-terminal-muted">
+                    <span>© Savanna Capitals</span>
                     <Link href="/academy" className="hover:text-terminal-text transition-colors">
                         ← Back to Academy
                     </Link>

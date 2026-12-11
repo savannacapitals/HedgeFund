@@ -23,9 +23,9 @@ interface Info {
     payment: ManualView | null;
 }
 
-const btn = "px-2 py-1 rounded border border-terminal-border text-[10px] font-mono hover:bg-terminal-bg";
-const gold = "w-full py-3 rounded bg-terminal-gold text-terminal-bg font-semibold text-xs font-mono tracking-wider hover:bg-terminal-gold/90 disabled:opacity-50";
-const input = "w-full px-3 py-2 rounded bg-terminal-bg border border-terminal-border text-xs font-mono text-terminal-text placeholder:text-terminal-muted focus:outline-none focus:border-terminal-gold";
+const btn = "h-8 rounded-full border border-terminal-border px-3.5 text-xs font-medium transition hover:border-terminal-text/40";
+const gold = "flex h-12 w-full items-center justify-center rounded-full bg-terminal-gold text-[15px] font-semibold text-terminal-bg transition hover:opacity-90 disabled:opacity-50";
+const input = "h-11 w-full rounded-full border border-terminal-border bg-terminal-bg px-4 text-sm text-terminal-text outline-none transition placeholder:text-terminal-muted focus:border-terminal-emerald";
 
 /** Pays an order with Pochi la Biashara or a bank transfer. Reports back through onPaid when the order is confirmed. */
 export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: string; method: Method; onPaid: (redirectTo: string) => void }) {
@@ -126,23 +126,23 @@ export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: s
         }
     };
 
-    const box = "p-6 rounded-lg bg-terminal-surface border border-terminal-border space-y-5";
+    const box = "p-6 rounded-xl bg-terminal-surface border border-terminal-border space-y-5";
     const Row = ({ label, value, id, big }: { label: string; value: string; id: string; big?: boolean }) => (
         <div>
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-terminal-muted mb-1">{label}</span>
+            <span className="mb-1 block text-sm text-terminal-muted">{label}</span>
             <div className="flex items-center gap-2 flex-wrap">
-                <span className={`font-mono break-all ${big ? "text-2xl font-bold text-terminal-gold" : "text-sm text-terminal-text"}`}>{value}</span>
-                <button onClick={() => copy(value, id)} className={btn}>{copied === id ? "COPIED" : "COPY"}</button>
+                <span className={`font-mono break-all ${big ? "text-3xl font-semibold tracking-[-0.02em] text-terminal-gold" : "text-sm text-terminal-text"}`}>{value}</span>
+                <button onClick={() => copy(value, id)} className={btn}>{copied === id ? "Copied" : "Copy"}</button>
             </div>
         </div>
     );
 
-    if (!info) return <div className={`${box} text-xs font-mono text-terminal-muted`}>Loading payment options…</div>;
+    if (!info) return <div className={`${box} text-xs text-terminal-muted`}>Loading payment options…</div>;
 
     const available = method === "pochi" ? info.pochi.available : info.bank.available;
     if (!available && !mine) {
         return (
-            <div className="p-6 rounded-lg bg-terminal-surface border border-terminal-border text-xs font-mono text-terminal-gold">
+            <div className="p-6 rounded-xl bg-terminal-surface border border-terminal-border text-xs text-terminal-gold">
                 {method === "pochi" && info.pochi.tooLarge
                     ? "This amount is above the M-Pesa limit for one transaction. Please pay by bank transfer instead."
                     : method === "pochi"
@@ -161,9 +161,9 @@ export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: s
                         ? "You will send the exact amount to our Pochi la Biashara number from M-Pesa, then enter the M-Pesa code from your confirmation SMS. Your access unlocks automatically once we see the payment."
                         : "You will get our bank details and a reference. After you transfer, enter your bank's transaction reference. We confirm bank transfers by hand once the money reaches our account."}
                 </p>
-                <p className="text-xs font-mono text-terminal-gold">Amount: {method === "pochi" ? info.pochi.approxAmount : info.bank.approxAmount}</p>
-                {error && <p className="text-xs font-mono text-red-400">{error}</p>}
-                <button onClick={start} disabled={busy} className={gold}>{busy ? "PLEASE WAIT..." : "SHOW PAYMENT DETAILS"}</button>
+                <p className="text-xs text-terminal-gold">Amount: {method === "pochi" ? info.pochi.approxAmount : info.bank.approxAmount}</p>
+                {error && <p className="text-xs text-red-400">{error}</p>}
+                <button onClick={start} disabled={busy} className={gold}>{busy ? "Please wait…" : "Show payment details"}</button>
             </div>
         );
     }
@@ -177,8 +177,8 @@ export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: s
                         ? "You already sent a payment for this order by another method and it is being checked. Please wait for it to be confirmed."
                         : "You have payment details open for another method. You can switch to this one."}
                 </p>
-                {error && <p className="text-xs font-mono text-red-400">{error}</p>}
-                {other.status !== "submitted" && <button onClick={start} disabled={busy} className={gold}>{busy ? "PLEASE WAIT..." : "USE THIS METHOD INSTEAD"}</button>}
+                {error && <p className="text-xs text-red-400">{error}</p>}
+                {other.status !== "submitted" && <button onClick={start} disabled={busy} className={gold}>{busy ? "Please wait…" : "Use this method instead"}</button>}
             </div>
         );
     }
@@ -192,8 +192,8 @@ export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: s
                 <>
                     <Row label="Send exactly" value={money.replace("KES ", "KSh ")} id="amount" big />
                     <Row label="To Pochi la Biashara number" value={p.pochi.displayPhone} id="phone" />
-                    {p.pochi.accountName && <p className="text-[11px] text-terminal-muted">M-Pesa will show the name <strong>{p.pochi.accountName}</strong> on the confirmation screen.</p>}
-                    <ul className="text-[11px] text-terminal-muted leading-relaxed space-y-1.5 list-disc pl-4">
+                    {p.pochi.accountName && <p className="text-xs text-terminal-muted">M-Pesa will show the name <strong>{p.pochi.accountName}</strong> on the confirmation screen.</p>}
+                    <ul className="text-xs text-terminal-muted leading-relaxed space-y-1.5 list-disc pl-4">
                         <li><strong>M-Pesa app:</strong> Pay → Pochi la Biashara → enter the number and amount → enter your PIN.</li>
                         <li><strong>USSD:</strong> dial <strong>*334#</strong> → Pochi La Biashara → Send money → Pochi la Biashara → number, amount, Hakikisha, PIN.</li>
                         <li>Normal M-Pesa charges apply and are paid by you. Send the full amount so that at least {money.replace("KES ", "KSh ")} arrives.</li>
@@ -210,7 +210,7 @@ export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: s
                     {p.bank.branch && <Row label="Branch" value={p.bank.branch} id="branch" />}
                     {p.bank.swift && <Row label="SWIFT / BIC (international transfers)" value={p.bank.swift} id="swift" />}
                     <Row label="Payment reference (put this in the narration)" value={p.reference} id="ref" />
-                    <ul className="text-[11px] text-terminal-muted leading-relaxed space-y-1.5 list-disc pl-4">
+                    <ul className="text-xs text-terminal-muted leading-relaxed space-y-1.5 list-disc pl-4">
                         <li>Always include the reference above so we can match your payment to this order.</li>
                         <li>Your bank may charge a transfer fee. Make sure the full {money} arrives, otherwise we cannot confirm it automatically.</li>
                     </ul>
@@ -219,7 +219,7 @@ export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: s
 
             {p.status === "awaiting" || (p.status === "submitted" && method === "pochi") ? (
                 <div className="space-y-3 border-t border-terminal-border pt-4">
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-terminal-muted">
+                    <label className="block text-xs text-terminal-muted">
                         {method === "pochi" ? "M-Pesa confirmation code (from the SMS)" : "Bank transaction reference"}
                     </label>
                     <input
@@ -231,16 +231,16 @@ export default function ManualPayPanel({ orderId, method, onPaid }: { orderId: s
                         autoCapitalize="characters"
                     />
                     {method === "bank" && <input className={input} value={name} onChange={(e) => setName(e.target.value)} placeholder="Name on the sending account (optional)" maxLength={80} />}
-                    {error && <p className="text-xs font-mono text-red-400">{error}</p>}
+                    {error && <p className="text-xs text-red-400">{error}</p>}
                     <button onClick={submit} disabled={busy || !code.trim()} className={gold}>
-                        {busy ? "PLEASE WAIT..." : p.status === "submitted" ? "UPDATE CODE" : "I HAVE PAID"}
+                        {busy ? "Please wait…" : p.status === "submitted" ? "Update code" : "I have paid"}
                     </button>
                     {p.status === "submitted" && p.providerRef && (
-                        <p className="text-[11px] font-mono text-terminal-muted">Code received: <strong>{p.providerRef}</strong>. Waiting for the payment to show up… this page updates by itself.</p>
+                        <p className="text-xs text-terminal-muted">Code received: <strong>{p.providerRef}</strong>. Waiting for the payment to show up… this page updates by itself.</p>
                     )}
                 </div>
             ) : (
-                <div className="p-3 rounded bg-terminal-bg border border-terminal-border text-xs font-mono text-terminal-muted">
+                <div className="p-3 rounded bg-terminal-bg border border-terminal-border text-xs text-terminal-muted">
                     Reference received: <strong>{p.providerRef}</strong>. We are checking for your transfer. Bank transfers are confirmed by hand once the money reaches our account, so this can take a while. You can leave this page: your access unlocks as soon as it is confirmed.
                 </div>
             )}

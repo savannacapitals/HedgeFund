@@ -6,6 +6,9 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import BrandMark from "@/components/BrandMark";
 
+// Apple-system type stack: SF Pro on Apple devices, Inter (already loaded) everywhere else.
+const SF_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif';
+
 export default function CertificatePage() {
     const params = useParams();
     const router = useRouter();
@@ -55,27 +58,26 @@ export default function CertificatePage() {
         load();
     }, [slug, supabase, router]);
 
+    const pageCls = "min-h-screen bg-terminal-bg text-terminal-text antialiased";
+
     if (loading) {
         return (
-            <div className="min-h-screen bg-terminal-bg text-terminal-text flex items-center justify-center font-mono text-xs">
-                LOADING CERTIFICATE...
+            <div className={`${pageCls} flex items-center justify-center text-sm text-terminal-muted`} style={{ fontFamily: SF_FONT }}>
+                Loading certificate…
             </div>
         );
     }
 
     if (!course || !certificate) {
         return (
-            <div className="min-h-screen bg-terminal-bg text-terminal-text px-6 py-24 max-w-xl mx-auto text-center">
-                <h1 className="text-2xl font-bold mb-2">No Certificate Yet</h1>
-                <p className="text-terminal-muted text-xs mb-6 font-mono">
-                    Complete every lesson in the course to earn your certificate.
-                </p>
-                <Link
-                    href={`/learn/${slug}/lessons`}
-                    className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold"
-                >
-                    Back to Lessons
-                </Link>
+            <div className={pageCls} style={{ fontFamily: SF_FONT }}>
+                <div className="mx-auto max-w-xl px-6 py-28 text-center">
+                    <h1 className="text-3xl font-semibold tracking-[-0.03em]">No certificate yet</h1>
+                    <p className="mt-3 text-base text-terminal-muted">Complete every lesson in the course to earn your certificate.</p>
+                    <Link href={`/learn/${slug}/lessons`} className="mt-8 inline-flex h-11 items-center rounded-full bg-terminal-gold px-6 text-sm font-semibold text-terminal-bg transition hover:opacity-90">
+                        Back to lessons
+                    </Link>
+                </div>
             </div>
         );
     }
@@ -88,7 +90,7 @@ export default function CertificatePage() {
     const verifyUrl = `${origin}/verify/${certificate.verification_code}`;
 
     return (
-        <div className="min-h-screen bg-terminal-bg text-terminal-text px-6 py-10">
+        <div className={`${pageCls} px-5 py-10 sm:px-8`} style={{ fontFamily: SF_FONT }}>
             {/* Hides the site header and footer when printing */}
             <style>{`
                 @page { size: A4 landscape; margin: 10mm; }
@@ -98,41 +100,41 @@ export default function CertificatePage() {
                 }
             `}</style>
 
-            <div className="max-w-4xl mx-auto mb-6 flex items-center justify-between print:hidden">
-                <Link href={`/learn/${slug}/lessons`} className="font-mono text-xs text-terminal-muted hover:text-terminal-text">
-                    ← BACK TO LESSONS
+            <div className="mx-auto mb-6 flex max-w-4xl items-center justify-between print:hidden">
+                <Link href={`/learn/${slug}/lessons`} className="text-sm text-terminal-muted transition hover:text-terminal-text">
+                    ← Back to lessons
                 </Link>
                 <button
                     onClick={() => window.print()}
-                    className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold hover:bg-terminal-gold/90"
+                    className="inline-flex h-11 items-center rounded-full bg-terminal-gold px-6 text-sm font-semibold text-terminal-bg transition hover:opacity-90"
                 >
-                    PRINT / SAVE AS PDF
+                    Print or save as PDF
                 </button>
             </div>
 
-            {/* Light card so it prints cleanly on paper */}
-            <div className="max-w-4xl mx-auto bg-[#FBF8F0] text-[#1A1A1A] border-8 border-double border-[#B8962E] p-10 md:p-16 text-center">
-                <BrandMark height={120} tone="light" centered className="mb-4" />
-                <p className="font-mono text-xs tracking-[0.3em] text-[#8A6D1B] uppercase">Savanna Academy</p>
-                <h1 className="text-3xl md:text-4xl font-bold mt-4 tracking-wide">Certificate of Completion</h1>
+            {/* Light certificate so it prints cleanly on paper */}
+            <div className="mx-auto max-w-4xl rounded-3xl border border-[#D9CFB4] bg-[#FBF9F4] p-10 text-center text-[#14181B] md:p-16 print:rounded-none">
+                <BrandMark height={96} tone="light" centered className="mb-6" />
+                <p className="text-sm font-medium text-[#8A6D1B]">Savanna Academy</p>
+                <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Certificate of completion</h1>
 
-                <p className="mt-10 text-sm text-[#555]">This certifies that</p>
-                <p className="mt-3 text-3xl md:text-4xl font-bold border-b border-[#B8962E] inline-block px-8 pb-2">
+                <p className="mt-12 text-base text-[#5C6166]">This certifies that</p>
+                <p className="mt-3 inline-block border-b border-[#C5A66A] px-8 pb-2 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
                     {certificate.holder_name}
                 </p>
 
-                <p className="mt-8 text-sm text-[#555]">has successfully completed the course</p>
-                <p className="mt-3 text-2xl font-bold">{course.title}</p>
+                <p className="mt-9 text-base text-[#5C6166]">has successfully completed</p>
+                <p className="mt-3 text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{course.title}</p>
 
-                <div className="mt-12 flex flex-col md:flex-row md:justify-between items-center gap-6 text-xs">
+                <div className="mt-14 flex flex-col items-center gap-6 border-t border-[#E5DECB] pt-8 text-sm md:flex-row md:justify-between">
                     <div className="text-left">
-                        <p className="font-mono text-[#8A6D1B] uppercase tracking-wider">Date issued</p>
-                        <p className="mt-1 text-sm">{issued}</p>
+                        <p className="text-[#8A6D1B]">Date issued</p>
+                        <p className="mt-1 text-base">{issued}</p>
                     </div>
                     <div className="md:text-right">
-                        <p className="font-mono text-[#8A6D1B] uppercase tracking-wider">Verification code</p>
-                        <p className="mt-1 font-mono text-sm font-bold">{certificate.verification_code}</p>
-                        <p className="mt-1 text-[#555] break-all">Verify at {verifyUrl}</p>
+                        <p className="text-[#8A6D1B]">Verification code</p>
+                        <p className="mt-1 font-mono text-base font-semibold">{certificate.verification_code}</p>
+                        <p className="mt-1 break-all text-[#5C6166]">Verify at {verifyUrl}</p>
                     </div>
                 </div>
             </div>

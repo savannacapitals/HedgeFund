@@ -52,14 +52,14 @@ export default function KillzoneCard() {
         }
     }
 
-    const shell = "p-4 rounded-lg border border-terminal-gold/30 bg-terminal-gold/10 flex flex-wrap items-center justify-between gap-4";
-    const button = "px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold hover:bg-terminal-gold/90 disabled:opacity-50";
+    const shell = "flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-terminal-border bg-terminal-surface p-6";
+    const button = "inline-flex h-11 items-center rounded-full bg-terminal-gold px-6 text-sm font-semibold text-terminal-bg transition hover:opacity-90 disabled:opacity-50";
 
     if (signedOut) {
         return (
             <div className={shell}>
-                <span className="text-xs font-mono text-terminal-gold">Sign in to join The Killzone Journal.</span>
-                <Link href="/login" className={button}>SIGN IN</Link>
+                <span className="text-sm text-terminal-muted">Sign in to join The Killzone Journal.</span>
+                <Link href="/login" className={button}>Sign in</Link>
             </div>
         );
     }
@@ -67,7 +67,7 @@ export default function KillzoneCard() {
     if (!state) {
         return (
             <div className={shell}>
-                <span className="text-xs font-mono text-terminal-muted">{error || "CHECKING COMMUNITY ACCESS..."}</span>
+                <span className="text-sm text-terminal-muted">{error || "Checking community access…"}</span>
             </div>
         );
     }
@@ -75,23 +75,22 @@ export default function KillzoneCard() {
     return (
         <div className={shell}>
             <div className="min-w-0">
-                <span className="font-mono text-[11px] tracking-widest uppercase text-terminal-gold">Premium community</span>
-                <h3 className="text-base font-bold mt-0.5">The Killzone Journal</h3>
-                <p className="text-xs text-terminal-muted mt-1">
+                <h3 className="text-lg font-semibold tracking-[-0.02em]">The Killzone Journal</h3>
+                <p className="mt-1 max-w-xl text-sm leading-6 text-terminal-muted">
                     {state.hasAccess
                         ? "Your seat is active. Join the traders analysing the markets together on Telegram."
                         : `Included free with any paid course. Unlock it with a one-time $${state.price} payment.`}
                 </p>
-                {error && <p className="text-xs font-mono text-red-400 mt-2">{error}</p>}
+                {error && <p role="alert" className="mt-2 text-sm text-red-400">{error}</p>}
             </div>
 
             {state.hasAccess ? (
                 <a href="/api/community/killzone/join" target="_blank" rel="noopener noreferrer" className={button}>
-                    JOIN ON TELEGRAM →
+                    Join on Telegram →
                 </a>
             ) : (
                 <button onClick={unlock} disabled={busy} className={button}>
-                    {busy ? "OPENING CHECKOUT..." : `JOIN · UNLOCK FOR $${state.price}`}
+                    {busy ? "Opening checkout…" : `Unlock for $${state.price}`}
                 </button>
             )}
         </div>

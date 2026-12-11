@@ -6,6 +6,9 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import KillzoneCard from "@/components/KillzoneCard";
 
+// Apple-system type stack: SF Pro on Apple devices, Inter (already loaded) everywhere else.
+const SF_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif';
+
 type EmbedInfo = { kind: "iframe" | "video"; src: string } | null;
 
 // Turns a pasted video link into something safe to embed
@@ -42,19 +45,19 @@ function getEmbed(url: string | null): EmbedInfo {
 function LessonBody({ text }: { text: string }) {
     const blocks = text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
     return (
-        <div className="space-y-4 text-sm leading-relaxed text-terminal-text/90">
+        <div className="space-y-5 text-base leading-8 text-terminal-text/90">
             {blocks.map((block, i) => {
                 const lines = block.split("\n");
                 if (block.startsWith("## ")) {
                     return (
-                        <h3 key={i} className="text-lg font-bold text-terminal-text pt-2">
+                        <h3 key={i} className="pt-3 text-xl font-semibold tracking-[-0.02em] text-terminal-text">
                             {block.replace(/^##\s+/, "")}
                         </h3>
                     );
                 }
                 if (lines.every((l) => l.trim().startsWith("- "))) {
                     return (
-                        <ul key={i} className="list-disc pl-5 space-y-1">
+                        <ul key={i} className="list-disc space-y-2 pl-5 marker:text-terminal-muted">
                             {lines.map((l, j) => (
                                 <li key={j}>{l.trim().replace(/^-\s+/, "")}</li>
                             ))}
@@ -343,22 +346,27 @@ export default function LessonPlayerPage() {
         }
     }
 
+    const shell = "min-h-screen bg-terminal-bg text-terminal-text antialiased";
+    const goldBtn = "inline-flex h-11 items-center justify-center rounded-full bg-terminal-gold px-6 text-sm font-semibold text-terminal-bg transition hover:opacity-90 disabled:opacity-40";
+    const lineBtn = "inline-flex h-11 items-center justify-center rounded-full border border-terminal-border px-5 text-sm font-medium transition hover:border-terminal-text/40 disabled:opacity-40";
+    const typeLabel = (t?: string | null) => (t ? String(t).replace(/_/g, " ") : "");
+
     if (loading) {
         return (
-            <div className="min-h-screen bg-terminal-bg text-terminal-text flex items-center justify-center font-mono text-xs">
-                LOADING COURSE...
+            <div className={`${shell} flex items-center justify-center text-sm text-terminal-muted`} style={{ fontFamily: SF_FONT }}>
+                Loading course…
             </div>
         );
     }
 
     if (notFound || !course) {
         return (
-            <div className="min-h-screen bg-terminal-bg text-terminal-text px-6 py-24 max-w-xl mx-auto text-center">
-                <h1 className="text-2xl font-bold mb-2">Course Not Found</h1>
-                <p className="text-terminal-muted text-xs mb-6 font-mono">This course does not exist or is not published.</p>
-                <Link href="/academy" className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold">
-                    Return to Academy Catalogue
-                </Link>
+            <div className={shell} style={{ fontFamily: SF_FONT }}>
+                <div className="mx-auto max-w-xl px-6 py-28 text-center">
+                    <h1 className="text-3xl font-semibold tracking-[-0.03em]">Course not found</h1>
+                    <p className="mt-3 text-base text-terminal-muted">This course doesn&apos;t exist or isn&apos;t published.</p>
+                    <Link href="/academy" className={`${goldBtn} mt-8`}>Back to courses</Link>
+                </div>
             </div>
         );
     }
@@ -367,32 +375,24 @@ export default function LessonPlayerPage() {
     const isDone = activeLessonId ? completedIds.has(activeLessonId) : false;
 
     return (
-        <div className="min-h-screen bg-terminal-bg text-terminal-text">
+        <div className={shell} style={{ fontFamily: SF_FONT }}>
             {/* Top bar */}
-            <div className="border-b border-terminal-border bg-terminal-surface/50 px-6 py-4">
-                <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                    <div>
-                        <Link
-                            href={`/academy/courses/${course.slug}`}
-                            className="font-mono text-xs text-terminal-muted hover:text-terminal-text"
-                        >
-                            ← COURSE OVERVIEW
+            <div className="border-b border-terminal-border">
+                <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12">
+                    <div className="min-w-0">
+                        <Link href={`/academy/courses/${course.slug}`} className="text-sm text-terminal-muted transition hover:text-terminal-text">
+                            ← Course overview
                         </Link>
-                        <h1 className="text-xl font-bold mt-1">{course.title}</h1>
+                        <h1 className="mt-2 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{course.title}</h1>
                     </div>
                     {isEnrolled && (
-                        <div className="w-full md:w-64">
-                            <div className="flex justify-between font-mono text-xs text-terminal-muted mb-1">
-                                <span>PROGRESS</span>
-                                <span>
-                                    {doneCount}/{totalLessons} · {percent}%
-                                </span>
+                        <div className="w-full md:w-72">
+                            <div className="mb-2 flex justify-between text-sm text-terminal-muted tabular-nums">
+                                <span>Progress</span>
+                                <span>{doneCount} of {totalLessons} · {percent}%</span>
                             </div>
-                            <div className="h-1.5 rounded bg-terminal-border overflow-hidden">
-                                <div
-                                    className="h-full bg-terminal-gold transition-all"
-                                    style={{ width: `${percent}%` }}
-                                />
+                            <div className="h-1.5 overflow-hidden rounded-full bg-terminal-text/10">
+                                <div className="h-full rounded-full bg-terminal-emerald transition-all" style={{ width: `${percent}%` }} />
                             </div>
                         </div>
                     )}
@@ -400,35 +400,30 @@ export default function LessonPlayerPage() {
             </div>
 
             {!isEnrolled && (
-                <div className="bg-terminal-gold/10 border-b border-terminal-gold/30 px-6 py-3 text-xs font-mono text-terminal-gold">
-                    <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-                        <span>You are previewing this course. Enrol to unlock every lesson and track your progress.</span>
-                        <Link
-                            href={`/academy/courses/${course.slug}`}
-                            className="px-3 py-1 rounded bg-terminal-gold text-terminal-bg font-bold"
-                        >
-                            ENROL
+                <div className="border-b border-terminal-border bg-terminal-text/[0.04] px-5 py-3 text-sm sm:px-8 lg:px-12">
+                    <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3">
+                        <span className="text-terminal-muted">You&apos;re previewing this course. Enrol to unlock every lesson and track your progress.</span>
+                        <Link href={`/academy/courses/${course.slug}`} className="inline-flex h-9 items-center rounded-full bg-terminal-gold px-5 text-sm font-semibold text-terminal-bg transition hover:opacity-90">
+                            Enrol
                         </Link>
                     </div>
                 </div>
             )}
 
             {isEnrolled && (
-                <div className="max-w-7xl mx-auto px-6 pt-6">
+                <div className="mx-auto max-w-[1240px] px-5 pt-8 sm:px-8 lg:px-12">
                     <KillzoneCard />
                 </div>
             )}
 
-            <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8">
+            <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[320px_1fr] lg:gap-14 lg:px-12">
                 {/* Sidebar */}
-                <aside className="space-y-6">
-                    {modules.length === 0 && (
-                        <p className="text-xs font-mono text-terminal-muted">No lessons have been added yet.</p>
-                    )}
+                <aside className="space-y-8">
+                    {modules.length === 0 && <p className="text-sm text-terminal-muted">No lessons have been added yet.</p>}
                     {modules.map((m, mi) => (
                         <div key={m.id}>
-                            <h2 className="font-mono text-xs tracking-wider text-terminal-gold uppercase mb-2">
-                                Module {mi + 1} · {m.title}
+                            <h2 className="mb-2 text-sm font-semibold">
+                                <span className="text-terminal-muted tabular-nums">{mi + 1}.</span> {m.title}
                             </h2>
                             <ul className="space-y-1">
                                 {m.lessons.map((l: any) => {
@@ -440,23 +435,18 @@ export default function LessonPlayerPage() {
                                             <button
                                                 onClick={() => open && setActiveLessonId(l.id)}
                                                 disabled={!open}
-                                                className={`w-full text-left px-3 py-2 rounded border text-xs flex items-start gap-3 transition-colors ${
-                                                    active
-                                                        ? "bg-terminal-surface border-terminal-gold"
-                                                        : "border-terminal-border hover:bg-terminal-surface"
-                                                } ${!open ? "opacity-50 cursor-not-allowed" : ""}`}
+                                                aria-current={active ? "true" : undefined}
+                                                className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+                                                    active ? "bg-terminal-text/[0.08]" : "hover:bg-terminal-text/[0.05]"
+                                                } ${!open ? "cursor-not-allowed opacity-50" : ""}`}
                                             >
-                                                <span
-                                                    className={`font-mono mt-0.5 ${
-                                                        done ? "text-terminal-emerald" : "text-terminal-muted"
-                                                    }`}
-                                                >
+                                                <span className={`mt-0.5 w-4 shrink-0 text-center ${done ? "text-terminal-emerald" : "text-terminal-muted"}`}>
                                                     {done ? "✓" : open ? "○" : "–"}
                                                 </span>
-                                                <span className="flex-1">
-                                                    <span className="block">{l.title}</span>
-                                                    <span className="block font-mono text-terminal-muted mt-0.5">
-                                                        {l.content_type}
+                                                <span className="min-w-0 flex-1">
+                                                    <span className={`block ${active ? "font-semibold" : ""}`}>{l.title}</span>
+                                                    <span className="mt-0.5 block text-xs capitalize text-terminal-muted">
+                                                        {typeLabel(l.content_type)}
                                                         {l.duration_minutes ? ` · ${l.duration_minutes} min` : ""}
                                                         {!open ? " · locked" : ""}
                                                         {l.is_preview && !isEnrolled ? " · free preview" : ""}
@@ -474,36 +464,31 @@ export default function LessonPlayerPage() {
                 {/* Lesson area */}
                 <main className="min-w-0">
                     {!activeLessonId ? (
-                        <p className="text-sm text-terminal-muted font-mono">Select a lesson to begin.</p>
+                        <p className="text-base text-terminal-muted">Select a lesson to begin.</p>
                     ) : lessonLoading ? (
-                        <p className="text-xs font-mono text-terminal-muted">LOADING LESSON...</p>
+                        <p className="text-sm text-terminal-muted">Loading lesson…</p>
                     ) : !lesson ? (
-                        <div className="p-6 rounded-lg bg-terminal-surface border border-terminal-border">
-                            <h2 className="font-bold mb-2">This lesson is locked</h2>
-                            <p className="text-xs text-terminal-muted mb-4">Enrol in the course to unlock it.</p>
-                            <Link
-                                href={`/academy/courses/${course.slug}`}
-                                className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold"
-                            >
-                                VIEW COURSE
-                            </Link>
+                        <div className="rounded-2xl border border-terminal-border bg-terminal-surface p-7">
+                            <h2 className="text-xl font-semibold tracking-[-0.02em]">This lesson is locked</h2>
+                            <p className="mb-5 mt-2 text-sm text-terminal-muted">Enrol in the course to unlock it.</p>
+                            <Link href={`/academy/courses/${course.slug}`} className={goldBtn}>View course</Link>
                         </div>
                     ) : (
-                        <article className="space-y-6">
+                        <article className="space-y-8">
                             <header>
-                                <span className="font-mono text-xs text-terminal-gold uppercase tracking-widest">
-                                    {lesson.content_type}
+                                <p className="text-sm capitalize text-terminal-emerald">
+                                    {typeLabel(lesson.content_type)}
                                     {lesson.duration_minutes ? ` · ${lesson.duration_minutes} min` : ""}
-                                </span>
-                                <h2 className="text-2xl font-bold mt-1">{lesson.title}</h2>
+                                </p>
+                                <h2 className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">{lesson.title}</h2>
                             </header>
 
                             {embed && embed.kind === "iframe" && (
-                                <div className="aspect-video w-full rounded-lg overflow-hidden border border-terminal-border bg-black">
+                                <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black">
                                     <iframe
                                         src={embed.src}
                                         title={lesson.title}
-                                        className="w-full h-full"
+                                        className="h-full w-full"
                                         allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
                                         allowFullScreen
                                         referrerPolicy="strict-origin-when-cross-origin"
@@ -511,51 +496,34 @@ export default function LessonPlayerPage() {
                                 </div>
                             )}
                             {embed && embed.kind === "video" && (
-                                <video
-                                    src={embed.src}
-                                    controls
-                                    className="w-full rounded-lg border border-terminal-border bg-black"
-                                />
+                                <video src={embed.src} controls className="w-full rounded-2xl bg-black" />
                             )}
 
                             {lesson.content_body ? (
                                 <LessonBody text={lesson.content_body} />
                             ) : !embed && lesson.content_type !== "quiz" ? (
-                                <p className="text-sm text-terminal-muted font-mono">
-                                    Content for this lesson is coming soon.
-                                </p>
+                                <p className="text-base text-terminal-muted">Content for this lesson is coming soon.</p>
                             ) : null}
 
                             {lesson.content_type === "quiz" && (
                                 <div className="space-y-5">
                                     {questions.length === 0 ? (
-                                        <p className="text-sm text-terminal-muted font-mono">
-                                            Quiz questions are coming soon.
-                                        </p>
+                                        <p className="text-base text-terminal-muted">Quiz questions are coming soon.</p>
                                     ) : (
                                         <>
-                                            {!isEnrolled && (
-                                                <p className="text-xs font-mono text-terminal-gold">
-                                                    Enrol in the course to take this quiz.
-                                                </p>
-                                            )}
+                                            {!isEnrolled && <p className="text-sm text-terminal-muted">Enrol in the course to take this quiz.</p>}
                                             {isEnrolled && isDone && !quizResult && (
-                                                <p className="text-xs font-mono text-terminal-emerald">
-                                                    You have already passed this quiz. You can retake it any time.
-                                                </p>
+                                                <p className="text-sm text-terminal-emerald">You&apos;ve already passed this quiz. You can retake it any time.</p>
                                             )}
 
                                             {questions.map((q, qi) => {
                                                 const r = quizResult?.review?.find((x: any) => x.questionId === q.id);
                                                 return (
-                                                    <fieldset
-                                                        key={q.id}
-                                                        className="p-4 rounded-lg bg-terminal-surface border border-terminal-border"
-                                                    >
-                                                        <legend className="text-sm font-bold px-1">
+                                                    <fieldset key={q.id} className="rounded-2xl border border-terminal-border bg-terminal-surface p-6">
+                                                        <legend className="px-1 text-base font-semibold">
                                                             {qi + 1}. {q.prompt}
                                                         </legend>
-                                                        <div className="mt-3 space-y-2">
+                                                        <div className="mt-4 space-y-2">
                                                             {(q.options as string[]).map((opt, oi) => {
                                                                 const selected = quizAnswers[q.id] === oi;
                                                                 const isRight = !!r && quizResult.passed && r.correctIndex === oi;
@@ -563,25 +531,23 @@ export default function LessonPlayerPage() {
                                                                 return (
                                                                     <label
                                                                         key={oi}
-                                                                        className={`flex items-start gap-3 p-3 rounded border text-xs ${
+                                                                        className={`flex items-start gap-3 rounded-xl border p-4 text-sm transition-colors ${
                                                                             isRight
                                                                                 ? "border-terminal-emerald bg-terminal-emerald/10"
                                                                                 : isWrongPick
                                                                                 ? "border-red-400/60 bg-red-400/5"
                                                                                 : selected
-                                                                                ? "border-terminal-gold"
+                                                                                ? "border-terminal-text/60"
                                                                                 : "border-terminal-border"
-                                                                        } ${quizResult || !isEnrolled ? "cursor-default" : "cursor-pointer hover:bg-terminal-bg"}`}
+                                                                        } ${quizResult || !isEnrolled ? "cursor-default" : "cursor-pointer hover:bg-terminal-text/[0.04]"}`}
                                                                     >
                                                                         <input
                                                                             type="radio"
                                                                             name={q.id}
                                                                             checked={selected}
                                                                             disabled={!!quizResult || !isEnrolled}
-                                                                            onChange={() =>
-                                                                                setQuizAnswers((prev) => ({ ...prev, [q.id]: oi }))
-                                                                            }
-                                                                            className="mt-0.5"
+                                                                            onChange={() => setQuizAnswers((prev) => ({ ...prev, [q.id]: oi }))}
+                                                                            className="mt-0.5 accent-[rgb(var(--t-emerald))]"
                                                                         />
                                                                         <span>{opt}</span>
                                                                     </label>
@@ -589,16 +555,12 @@ export default function LessonPlayerPage() {
                                                             })}
                                                         </div>
                                                         {r && (
-                                                            <p
-                                                                className={`mt-3 text-xs font-mono ${
-                                                                    r.correct ? "text-terminal-emerald" : "text-red-400"
-                                                                }`}
-                                                            >
+                                                            <p className={`mt-4 text-sm font-medium ${r.correct ? "text-terminal-emerald" : "text-red-400"}`}>
                                                                 {r.correct ? "Correct" : "Incorrect"}
                                                             </p>
                                                         )}
                                                         {r && quizResult.passed && r.explanation && (
-                                                            <p className="mt-1 text-xs text-terminal-muted">{r.explanation}</p>
+                                                            <p className="mt-1 text-sm text-terminal-muted">{r.explanation}</p>
                                                         )}
                                                     </fieldset>
                                                 );
@@ -606,35 +568,28 @@ export default function LessonPlayerPage() {
 
                                             {quizResult ? (
                                                 <div
-                                                    className={`p-4 rounded-lg border text-xs font-mono flex flex-wrap items-center justify-between gap-3 ${
+                                                    className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-5 text-sm ${
                                                         quizResult.passed
-                                                            ? "bg-terminal-emerald/10 border-terminal-emerald/30 text-terminal-emerald"
-                                                            : "bg-red-400/5 border-red-400/40 text-red-400"
+                                                            ? "border-terminal-emerald/30 bg-terminal-emerald/10 text-terminal-emerald"
+                                                            : "border-red-400/40 bg-red-400/5 text-red-400"
                                                     }`}
                                                 >
-                                                    <span>
+                                                    <span className="font-medium">
                                                         {quizResult.passed
                                                             ? `Passed: ${quizResult.score}/${quizResult.total} (${quizResult.percent}%)`
                                                             : `Score ${quizResult.percent}%. You need ${quizResult.passPercent}% to pass. Review the lesson and try again.`}
                                                     </span>
-                                                    <button
-                                                        onClick={handleRetryQuiz}
-                                                        className="px-3 py-1.5 rounded border border-current hover:bg-terminal-bg"
-                                                    >
-                                                        {quizResult.passed ? "RETAKE" : "TRY AGAIN"}
+                                                    <button onClick={handleRetryQuiz} className="h-10 rounded-full border border-current px-5 font-medium transition hover:opacity-80">
+                                                        {quizResult.passed ? "Retake" : "Try again"}
                                                     </button>
                                                 </div>
                                             ) : (
                                                 <button
                                                     onClick={handleSubmitQuiz}
-                                                    disabled={
-                                                        !isEnrolled ||
-                                                        quizSubmitting ||
-                                                        Object.keys(quizAnswers).length < questions.length
-                                                    }
-                                                    className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold hover:bg-terminal-gold/90 disabled:opacity-40"
+                                                    disabled={!isEnrolled || quizSubmitting || Object.keys(quizAnswers).length < questions.length}
+                                                    className={goldBtn}
                                                 >
-                                                    {quizSubmitting ? "MARKING..." : "SUBMIT ANSWERS"}
+                                                    {quizSubmitting ? "Marking…" : "Submit answers"}
                                                 </button>
                                             )}
                                         </>
@@ -642,62 +597,50 @@ export default function LessonPlayerPage() {
                                 </div>
                             )}
 
-                            {errorMessage && <p className="text-xs font-mono text-red-400">{errorMessage}</p>}
+                            {errorMessage && <p role="alert" className="text-sm text-red-400">{errorMessage}</p>}
 
-                            <footer className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-terminal-border">
+                            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-terminal-border pt-6">
                                 <button
                                     onClick={() => previousLesson && canOpen(previousLesson) && setActiveLessonId(previousLesson.id)}
                                     disabled={!previousLesson || !canOpen(previousLesson)}
-                                    className="px-4 py-2 rounded border border-terminal-border text-xs font-mono hover:bg-terminal-surface disabled:opacity-30"
+                                    className={lineBtn}
                                 >
-                                    ← PREVIOUS
+                                    ← Previous
                                 </button>
 
                                 {isEnrolled && lesson.content_type === "quiz" ? (
                                     <button
                                         onClick={() => nextOpenable && setActiveLessonId(nextOpenable.id)}
                                         disabled={!nextOpenable || !isDone}
-                                        className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold hover:bg-terminal-gold/90 disabled:opacity-40"
+                                        className={goldBtn}
                                     >
-                                        {isDone ? "CONTINUE →" : "PASS THE QUIZ TO CONTINUE"}
+                                        {isDone ? "Continue →" : "Pass the quiz to continue"}
                                     </button>
                                 ) : isEnrolled ? (
                                     <div className="flex flex-wrap gap-3">
-                                        <button
-                                            onClick={handleToggleComplete}
-                                            disabled={saving}
-                                            className="px-4 py-2 rounded border border-terminal-border text-xs font-mono hover:bg-terminal-surface disabled:opacity-50"
-                                        >
-                                            {isDone ? "✓ COMPLETED (UNDO)" : "MARK COMPLETE"}
+                                        <button onClick={handleToggleComplete} disabled={saving} className={lineBtn}>
+                                            {isDone ? "✓ Completed (undo)" : "Mark complete"}
                                         </button>
                                         <button
                                             onClick={handleCompleteAndContinue}
                                             disabled={saving || (!nextOpenable && isDone)}
-                                            className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold hover:bg-terminal-gold/90 disabled:opacity-40"
+                                            className={goldBtn}
                                         >
-                                            {nextOpenable ? "COMPLETE & CONTINUE →" : isDone ? "ALL DONE" : "COMPLETE LESSON"}
+                                            {nextOpenable ? "Complete and continue →" : isDone ? "All done" : "Complete lesson"}
                                         </button>
                                     </div>
                                 ) : (
-                                    <button
-                                        onClick={() => nextOpenable && setActiveLessonId(nextOpenable.id)}
-                                        disabled={!nextOpenable}
-                                        className="px-4 py-2 rounded border border-terminal-border text-xs font-mono hover:bg-terminal-surface disabled:opacity-30"
-                                    >
-                                        NEXT →
+                                    <button onClick={() => nextOpenable && setActiveLessonId(nextOpenable.id)} disabled={!nextOpenable} className={lineBtn}>
+                                        Next →
                                     </button>
                                 )}
                             </footer>
 
                             {isEnrolled && totalLessons > 0 && doneCount === totalLessons && (
-                                <div className="p-4 rounded-lg bg-terminal-emerald/10 border border-terminal-emerald/30 text-xs font-mono text-terminal-emerald flex flex-wrap items-center justify-between gap-3">
-                                    <span>You have completed every lesson in this course.</span>
-                                    <button
-                                        onClick={handleGetCertificate}
-                                        disabled={issuing}
-                                        className="px-4 py-2 rounded bg-terminal-gold text-terminal-bg font-bold hover:bg-terminal-gold/90 disabled:opacity-50"
-                                    >
-                                        {issuing ? "ISSUING..." : "GET YOUR CERTIFICATE"}
+                                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-terminal-emerald/30 bg-terminal-emerald/10 p-6">
+                                    <span className="text-base font-medium text-terminal-emerald">You&apos;ve completed every lesson in this course.</span>
+                                    <button onClick={handleGetCertificate} disabled={issuing} className={goldBtn}>
+                                        {issuing ? "Issuing…" : "Get your certificate"}
                                     </button>
                                 </div>
                             )}
