@@ -22,7 +22,7 @@ export function Card({ children, className = "", padding = "md", hover = false }
     return (
         <div
             className={`
-                rounded-lg bg-terminal-surface border border-terminal-border
+                rounded-2xl bg-terminal-surface border border-terminal-border
                 ${paddingMap[padding]}
                 ${hover ? "transition-colors hover:border-terminal-gold/40" : ""}
                 ${className}

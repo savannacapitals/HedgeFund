@@ -19,7 +19,7 @@ export function ProgressBar({ value, size = "md", showLabel = false, className =
             )}
             <div className={`w-full ${height} rounded-full bg-terminal-border/60 overflow-hidden`}>
                 <div
-                    className={`${height} rounded-full bg-terminal-gold transition-[width] duration-500 ease-out`}
+                    className={`${height} rounded-full bg-terminal-emerald transition-[width] duration-500 ease-out`}
                     style={{ width: `${clamped}%` }}
                 />
             </div>

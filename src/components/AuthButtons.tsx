@@ -59,7 +59,7 @@ export default function AuthButtons() {
     return (
         <>
             <Link href="/login" className="sign-in-link">Sign in</Link>
-            <Link href="/register" className="header-cta">Get started <span>↗</span></Link>
+            <Link href="/register" className="header-cta">Get started</Link>
         </>
     );
 }

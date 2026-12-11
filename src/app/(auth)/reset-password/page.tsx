@@ -33,28 +33,27 @@ export default function ResetPasswordRequestPage() {
     };
 
     return (
-        <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-6 py-12">
-            <div className="w-full max-w-md p-8 rounded-lg bg-terminal-surface border border-terminal-border">
+        <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-6 py-12 antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
+            <div className="w-full max-w-md p-8 rounded-3xl bg-terminal-surface border border-terminal-border">
                 <div className="text-center mb-8">
                     <BrandMark height={96} centered className="mb-4" />
-                    <span className="font-mono text-xs text-terminal-gold">ACCOUNT RECOVERY</span>
-                    <h1 className="text-2xl font-bold text-terminal-text mt-1">Reset your password</h1>
-                    <p className="text-xs text-terminal-muted mt-2">We will email you a link to choose a new one.</p>
+                    <h1 className="text-3xl font-semibold tracking-[-0.03em] text-terminal-text mt-1">Reset your password</h1>
+                    <p className="text-sm text-terminal-muted mt-2">We will email you a link to choose a new one.</p>
                 </div>
 
                 {sent ? (
-                    <div className="p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs font-mono">
+                    <div className="p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs">
                         If an account exists for that email, a reset link is on its way. Check your inbox and spam folder.
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="space-y-5">
                         {error && (
-                            <div className="p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">
+                            <div className="p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
                                 {error}
                             </div>
                         )}
                         <div>
-                            <label className="block text-xs font-mono text-terminal-muted mb-2">EMAIL ADDRESS</label>
+                            <label className="block text-sm text-terminal-muted mb-2">Email address</label>
                             <input
                                 type="email"
                                 required
@@ -62,21 +61,21 @@ export default function ResetPasswordRequestPage() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="analyst@institution.com"
-                                className="w-full px-4 py-2.5 rounded bg-terminal-bg border border-terminal-border text-terminal-text placeholder-terminal-muted/50 text-sm focus:outline-none focus:border-terminal-gold font-mono"
+                                className="w-full px-4 py-3 rounded-full bg-terminal-bg border border-terminal-border text-terminal-text placeholder-terminal-muted/50 text-sm focus:outline-none focus:border-terminal-emerald"
                             />
                         </div>
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full py-3 rounded bg-terminal-gold text-terminal-bg font-semibold text-sm hover:bg-terminal-gold/90 transition-colors disabled:opacity-50"
+                            className="w-full py-3 rounded-full bg-terminal-gold text-terminal-bg font-semibold text-sm hover:bg-terminal-gold/90 transition-colors disabled:opacity-50"
                         >
-                            {loading ? "SENDING..." : "SEND RESET LINK"}
+                            {loading ? "Sending…" : "Send reset link"}
                         </button>
                     </form>
                 )}
 
-                <div className="mt-6 text-center text-xs text-terminal-muted font-mono">
-                    <Link href="/login" className="inline-block py-2 -my-2 text-terminal-gold hover:underline">
+                <div className="mt-6 text-center text-xs text-terminal-muted">
+                    <Link href="/login" className="inline-block py-2 -my-2 text-terminal-emerald hover:underline">
                         &larr; Back to sign in
                     </Link>
                 </div>

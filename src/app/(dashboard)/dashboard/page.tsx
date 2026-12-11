@@ -145,10 +145,7 @@ export default function DashboardPage() {
         <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">
-                        Academy · Your progress
-                    </p>
-                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">
+                    <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-terminal-text">
                         {loading ? "Welcome back" : `Welcome back, ${displayName.split(" ")[0]}`}
                     </h2>
                     <p className="mt-1 text-sm text-terminal-muted">
@@ -158,7 +155,7 @@ export default function DashboardPage() {
                 {isStaff && (
                     <Link
                         href="/admin/academy"
-                        className="inline-flex items-center px-3 py-1.5 rounded-md bg-terminal-gold text-terminal-bg text-xs font-bold"
+                        className="inline-flex items-center px-3 py-1.5 rounded-full bg-terminal-gold text-terminal-bg text-xs font-bold"
                     >
                         Academy Admin
                     </Link>
@@ -198,13 +195,13 @@ export default function DashboardPage() {
                 <Card className="border-terminal-gold/30">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div className="min-w-0 flex-1">
-                            <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-terminal-gold mb-2">
+                            <p className="text-xs text-terminal-emerald mb-2">
                                 Continue learning
                             </p>
                             <h3 className="text-lg font-semibold text-terminal-text truncate">
                                 {continueCourse.title}
                             </h3>
-                            <p className="mt-1 text-sm text-terminal-muted font-mono">
+                            <p className="mt-1 text-sm text-terminal-muted">
                                 {continueCourse.done} of {continueCourse.total} lessons · {continueCourse.percent}%
                             </p>
                             <div className="mt-4 max-w-md">
@@ -214,7 +211,7 @@ export default function DashboardPage() {
                         <div className="shrink-0">
                             <Link
                                 href={`/learn/${continueCourse.slug}/lessons`}
-                                className="inline-flex items-center px-5 py-2.5 rounded-md bg-terminal-gold text-terminal-bg text-sm font-semibold hover:bg-terminal-gold/90 transition-colors"
+                                className="inline-flex items-center px-5 py-2.5 rounded-full bg-terminal-gold text-terminal-bg text-sm font-semibold hover:bg-terminal-gold/90 transition-colors"
                             >
                                 Resume course →
                             </Link>
@@ -225,9 +222,6 @@ export default function DashboardPage() {
 
             {!loading && courses.length === 0 && (
                 <Card className="text-center py-12">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-terminal-gold mb-2">
-                        Academy
-                    </p>
                     <h3 className="text-lg font-semibold text-terminal-text mb-2">
                         You are not enrolled in any course yet
                     </h3>
@@ -236,7 +230,7 @@ export default function DashboardPage() {
                     </p>
                     <Link
                         href="/academy"
-                        className="inline-flex items-center px-5 py-2.5 rounded-md bg-terminal-gold text-terminal-bg text-sm font-semibold"
+                        className="inline-flex items-center px-5 py-2.5 rounded-full bg-terminal-gold text-terminal-bg text-sm font-semibold"
                     >
                         Explore Academy →
                     </Link>
@@ -249,7 +243,7 @@ export default function DashboardPage() {
                         <h3 className="text-sm font-semibold text-terminal-text">Your courses</h3>
                         <Link
                             href="/academy"
-                            className="text-xs font-mono text-terminal-muted hover:text-terminal-gold transition-colors"
+                            className="text-xs text-terminal-muted hover:text-terminal-text transition-colors"
                         >
                             Browse catalogue →
                         </Link>
@@ -262,14 +256,14 @@ export default function DashboardPage() {
                                         <h4 className="text-sm font-semibold text-terminal-text leading-snug truncate">
                                             {c.title}
                                         </h4>
-                                        <p className="mt-1 text-[11px] font-mono text-terminal-muted">
+                                        <p className="mt-1 text-xs text-terminal-muted">
                                             {c.done}/{c.total} lessons
                                             {c.percent === 100 && (
                                                 <span className="ml-2 text-terminal-emerald">· Completed</span>
                                             )}
                                         </p>
                                     </div>
-                                    <span className="shrink-0 text-sm font-mono font-bold tabular-nums text-terminal-gold">
+                                    <span className="shrink-0 text-sm font-bold tabular-nums text-terminal-emerald">
                                         {c.percent}%
                                     </span>
                                 </div>
@@ -285,7 +279,7 @@ export default function DashboardPage() {
                                     ) : (
                                         <Link
                                             href={`/learn/${c.slug}/lessons`}
-                                            className="text-xs font-medium text-terminal-gold hover:underline"
+                                            className="text-xs font-medium text-terminal-emerald hover:underline"
                                         >
                                             {c.percent === 100
                                                 ? "Get certificate →"
@@ -295,8 +289,8 @@ export default function DashboardPage() {
                                         </Link>
                                     )}
                                     <Link
-                                        href={`/learn/${c.slug}`}
-                                        className="text-[11px] font-mono text-terminal-muted hover:text-terminal-text"
+                                        href={`/academy/courses/${c.slug}`}
+                                        className="text-xs text-terminal-muted hover:text-terminal-text"
                                     >
                                         Details
                                     </Link>

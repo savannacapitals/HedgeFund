@@ -49,10 +49,9 @@ export default function PricingPage() {
     return (
         <>
         <PromoBanner />
-        <div className="mx-auto max-w-7xl px-6 py-12">
+        <div className="mx-auto max-w-[1240px] px-5 py-16 antialiased sm:px-8 lg:px-12" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
             <div className="mx-auto mb-16 max-w-3xl text-center">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.22em] text-terminal-gold">Pricing</p>
-                <h1 className="mb-4 text-3xl font-semibold tracking-[-.04em] text-terminal-text md:text-5xl">
+                <h1 className="mb-4 text-3xl font-semibold text-terminal-text md:text-5xl">
                     Pay only for what is actually for sale.
                 </h1>
                 <p className="text-base text-terminal-muted md:text-lg">
@@ -64,10 +63,10 @@ export default function PricingPage() {
                 {TIERS.map((tier) => (
                     <div
                         key={tier.id}
-                        className={`relative flex flex-col justify-between rounded-2xl border bg-terminal-surface p-8 ${tier.popular ? "border-terminal-gold shadow-xl shadow-terminal-gold/5" : "border-terminal-border"}`}
+                        className={`relative flex flex-col justify-between rounded-3xl border bg-terminal-surface p-8 ${tier.popular ? "border-terminal-gold shadow-xl shadow-terminal-gold/5" : "border-terminal-border"}`}
                     >
                         {tier.popular && (
-                            <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-terminal-gold px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-terminal-bg">
+                            <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-terminal-gold px-3 py-1 text-xs font-bold text-terminal-bg">
                                 Live product
                             </span>
                         )}
@@ -76,12 +75,12 @@ export default function PricingPage() {
                             <p className="mb-6 text-sm text-terminal-muted">{tier.description}</p>
                             <div className="mb-6 flex items-baseline gap-2">
                                 <span className="text-4xl font-semibold tracking-tight text-terminal-text">{tier.price}</span>
-                                <span className="text-xs text-terminal-muted">/ {tier.cadence}</span>
+                                <span className="text-sm text-terminal-muted">/ {tier.cadence}</span>
                             </div>
                             <ul className="mb-8 space-y-3 text-sm text-terminal-text">
                                 {tier.features.map((feature) => (
                                     <li key={feature} className="flex gap-2">
-                                        <span className="text-terminal-gold">✓</span>
+                                        <span className="text-terminal-emerald">✓</span>
                                         <span>{feature}</span>
                                     </li>
                                 ))}
@@ -89,7 +88,7 @@ export default function PricingPage() {
                         </div>
                         <Link
                             href={tier.href}
-                            className={`block rounded-lg py-3 text-center text-sm font-semibold transition ${tier.popular ? "bg-terminal-gold text-terminal-bg hover:bg-terminal-gold/90" : "border border-terminal-border bg-terminal-bg text-terminal-text hover:border-terminal-gold/50"}`}
+                            className={`block rounded-full py-3.5 text-center text-sm font-semibold transition ${tier.popular ? "bg-terminal-gold text-terminal-bg hover:bg-terminal-gold/90" : "border border-terminal-border bg-terminal-bg text-terminal-text hover:border-terminal-text/25"}`}
                         >
                             {tier.cta}
                         </Link>
@@ -97,10 +96,10 @@ export default function PricingPage() {
                 ))}
             </div>
 
-            <div className="mx-auto max-w-4xl rounded-2xl border border-terminal-border bg-terminal-surface/50 p-6 text-center text-xs leading-relaxed text-terminal-muted">
-                <span className="font-semibold text-terminal-gold">Please note: </span>
+            <div className="mx-auto max-w-4xl rounded-2xl border border-terminal-border p-6 text-center text-sm leading-relaxed text-terminal-muted">
+                <span className="font-semibold text-terminal-emerald">Please note: </span>
                 Savanna Capitals provides research, education and independent guidance only. We do not accept investment deposits, pool capital, manage live accounts or custody assets.
-                Need a custom conversation? <Link href="/contact" className="text-terminal-gold hover:underline">Contact us</Link>.
+                Need a custom conversation? <Link href="/contact" className="text-terminal-emerald hover:underline">Contact us</Link>.
             </div>
         </div>
         </>

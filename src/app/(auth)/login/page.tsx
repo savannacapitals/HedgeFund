@@ -76,26 +76,26 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-6 py-12">
-            <div className="w-full max-w-md p-8 rounded-lg bg-terminal-surface border border-terminal-border">
+        <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-6 py-12 antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
+            <div className="w-full max-w-md p-8 rounded-3xl bg-terminal-surface border border-terminal-border">
                 <div className="text-center mb-8">
                     <BrandMark height={120} centered className="mb-4" />
-                    <h1 className="text-2xl font-bold text-terminal-text mt-1">Sign in</h1>
-                    <p className="text-xs text-terminal-muted mt-2">Academy, research and your dashboard</p>
+                    <h1 className="text-3xl font-semibold tracking-[-0.03em] text-terminal-text mt-1">Sign in</h1>
+                    <p className="text-sm text-terminal-muted mt-2">Academy, research and your dashboard</p>
                 </div>
 
                 {error && (
-                    <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">
+                    <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
                         {error}
                         {needsConfirmation && (
-                            <button type="button" onClick={handleResend} className="block mt-2 text-terminal-gold hover:underline">
+                            <button type="button" onClick={handleResend} className="block mt-2 text-terminal-emerald hover:underline">
                                 Resend confirmation email
                             </button>
                         )}
                     </div>
                 )}
                 {notice && (
-                    <div className="mb-4 p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs font-mono">
+                    <div className="mb-4 p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs">
                         {notice}
                     </div>
                 )}
@@ -104,7 +104,7 @@ export default function LoginPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                        <label className="block text-xs font-mono text-terminal-muted mb-2">EMAIL ADDRESS</label>
+                        <label className="block text-sm text-terminal-muted mb-2">Email address</label>
                         <input
                             type="email"
                             required
@@ -112,14 +112,14 @@ export default function LoginPage() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="you@email.com"
-                            className="w-full px-4 py-2.5 rounded bg-terminal-bg border border-terminal-border text-terminal-text placeholder-terminal-muted/50 text-sm focus:outline-none focus:border-terminal-gold font-mono"
+                            className="w-full px-4 py-3 rounded-full bg-terminal-bg border border-terminal-border text-terminal-text placeholder-terminal-muted/50 text-sm focus:outline-none focus:border-terminal-emerald"
                         />
                     </div>
 
                     <div>
                         <div className="flex items-center justify-between mb-2">
-                            <label className="text-xs font-mono text-terminal-muted">PASSWORD</label>
-                            <Link href="/reset-password" className="inline-block py-2 -my-2 text-xs font-mono text-terminal-gold hover:underline">
+                            <label className="text-sm text-terminal-muted">Password</label>
+                            <Link href="/reset-password" className="inline-block py-2 -my-2 text-xs text-terminal-emerald hover:underline">
                                 Forgot?
                             </Link>
                         </div>
@@ -130,22 +130,22 @@ export default function LoginPage() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="••••••••••••"
-                            className="w-full px-4 py-2.5 rounded bg-terminal-bg border border-terminal-border text-terminal-text placeholder-terminal-muted/50 text-sm focus:outline-none focus:border-terminal-gold font-mono"
+                            className="w-full px-4 py-3 rounded-full bg-terminal-bg border border-terminal-border text-terminal-text placeholder-terminal-muted/50 text-sm focus:outline-none focus:border-terminal-emerald"
                         />
                     </div>
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-3 rounded bg-terminal-gold text-terminal-bg font-semibold text-sm hover:bg-terminal-gold/90 transition-colors disabled:opacity-50"
+                        className="w-full py-3 rounded-full bg-terminal-gold text-terminal-bg font-semibold text-sm hover:bg-terminal-gold/90 transition-colors disabled:opacity-50"
                     >
                         {loading ? "Signing in…" : "Sign in"}
                     </button>
                 </form>
 
-                <div className="mt-6 text-center text-xs text-terminal-muted font-mono">
+                <div className="mt-6 text-center text-xs text-terminal-muted">
                     Don&apos;t have an account?{" "}
-                    <Link href={next !== "/dashboard" ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="inline-block py-2 -my-2 text-terminal-gold hover:underline">
+                    <Link href={next !== "/dashboard" ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="inline-block py-2 -my-2 text-terminal-emerald hover:underline">
                         Create one
                     </Link>
                 </div>

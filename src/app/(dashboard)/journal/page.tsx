@@ -42,7 +42,7 @@ export default function JournalPage() {
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">
+                    <p className="text-xs text-terminal-emerald mb-1">
                         Preview · Sample entries only
                     </p>
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">
@@ -55,7 +55,7 @@ export default function JournalPage() {
                 <button
                     type="button"
                     disabled
-                    className="cursor-not-allowed rounded-md bg-terminal-gold/40 px-4 py-2 text-xs font-semibold text-terminal-bg"
+                    className="cursor-not-allowed rounded-xl bg-terminal-gold/40 px-4 py-2 text-xs font-semibold text-terminal-bg"
                 >
                     New entry · coming soon
                 </button>
@@ -65,7 +65,7 @@ export default function JournalPage() {
                 {JOURNAL_ENTRIES.map((entry) => (
                     <Card key={entry.id}>
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                                 <span
                                     className={`px-2 py-0.5 rounded font-bold ${
                                         entry.type === "BUY"
@@ -79,18 +79,18 @@ export default function JournalPage() {
                                 <span className="text-terminal-muted">{entry.date}</span>
                             </div>
                             <span
-                                className={`font-mono font-bold text-sm tabular-nums ${
+                                className={`font-bold text-sm tabular-nums ${
                                     entry.isProfit ? "text-terminal-emerald" : "text-red-400"
                                 }`}
                             >
                                 {entry.pnl}
                             </span>
                         </div>
-                        <p className="text-xs text-terminal-muted leading-relaxed font-mono">
-                            <span className="text-terminal-gold font-bold">Notes · </span>
+                        <p className="text-xs text-terminal-muted leading-relaxed">
+                            <span className="text-terminal-emerald font-bold">Notes · </span>
                             {entry.notes}
                         </p>
-                        <div className="mt-3 flex gap-4 text-[11px] font-mono text-terminal-muted">
+                        <div className="mt-3 flex gap-4 text-xs text-terminal-muted">
                             <span>Entry {entry.entryPrice}</span>
                             <span>Exit {entry.exitPrice}</span>
                         </div>

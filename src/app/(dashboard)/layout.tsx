@@ -66,7 +66,7 @@ export default function MemberDashboardLayout({ children }: { children: ReactNod
     if (!ready) {
         return (
             <div className="min-h-screen bg-terminal-bg flex items-center justify-center">
-                <p className="text-sm font-mono text-terminal-muted">Loading workspace…</p>
+                <p className="text-sm text-terminal-muted">Loading workspace…</p>
             </div>
         );
     }
@@ -81,12 +81,12 @@ export default function MemberDashboardLayout({ children }: { children: ReactNod
                 isStaff ? (
                     <Link
                         href="/admin/dashboard"
-                        className="text-[11px] font-mono text-terminal-gold hover:underline"
+                        className="text-xs text-terminal-emerald hover:underline"
                     >
                         Admin →
                     </Link>
                 ) : (
-                    <Link href="/" className="text-[11px] font-mono text-terminal-muted hover:text-terminal-text">
+                    <Link href="/" className="text-xs text-terminal-muted hover:text-terminal-text">
                         Site →
                     </Link>
                 )

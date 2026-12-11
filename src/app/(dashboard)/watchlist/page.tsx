@@ -48,7 +48,7 @@ export default function WatchlistPage() {
     return (
         <div className="space-y-6">
             <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">
+                <p className="text-xs text-terminal-emerald mb-1">
                     Preview · Not live prices
                 </p>
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">
@@ -61,7 +61,7 @@ export default function WatchlistPage() {
 
             <Card padding="none">
                 <div className="overflow-x-auto">
-                    <table className="w-full min-w-[36rem] text-left font-mono text-xs">
+                    <table className="w-full min-w-[36rem] text-left text-xs">
                         <thead className="bg-terminal-bg/60 border-b border-terminal-border text-terminal-muted">
                             <tr>
                                 <th className="px-5 py-3 font-medium">Symbol</th>
@@ -74,7 +74,7 @@ export default function WatchlistPage() {
                         <tbody className="divide-y divide-terminal-border text-terminal-text">
                             {WATCHLIST_ITEMS.map((item) => (
                                 <tr key={item.symbol} className="hover:bg-terminal-surface/50">
-                                    <td className="px-5 py-3 text-terminal-gold font-bold">{item.symbol}</td>
+                                    <td className="px-5 py-3 text-terminal-emerald font-bold">{item.symbol}</td>
                                     <td className="px-5 py-3">{item.name}</td>
                                     <td className="px-5 py-3 text-terminal-muted">{item.category}</td>
                                     <td className="px-5 py-3 text-right font-bold tabular-nums">{item.lastPrice}</td>

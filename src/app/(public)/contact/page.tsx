@@ -31,9 +31,8 @@ export default function ContactPage() {
     const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
 
     return (
-        <div className="mx-auto max-w-5xl px-6 py-14">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.22em] text-terminal-gold">Savanna Capitals</p>
-            <h1 className="max-w-3xl text-4xl font-semibold tracking-[-.04em] text-terminal-text sm:text-5xl">Talk to us about the right part of the platform.</h1>
+        <div className="mx-auto max-w-5xl px-5 py-16 antialiased sm:px-8" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
+            <h1 className="max-w-3xl text-4xl font-semibold text-terminal-text sm:text-5xl">Talk to us about the right part of the platform.</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-terminal-muted">
                 We publish research and teach through Savanna Academy. We do not take investment deposits or custody assets.
             </p>
@@ -43,11 +42,11 @@ export default function ContactPage() {
                     <Link
                         key={item.title}
                         href={item.href}
-                        className="rounded-2xl border border-terminal-border bg-terminal-surface p-6 transition hover:border-terminal-emerald/40"
+                        className="rounded-3xl border border-terminal-border bg-terminal-surface p-7 transition hover:border-terminal-text/25"
                     >
                         <h2 className="text-lg font-semibold text-terminal-text">{item.title}</h2>
                         <p className="mt-2 text-sm leading-6 text-terminal-muted">{item.body}</p>
-                        <span className="mt-5 inline-block text-xs font-semibold text-terminal-gold">{item.cta} →</span>
+                        <span className="mt-5 inline-block text-sm font-medium text-terminal-emerald">{item.cta} →</span>
                     </Link>
                 ))}
             </div>
@@ -57,18 +56,18 @@ export default function ContactPage() {
                 {email ? (
                     <>
                         <p className="mt-3 text-sm leading-6 text-terminal-muted">
-                            Write to <a className="text-terminal-gold underline-offset-2 hover:underline" href={`mailto:${email}`}>{email}</a>. Include your Savanna account email if the question is about a payment or course.
+                            Write to <a className="text-terminal-emerald underline-offset-2 hover:underline" href={`mailto:${email}`}>{email}</a>. Include your Savanna account email if the question is about a payment or course.
                         </p>
                         <form className="mt-6 grid gap-4" action={`mailto:${email}`} method="post" encType="text/plain">
-                            <label className="text-xs font-semibold uppercase tracking-[.14em] text-terminal-muted">
+                            <label className="text-sm font-medium text-terminal-muted">
                                 Subject
-                                <input name="subject" required className="mt-2 w-full rounded-lg border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none focus:border-terminal-emerald/60" />
+                                <input name="subject" required className="mt-2 w-full rounded-xl border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none focus:border-terminal-emerald/60" />
                             </label>
-                            <label className="text-xs font-semibold uppercase tracking-[.14em] text-terminal-muted">
+                            <label className="text-sm font-medium text-terminal-muted">
                                 Message
-                                <textarea name="body" required rows={5} className="mt-2 w-full rounded-lg border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none focus:border-terminal-emerald/60" />
+                                <textarea name="body" required rows={5} className="mt-2 w-full rounded-xl border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none focus:border-terminal-emerald/60" />
                             </label>
-                            <button type="submit" className="w-fit rounded-lg bg-terminal-gold px-5 py-3 text-xs font-bold uppercase tracking-[.12em] text-terminal-bg">
+                            <button type="submit" className="w-fit rounded-full bg-terminal-gold px-7 py-3.5 text-sm font-semibold text-terminal-bg">
                                 Open email
                             </button>
                         </form>

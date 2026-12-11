@@ -54,18 +54,18 @@ export default function DashboardShell({
                         href={item.href}
                         onClick={onNavigate}
                         className={`
-                            group flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] font-medium
+                            group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium
                             transition-colors
                             ${
                                 active
-                                    ? "bg-terminal-gold/15 text-terminal-gold border border-terminal-gold/30"
+                                    ? "bg-terminal-text/[0.08] text-terminal-text border border-transparent"
                                     : "text-terminal-muted hover:text-terminal-text hover:bg-terminal-surface border border-transparent"
                             }
                         `}
                     >
                         <span className="truncate">{item.label}</span>
                         {item.badge != null && (
-                            <span className="ml-auto text-[10px] font-mono tabular-nums opacity-80">
+                            <span className="ml-auto text-xs tabular-nums opacity-80">
                                 {item.badge}
                             </span>
                         )}
@@ -76,7 +76,7 @@ export default function DashboardShell({
     );
 
     return (
-        <div className="min-h-screen bg-terminal-bg text-terminal-text flex">
+        <div className="min-h-screen bg-terminal-bg text-terminal-text flex antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
             {/* Desktop sidebar */}
             <aside
                 className={`
@@ -93,7 +93,7 @@ export default function DashboardShell({
 
                 <div className="flex-1 overflow-y-auto py-4">
                     {!collapsed && (
-                        <p className="px-5 mb-3 text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-muted">
+                        <p className="px-5 mb-3 text-xs text-terminal-muted">
                             Workspace
                         </p>
                     )}
@@ -104,7 +104,7 @@ export default function DashboardShell({
                     <button
                         type="button"
                         onClick={() => setCollapsed((c) => !c)}
-                        className="w-full flex items-center justify-center gap-2 rounded-md px-2 py-2 text-xs text-terminal-muted hover:text-terminal-text hover:bg-terminal-surface transition-colors"
+                        className="w-full flex items-center justify-center gap-2 rounded-xl px-2 py-2 text-xs text-terminal-muted hover:text-terminal-text hover:bg-terminal-surface transition-colors"
                         aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                     >
                         <span className="font-mono">{collapsed ? "»" : "«"}</span>
@@ -121,7 +121,7 @@ export default function DashboardShell({
                         {/* Mobile menu trigger */}
                         <button
                             type="button"
-                            className="lg:hidden p-2 -ml-2 rounded-md text-terminal-muted hover:text-terminal-text hover:bg-terminal-surface"
+                            className="lg:hidden p-2 -ml-2 rounded-xl text-terminal-muted hover:text-terminal-text hover:bg-terminal-surface"
                             onClick={() => setMobileOpen(true)}
                             aria-label="Open navigation"
                         >
@@ -137,7 +137,7 @@ export default function DashboardShell({
                                         {title}
                                     </h1>
                                     {subtitle && (
-                                        <p className="text-[11px] text-terminal-muted font-mono truncate">
+                                        <p className="text-xs text-terminal-muted truncate">
                                             {subtitle}
                                         </p>
                                     )}
@@ -147,7 +147,7 @@ export default function DashboardShell({
 
                         <div className="flex items-center gap-3 shrink-0">
                             {roleLabel && (
-                                <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded border border-terminal-border bg-terminal-surface text-[10px] font-mono text-terminal-gold uppercase tracking-wider">
+                                <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-terminal-text/[0.06] text-xs font-medium capitalize text-terminal-text">
                                     {roleLabel}
                                 </span>
                             )}
