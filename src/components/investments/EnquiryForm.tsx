@@ -6,8 +6,8 @@ import { ENQUIRY_NOT_REQUESTED, INTEREST_OPTIONS, INVESTOR_CATEGORIES } from "@/
 type Status = "idle" | "submitting" | "done" | "error";
 
 const field =
-    "mt-2 w-full rounded-lg border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none placeholder:text-terminal-muted/60 focus:border-terminal-gold/70 focus-visible:ring-2 focus-visible:ring-terminal-gold/40";
-const label = "block text-xs font-semibold uppercase tracking-[.14em] text-terminal-muted";
+    "mt-2 w-full rounded-2xl border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none placeholder:text-terminal-muted/60 focus:border-terminal-gold/70 focus-visible:ring-2 focus-visible:ring-terminal-gold/40";
+const label = "block text-xs font-semibold text-terminal-muted";
 
 export default function EnquiryForm({
     source,
@@ -68,12 +68,12 @@ export default function EnquiryForm({
 
     if (status === "done") {
         return (
-            <div ref={statusRef} tabIndex={-1} role="status" className="rounded-lg border border-terminal-gold/40 bg-terminal-surface p-6 outline-none">
-                <h3 className="font-headline text-xl text-terminal-text">Thank you. Your enquiry has been received.</h3>
+            <div ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-terminal-gold/40 bg-terminal-surface p-6 outline-none">
+                <h3 className="font-sans font-semibold tracking-[-0.02em] text-xl text-terminal-text">Thank you. Your enquiry has been received.</h3>
                 <p className="mt-3 text-sm leading-6 text-terminal-muted">
                     This is an expression of interest only. It does not create an investment, commitment or obligation, and no funds are accepted through this form. We will contact you if a conversation is appropriate.
                 </p>
-                <button type="button" onClick={() => setStatus("idle")} className="mt-5 text-xs font-semibold text-terminal-gold underline-offset-2 hover:underline">
+                <button type="button" onClick={() => setStatus("idle")} className="mt-5 text-xs font-semibold text-terminal-emerald underline-offset-2 hover:underline">
                     Send another enquiry
                 </button>
             </div>
@@ -85,7 +85,7 @@ export default function EnquiryForm({
 
     return (
         <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5" aria-describedby="enquiry-scope">
-            <p id="enquiry-scope" className="rounded-lg border border-terminal-border bg-terminal-surface p-4 text-xs leading-6 text-terminal-muted">
+            <p id="enquiry-scope" className="rounded-2xl border border-terminal-border bg-terminal-surface p-4 text-xs leading-6 text-terminal-muted">
                 Enquiries only. This form does not accept investments, deposits or commitments. Please do not send: {ENQUIRY_NOT_REQUESTED.join("; ").toLowerCase()}.
             </p>
 
@@ -121,7 +121,7 @@ export default function EnquiryForm({
                 <legend className={label}>Areas of interest</legend>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {INTEREST_OPTIONS.map((o) => (
-                        <label key={o.value} className="flex items-start gap-3 rounded-lg border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text has-[:checked]:border-terminal-gold/60">
+                        <label key={o.value} className="flex items-start gap-3 rounded-2xl border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text has-[:checked]:border-terminal-gold/60">
                             <input type="checkbox" name="investmentInterests" value={o.value} className="mt-0.5 h-4 w-4 accent-[rgb(var(--t-gold))]" />
                             <span>{o.label}</span>
                         </label>
@@ -163,7 +163,7 @@ export default function EnquiryForm({
 
             <div ref={statusRef} tabIndex={-1} role={status === "error" ? "alert" : undefined} aria-live="polite" className="outline-none">
                 {status === "error" && (
-                    <p className="rounded-lg border border-red-400/40 p-3 text-sm text-red-400">
+                    <p className="rounded-2xl border border-red-400/40 p-3 text-sm text-red-400">
                         {message}
                         {contactEmail ? (
                             <>
@@ -178,7 +178,7 @@ export default function EnquiryForm({
             <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-fit rounded-lg bg-terminal-gold px-6 py-3 text-xs font-bold uppercase tracking-[.12em] text-terminal-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
+                className="w-fit rounded-full bg-terminal-gold px-7 py-3.5 text-sm font-semibold text-terminal-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
             >
                 {status === "submitting" ? "Sending…" : "Send enquiry"}
             </button>

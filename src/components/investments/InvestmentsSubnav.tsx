@@ -23,8 +23,8 @@ export default function InvestmentsSubnav() {
                             <Link
                                 href={l.href}
                                 aria-current={active ? "page" : undefined}
-                                className={`block border-b-2 px-3 py-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold ${
-                                    active ? "border-terminal-gold text-terminal-text" : "border-transparent text-terminal-muted hover:text-terminal-text"
+                                className={`block border-b-2 px-3 py-3.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold ${
+                                    active ? "border-terminal-text text-terminal-text" : "border-transparent text-terminal-muted hover:text-terminal-text"
                                 }`}
                             >
                                 {l.label}

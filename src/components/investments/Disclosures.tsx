@@ -5,10 +5,10 @@ export function Disclosures({ id = "disclosures" }: { id?: string }) {
     return (
         <section id={id} aria-labelledby={`${id}-title`} className="border-t border-terminal-border">
             <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
-                <h2 id={`${id}-title`} className="font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">
+                <h2 id={`${id}-title`} className="text-sm font-medium text-terminal-emerald">
                     Regulatory and investment disclosures
                 </h2>
-                <ol className="mt-6 grid max-w-4xl list-decimal gap-3 pl-5 text-sm leading-7 text-terminal-muted marker:font-mono marker:text-terminal-gold">
+                <ol className="mt-6 grid max-w-4xl list-decimal gap-3 pl-5 text-sm leading-7 text-terminal-muted marker:marker:text-terminal-muted">
                     {DISCLOSURES.map((d) => (
                         <li key={d}>{d}</li>
                     ))}

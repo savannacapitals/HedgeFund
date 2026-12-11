@@ -26,11 +26,11 @@ export default function ApproachPage() {
 
             <section className="border-t border-terminal-border" aria-labelledby="features-title">
                 <div className="mx-auto max-w-7xl px-6 py-16">
-                    <h2 id="features-title" className="font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">How the proposed fund would be run</h2>
+                    <h2 id="features-title" className="text-sm font-medium text-terminal-emerald">How the proposed fund would be run</h2>
                     <dl className="mt-8 divide-y divide-terminal-border border-y border-terminal-border">
                         {FEATURES.map((f) => (
                             <div key={f.title} className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
-                                <dt className="font-headline text-xl text-terminal-text md:col-span-4">{f.title}</dt>
+                                <dt className="font-sans font-semibold tracking-[-0.02em] text-xl text-terminal-text md:col-span-4">{f.title}</dt>
                                 <dd className="text-sm leading-7 text-terminal-muted md:col-span-8">{f.body}</dd>
                             </div>
                         ))}
@@ -40,11 +40,11 @@ export default function ApproachPage() {
 
             <section className="border-t border-terminal-border bg-terminal-surface/40" aria-labelledby="pillars-title">
                 <div className="mx-auto max-w-7xl px-6 py-16">
-                    <h2 id="pillars-title" className="font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">Principles</h2>
+                    <h2 id="pillars-title" className="text-sm font-medium text-terminal-emerald">Principles</h2>
                     <ul className="mt-8 grid gap-4 md:grid-cols-2">
                         {PHILOSOPHY.pillars.map((p) => (
-                            <li key={p.title} className="rounded-lg border border-terminal-border bg-terminal-bg p-6">
-                                <h3 className="font-headline text-lg text-terminal-text">{p.title}</h3>
+                            <li key={p.title} className="rounded-2xl border border-terminal-border bg-terminal-bg p-6">
+                                <h3 className="font-sans font-semibold tracking-[-0.02em] text-lg text-terminal-text">{p.title}</h3>
                                 <p className="mt-2 text-sm leading-6 text-terminal-muted">{p.body}</p>
                             </li>
                         ))}
@@ -54,18 +54,18 @@ export default function ApproachPage() {
 
             <section className="border-t border-terminal-border" aria-labelledby="process-title">
                 <div className="mx-auto max-w-7xl px-6 py-16">
-                    <h2 id="process-title" className="font-mono text-[11px] font-semibold uppercase tracking-[.22em] text-terminal-gold">Investment process (proposed)</h2>
+                    <h2 id="process-title" className="text-sm font-medium text-terminal-emerald">Investment process (proposed)</h2>
                     <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {PROCESS_STEPS.map((s, i) => (
-                            <li key={s.title} className="rounded-lg border border-terminal-border bg-terminal-surface p-6">
-                                <span className="font-mono text-xs font-semibold text-terminal-gold">{String(i + 1).padStart(2, "0")}</span>
-                                <h3 className="mt-3 font-headline text-lg text-terminal-text">{s.title}</h3>
+                            <li key={s.title} className="rounded-2xl border border-terminal-border bg-terminal-surface p-6">
+                                <span className="text-xs font-semibold text-terminal-emerald">{String(i + 1).padStart(2, "0")}</span>
+                                <h3 className="mt-3 font-sans font-semibold tracking-[-0.02em] text-lg text-terminal-text">{s.title}</h3>
                                 <p className="mt-2 text-sm leading-6 text-terminal-muted">{s.body}</p>
                             </li>
                         ))}
                     </ol>
                     <p className="mt-8 text-sm">
-                        <Link href="/investments/strategies" className="font-semibold text-terminal-gold underline-offset-2 hover:underline">See the proposed strategies →</Link>
+                        <Link href="/investments/strategies" className="font-semibold text-terminal-emerald underline-offset-2 hover:underline">See the proposed strategies →</Link>
                     </p>
                 </div>
             </section>

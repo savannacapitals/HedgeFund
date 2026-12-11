@@ -595,3 +595,35 @@
 @media (prefers-reduced-motion: reduce) {
     .heroTexture { filter: blur(17px); }
 }
+
+/* ---- Research and Academy sections: rounded panels, pill buttons, quieter labels ---- */
+.primaryButton, .lightButton { border-radius: 999px; min-height: 48px; padding: 0 26px; }
+
+.researchFeature {
+    width: min(1190px, calc(100% - 80px));
+    margin: 0 auto;
+    padding: 72px 64px;
+    gap: 64px;
+    border-radius: 32px;
+}
+.asideKicker { font-size: 14px; font-weight: 500; color: rgba(247,245,239,.6); }
+.coverageRow { min-height: 60px; }
+.coverageRow strong { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+
+.academyStrip {
+    margin: 96px auto;
+    padding: 72px 64px;
+    background: var(--paper-deep);
+    border-bottom: 0;
+    border-radius: 32px;
+    width: min(1190px, calc(100% - 80px));
+}
+
+@media (max-width: 900px) {
+    .researchFeature, .academyStrip { padding: 56px 40px; }
+}
+@media (max-width: 680px) {
+    .researchFeature, .academyStrip { width: calc(100% - 32px); padding: 48px 26px; border-radius: 24px; }
+    .researchFeature { grid-template-columns: 1fr; gap: 36px; }
+    .academyStrip { margin: 64px auto; grid-template-columns: 1fr; gap: 28px; }
+}
