@@ -486,3 +486,112 @@
     .heroCopy { max-width: 100%; }
     .hero h1 { font-size: clamp(42px, 11vw, 60px); }
 }
+
+/* SAVANNA CINEMATIC HERO OVERRIDE */
+.hero {
+    min-height: min(820px, calc(100svh - 70px));
+    background-color: #071710;
+    background-image:
+        linear-gradient(90deg, rgba(4, 17, 12, .94) 0%, rgba(4, 17, 12, .82) 30%, rgba(4, 17, 12, .36) 54%, rgba(4, 17, 12, .04) 100%),
+        linear-gradient(0deg, rgba(4, 17, 12, .22), transparent 38%),
+        url("/images/capital-markets-at-dusk.png");
+    background-size: cover;
+    background-position: center center;
+    isolation: isolate;
+}
+.heroTexture {
+    z-index: 0;
+    inset: -18px auto -18px -18px;
+    width: 64%;
+    opacity: .88;
+    background-image: url("/images/capital-markets-at-dusk.png");
+    background-size: cover;
+    background-position: left center;
+    filter: blur(17px);
+    transform: scale(1.025);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 54%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 54%, transparent 100%);
+    pointer-events: none;
+}
+.hero::after {
+    z-index: 0;
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    right: auto;
+    top: auto;
+    background: linear-gradient(90deg, rgba(3, 16, 11, .38) 0%, rgba(3, 16, 11, .12) 43%, transparent 72%);
+    pointer-events: none;
+}
+.heroInner {
+    position: relative;
+    z-index: 1;
+    width: min(1400px, calc(100% - 136px));
+    min-height: inherit;
+    margin: 0 auto;
+    padding: 100px 0 90px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+}
+.heroCopy {
+    width: min(700px, 62%);
+    max-width: 700px;
+    z-index: 2;
+}
+.hero h1 {
+    max-width: 680px;
+    font-size: clamp(58px, 7vw, 104px);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, .18);
+}
+.heroLead {
+    max-width: 700px;
+    color: rgba(247, 245, 239, .82);
+    font-size: clamp(16px, 1.65vw, 23px);
+    line-height: 1.62;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .3);
+}
+.heroActions { margin-top: 42px; gap: 40px; }
+.primaryButton, .secondaryButton { min-height: 58px; }
+.primaryButton { padding: 0 28px; font-size: 16px; }
+.secondaryButton { font-size: 16px; }
+.heroVisual { display: none !important; }
+
+@media (max-width: 900px) {
+    .hero { min-height: 720px; background-position: 58% center; }
+    .heroInner { width: calc(100% - 64px); padding: 90px 0 76px; }
+    .heroCopy { width: min(680px, 78%); }
+    .hero h1 { font-size: clamp(58px, 8vw, 82px); }
+    .heroTexture { width: 78%; }
+}
+@media (max-width: 680px) {
+    .hero {
+        min-height: 760px;
+        background-position: 61% center;
+        background-image:
+            linear-gradient(90deg, rgba(4, 17, 12, .84), rgba(4, 17, 12, .46) 76%, rgba(4, 17, 12, .24)),
+            linear-gradient(0deg, rgba(4, 17, 12, .36), transparent 55%),
+            url("/images/capital-markets-at-dusk.png");
+    }
+    .heroInner { width: calc(100% - 42px); padding: 76px 0 60px; }
+    .heroCopy { width: 100%; max-width: 560px; }
+    .hero h1 { font-size: clamp(48px, 12vw, 68px); line-height: 1.04; }
+    .heroLead { max-width: 470px; font-size: 16px; }
+    .heroTexture {
+        width: 100%;
+        opacity: .72;
+        background-position: 38% center;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.8) 65%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.8) 65%, transparent 100%);
+    }
+    .heroActions { gap: 22px; margin-top: 32px; }
+    .primaryButton { min-height: 54px; padding: 0 18px; font-size: 14px; }
+    .secondaryButton { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .heroTexture { filter: blur(17px); }
+}
