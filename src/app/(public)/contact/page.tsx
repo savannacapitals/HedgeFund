@@ -3,16 +3,10 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
     title: "Contact | Savanna Capitals",
-    description: "Reach Savanna Capitals for research, Academy, AI Opportunities and institutional questions.",
+    description: "Reach Savanna Capitals for research, Academy and institutional questions.",
 };
 
 const DESTINATIONS = [
-    {
-        title: "AI Opportunities",
-        body: "Questions about membership, Kenya eligibility research, or the USD 15 assistance service.",
-        href: "/ai-opportunities",
-        cta: "Open AI Opportunities",
-    },
     {
         title: "Academy",
         body: "Course access, lessons, certificates and the Killzone Journal community.",
@@ -41,7 +35,7 @@ export default function ContactPage() {
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.22em] text-terminal-gold">Savanna Capitals</p>
             <h1 className="max-w-3xl text-4xl font-semibold tracking-[-.04em] text-terminal-text sm:text-5xl">Talk to us about the right part of the platform.</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-terminal-muted">
-                We publish research, teach through Savanna Academy, and research AI work platforms for Kenyan applicants. We do not take investment deposits, place jobs, or sell platform accounts.
+                We publish research and teach through Savanna Academy. We do not take investment deposits or custody assets.
             </p>
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2">
@@ -63,7 +57,7 @@ export default function ContactPage() {
                 {email ? (
                     <>
                         <p className="mt-3 text-sm leading-6 text-terminal-muted">
-                            Write to <a className="text-terminal-gold underline-offset-2 hover:underline" href={`mailto:${email}`}>{email}</a>. Include your Savanna account email if the question is about a payment or membership.
+                            Write to <a className="text-terminal-gold underline-offset-2 hover:underline" href={`mailto:${email}`}>{email}</a>. Include your Savanna account email if the question is about a payment or course.
                         </p>
                         <form className="mt-6 grid gap-4" action={`mailto:${email}`} method="post" encType="text/plain">
                             <label className="text-xs font-semibold uppercase tracking-[.14em] text-terminal-muted">

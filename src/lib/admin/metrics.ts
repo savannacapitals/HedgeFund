@@ -21,7 +21,7 @@ export interface RevenueLine {
     amount: number;
 }
 
-/** One product bucket (Academy, AI membership, AI assistance, etc.) with per-currency totals. */
+/** One product bucket (Academy, Community, etc.) with per-currency totals. */
 export interface RevenueBucket {
     key: string;
     label: string;
@@ -128,10 +128,8 @@ export async function getAdminMetrics(scope: MetricScope = { money: true, audit:
 
                 const bucketMeta: { key: string; label: string; match: (kind: string | null) => boolean }[] = [
                     { key: "academy", label: "Academy", match: (k) => !k || k === "course" },
-                    { key: "ai_membership", label: "AI membership", match: (k) => k === "ai_membership" },
-                    { key: "ai_assistance", label: "AI assistance", match: (k) => k === "ai_assistance" },
                     { key: "community", label: "Community", match: (k) => k === "community" },
-                    { key: "other", label: "Other", match: (k) => !!k && !["course", "ai_membership", "ai_assistance", "community"].includes(k) },
+                    { key: "other", label: "Other", match: (k) => !!k && !["course", "community"].includes(k) },
                 ];
 
                 const toLines = (centsByCurrency: Map<string, number>): RevenueLine[] =>
@@ -157,7 +155,7 @@ export async function getAdminMetrics(scope: MetricScope = { money: true, audit:
                         overall.set(cur, (overall.get(cur) ?? 0) + add);
                     }
                     // Always surface core product buckets (even at zero) so KES / USD gaps are obvious
-                    if (orderCount > 0 || ["academy", "ai_membership", "ai_assistance"].includes(meta.key)) {
+                    if (orderCount > 0 || ["academy"].includes(meta.key)) {
                         buckets.push({ key: meta.key, label: meta.label, orderCount, lines: toLines(cents) });
                     }
                 }

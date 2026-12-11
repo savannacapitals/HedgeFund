@@ -73,7 +73,7 @@ export default function RegisterPage() {
                 <div className="text-center mb-8">
                     <BrandMark height={120} centered className="mb-4" />
                     <h1 className="text-2xl font-bold text-terminal-text mt-1">Create an account</h1>
-                    <p className="text-xs text-terminal-muted mt-2">One account for Academy, research and AI Opportunities</p>
+                    <p className="text-xs text-terminal-muted mt-2">One account for Academy, research and your dashboard</p>
                 </div>
 
                 {error && (

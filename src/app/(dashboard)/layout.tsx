@@ -9,7 +9,6 @@ import DashboardShell, { type ShellNavItem } from "@/components/dashboard/Dashbo
 const MEMBER_NAV: ShellNavItem[] = [
     { label: "Overview", href: "/dashboard" },
     { label: "Academy", href: "/academy" },
-    { label: "AI Opportunities", href: "/ai-opportunities/dashboard" },
     { label: "Research", href: "/research" },
     { label: "Investor", href: "/investor" },
     { label: "Watchlist", href: "/watchlist" },

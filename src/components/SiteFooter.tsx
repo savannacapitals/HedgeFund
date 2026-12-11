@@ -10,7 +10,6 @@ const columns = [
             { href: "/investments/investor-relations", label: "Investor enquiries" },
             { href: "/research", label: "Research library" },
             { href: "/academy", label: "Savanna Academy" },
-            { href: "/ai-opportunities", label: "AI Opportunities" },
             { href: "/pricing", label: "Pricing" },
         ],
     },
@@ -28,8 +27,6 @@ const columns = [
         links: [
             { href: "/#about", label: "About" },
             { href: "/contact", label: "Contact" },
-            { href: "/ai-opportunities/terms", label: "AI terms" },
-            { href: "/ai-opportunities/privacy", label: "AI privacy" },
         ],
     },
 ];

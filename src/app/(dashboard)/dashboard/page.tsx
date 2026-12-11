@@ -312,11 +312,6 @@ export default function DashboardPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {[
                         {
-                            href: "/ai-opportunities/dashboard",
-                            title: "AI Opportunities",
-                            detail: "Directory, membership & assistance",
-                        },
-                        {
                             href: "/research",
                             title: "Research library",
                             detail: "Published market notes & analysis",

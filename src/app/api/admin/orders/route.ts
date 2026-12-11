@@ -155,8 +155,6 @@ export async function POST(request: Request) {
             // Close any open payment so its amount can be reused
             await admin.from("payments").update({ status: "expired", updated_at: now }).eq("order_id", order.id).eq("status", "pending");
             await admin.from("manual_payments").update({ status: "expired", updated_at: now }).eq("order_id", order.id).in("status", ["awaiting", "submitted"]);
-            // An unpaid assistance request has nothing left to wait for
-            await admin.from("ai_assistance_requests").update({ status: "cancelled", updated_at: now }).eq("order_id", order.id).eq("status", "payment_pending");
             await logAudit(admin, { actorId: userId, action: "ORDER_FAIL", target: label, details: { note } });
             return ok({ success: true });
         }

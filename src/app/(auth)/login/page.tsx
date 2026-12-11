@@ -81,7 +81,7 @@ export default function LoginPage() {
                 <div className="text-center mb-8">
                     <BrandMark height={120} centered className="mb-4" />
                     <h1 className="text-2xl font-bold text-terminal-text mt-1">Sign in</h1>
-                    <p className="text-xs text-terminal-muted mt-2">Academy, AI Opportunities membership and your dashboard</p>
+                    <p className="text-xs text-terminal-muted mt-2">Academy, research and your dashboard</p>
                 </div>
 
                 {error && (

@@ -18,9 +18,6 @@ export default function NotFound() {
                 <Link href="/academy" className="rounded-lg border border-terminal-border px-4 py-2.5 text-xs font-semibold text-terminal-text">
                     Academy
                 </Link>
-                <Link href="/ai-opportunities" className="rounded-lg border border-terminal-border px-4 py-2.5 text-xs font-semibold text-terminal-text">
-                    AI Opportunities
-                </Link>
             </div>
         </div>
     );

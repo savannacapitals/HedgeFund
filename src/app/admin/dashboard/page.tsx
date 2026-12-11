@@ -130,8 +130,6 @@ export default async function AdminDashboardPage() {
                             ? m.revenue.buckets
                             : [
                                   { key: "academy", label: "Academy", orderCount: 0, lines: [] as RevenueLine[] },
-                                  { key: "ai_membership", label: "AI membership", orderCount: 0, lines: [] as RevenueLine[] },
-                                  { key: "ai_assistance", label: "AI assistance", orderCount: 0, lines: [] as RevenueLine[] },
                               ]
                         ).map((bucket) => {
                             const lines = formatLines(bucket.lines);
@@ -258,14 +256,6 @@ export default async function AdminDashboardPage() {
                                 className="px-3 py-2 rounded-md text-sm border border-terminal-border hover:border-terminal-gold/50 hover:bg-terminal-gold/5 transition-colors"
                             >
                                 Orders & payments
-                            </Link>
-                        )}
-                        {canAccess(role, "ai") && (
-                            <Link
-                                href="/admin/ai"
-                                className="px-3 py-2 rounded-md text-sm border border-terminal-border hover:border-terminal-gold/50 hover:bg-terminal-gold/5 transition-colors"
-                            >
-                                AI Opportunities
                             </Link>
                         )}
                     </div>
