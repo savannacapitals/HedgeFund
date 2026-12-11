@@ -184,24 +184,47 @@
 .visualMonogram span, .ctaMark span { color: var(--gold-light); }
 
 .introduction {
-    width: min(720px, calc(100% - 80px));
+    position: relative;
+    width: 100%;
+    padding: 140px max(40px, calc((100% - 1190px) / 2)) 144px;
+    overflow: hidden;
+    isolation: isolate;
+}
+.introBg { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--forest); }
+.introBgImage {
+    object-fit: cover;
+    object-position: center 30%;
+    filter: blur(7px) saturate(.85) brightness(.6);
+    transform: scale(1.08);
+}
+.introBgScrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(175deg, rgba(17,38,28,.84), rgba(17,38,28,.72) 50%, rgba(17,38,28,.88));
+}
+.introContent {
+    position: relative;
+    width: min(680px, 100%);
     margin: 0 auto;
-    padding: 120px 0 112px;
+    text-align: center;
 }
 .introContent h2 {
     margin: 0;
+    color: #f7f5ef;
     font-weight: 650;
-    font-size: clamp(32px, 4vw, 44px);
+    font-size: clamp(32px, 4vw, 46px);
     line-height: 1.18;
     letter-spacing: -.025em;
 }
 .introContent p {
-    margin: 24px 0 26px;
-    color: var(--muted);
+    margin: 24px auto 28px;
+    max-width: 560px;
+    color: rgba(247,245,239,.78);
     font-size: 16px;
     line-height: 1.75;
     font-weight: 400;
 }
+.introContent .textLink { color: var(--gold-light); border-color: rgba(216,184,118,.4); }
 
 .introContent h2, .sectionHeading h2, .capabilitiesHeader h2, .researchFeature h2, .academyStrip h2, .investorCta h2 {
     margin: 0;
@@ -353,8 +376,10 @@
     .visualOrbit { width: 230px; height: 96px; }
     .visualOrbitInner { width: 210px; height: 72px; }
     .visualMonogram { font-size: 68px; }
-    .introduction, .capabilities, .academyStrip { width: calc(100% - 42px); }
-    .introduction { padding: 80px 0 84px; }
+    .capabilities, .academyStrip { width: calc(100% - 42px); }
+    .introduction { padding: 100px 24px 104px; }
+    .introBgImage { object-position: center 26%; }
+    .introContent p { max-width: none; }
     .sectionHeading h2, .capabilitiesHeader h2, .researchFeature h2, .academyStrip h2 { font-size: 36px; }
     .principles { padding: 80px 21px 84px; }
     .sectionHeading, .capabilitiesHeader { display: block; }

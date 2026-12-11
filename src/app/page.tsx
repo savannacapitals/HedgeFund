@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import PromoBanner from "@/components/promotions/PromoBanner";
 import styles from "./homepage.module.css";
 
@@ -96,6 +97,17 @@ export default function Home() {
             </section>
 
             <section className={styles.introduction}>
+                <div className={styles.introBg} aria-hidden="true">
+                    <Image
+                        src="/images/boardroom.jpg"
+                        alt=""
+                        fill
+                        sizes="100vw"
+                        quality={85}
+                        className={styles.introBgImage}
+                    />
+                    <div className={styles.introBgScrim} />
+                </div>
                 <div className={styles.introContent}>
                     <h2>Better decisions begin with better understanding.</h2>
                     <p>
