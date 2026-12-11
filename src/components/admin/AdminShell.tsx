@@ -9,7 +9,6 @@ const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
     { section: "overview", label: "Overview", href: "/admin/dashboard" },
     { section: "content", label: "Research & Content", href: "/admin/content" },
     { section: "academy", label: "Academy", href: "/admin/academy" },
-    { section: "ai", label: "AI Opportunities", href: "/admin/ai" },
     { section: "users", label: "Users & Roles", href: "/admin/users" },
     { section: "orders", label: "Orders & Payments", href: "/admin/orders" },
     { section: "promotions", label: "Promotions", href: "/admin/promotions" },
