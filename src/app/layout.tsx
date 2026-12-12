@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { jsonLd, siteOrigin } from "@/lib/seo/site";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -40,11 +41,22 @@ export const viewport: Viewport = {
 // the device setting. Keep the storage key in sync with ThemeToggle.tsx.
 const themeScript = `(function(){try{var m=localStorage.getItem("sc-theme");var t=(m==="light"||m==="dark")?m:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var d=document.documentElement;d.dataset.theme=t;d.classList.toggle("dark",t==="dark");d.style.colorScheme=t;}catch(e){}})();`;
 
+const organizationJsonLd = () => ({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Savanna Capitals",
+    url: siteOrigin(),
+    logo: `${siteOrigin()}/brand/savanna-logo.png`,
+    description:
+        "Independent financial intelligence, African and global market research, and professional education.",
+});
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd()) }} />
             </head>
             <body className="min-h-dvh flex flex-col">
                 <SiteHeader />
