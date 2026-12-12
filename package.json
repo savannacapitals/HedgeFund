@@ -6,7 +6,7 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-                "test": "node scripts/run-tests.cjs"
+        "test": "node scripts/run-tests.cjs"
     },
     "dependencies": {
         "@noble/curves": "^2.4.0",
@@ -16,6 +16,7 @@
         "@scure/bip39": "^2.4.0",
         "@supabase/ssr": "^0.5.2",
         "@supabase/supabase-js": "^2.45.4",
+        "@vercel/speed-insights": "^2.1.1",
         "next": "^16.5.1",
         "qrcode": "1.5.4",
         "react": "^19.3.1",
