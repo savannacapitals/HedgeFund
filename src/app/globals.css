@@ -2169,3 +2169,9 @@ a.aio-card:hover, .aio-card.hover:hover { border-color: rgb(var(--sc-green-rgb) 
     padding: 16px 0;
     flex-wrap: wrap;
 }
+
+/* Page transitions: a short, quiet cross-fade between pages (browsers without View Transitions ignore this). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
