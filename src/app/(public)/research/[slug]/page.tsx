@@ -48,9 +48,24 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
     return (
         <article>
             <style>{`
+                @page { size: A4; margin: 16mm; }
                 @media print {
-                    header, footer, .no-print { display: none !important; }
-                    body { background: #ffffff !important; color: #000000 !important; }
+                    /* Always print dark text on white, whatever theme the reader was using on screen */
+                    html:root, html:root[data-theme="dark"], html:root[data-theme="light"] {
+                        --t-bg: 255 255 255;
+                        --t-surface: 255 255 255;
+                        --t-border: 205 208 203;
+                        --t-muted: 82 88 80;
+                        --t-text: 17 21 18;
+                        --t-gold: 126 92 28;
+                        --t-emerald: 23 77 56;
+                    }
+                    body { background: #ffffff !important; color: #111512 !important; }
+                    .site-header, .site-footer, .no-print { display: none !important; }
+                    article header { background: #ffffff !important; }
+                    h1, h2, h3 { break-after: avoid; }
+                    p, li, blockquote, table { break-inside: avoid; }
+                    a { text-decoration: none; }
                 }
             `}</style>
 
