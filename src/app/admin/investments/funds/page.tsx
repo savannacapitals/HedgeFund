@@ -35,7 +35,7 @@ export default async function FundsPage() {
                                     <ActionForm action="set_fund_price_max_age" hidden={{ fundId: r.id }} defaults={{ days: String(r.price_max_age_days) }} submitLabel="Save price age" /></div>
                             </details>) }] : []),
                     ]} />
-                <p className="mt-3 text-[11px] text-terminal-muted">A fund can only be created as <b>proposed</b>. There is no control in the app to activate a fund; that is a separate, explicitly approved step.</p>
+                <p className="mt-3 text-xs text-terminal-muted">A fund can only be created as <b>proposed</b>. There is no control in the app to activate a fund; that is a separate, explicitly approved step.</p>
             </Section>
             {can(p.access, "funds" as any, "create") && <Section title="Create a fund"><ActionForm action="create_fund" defaults={{ functionalCurrency: "KES" }} /></Section>}
 
@@ -46,7 +46,7 @@ export default async function FundsPage() {
 
             {can(p.access, "fx_rates" as any, "read") && (
                 <Section title="FX rates">
-                    <p className="mb-3 text-[11px] text-terminal-muted">Rates are insert-only. A correction is a new version. A different person from the one who entered a rate must approve it. 1 base = rate quote.</p>
+                    <p className="mb-3 text-xs text-terminal-muted">Rates are insert-only. A correction is a new version. A different person from the one who entered a rate must approve it. 1 base = rate quote.</p>
                     <Table keyOf={(r) => r.id} rows={rates.data} empty="No rates yet."
                         cols={[
                             { h: "Pair", render: (r) => `${r.base_currency}/${r.quote_currency}` },

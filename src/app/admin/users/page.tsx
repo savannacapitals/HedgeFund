@@ -69,13 +69,13 @@ export default function AdminUsersPage() {
     return (
         <div className="space-y-6">
             <div className="pb-2">
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">Administration · Access control</p>
+                <p className="text-xs text-terminal-gold mb-1">Administration · Access control</p>
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">Users & roles</h2>
                 <p className="mt-1 text-sm text-terminal-muted">Assign roles to control what each person can open in the admin area.</p>
             </div>
 
-            {error && <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">{error}</div>}
-            {notice && <div className="mb-4 p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs font-mono">{notice}</div>}
+            {error && <div className="tabular-nums mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs">{error}</div>}
+            {notice && <div className="tabular-nums mb-4 p-3 rounded-xl bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs">{notice}</div>}
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2">
@@ -85,7 +85,7 @@ export default function AdminUsersPage() {
                                 <button
                                     key={r}
                                     onClick={() => setRoleFilter(r)}
-                                    className={`px-2.5 py-1 rounded text-[11px] font-mono border ${
+                                    className={`px-2.5 py-1 rounded-full text-xs border ${
                                         roleFilter === r ? "bg-terminal-gold text-terminal-bg border-terminal-gold font-bold" : "border-terminal-border text-terminal-muted hover:text-terminal-text"
                                     }`}
                                 >
@@ -97,13 +97,13 @@ export default function AdminUsersPage() {
                         <input className={inputCls + " md:max-w-[14rem]"} placeholder="Search name or email" value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
 
-                    <div className="bg-terminal-surface rounded-lg border border-terminal-border overflow-x-auto font-mono text-xs">
+                    <div className="bg-terminal-surface rounded-2xl border border-terminal-border overflow-x-auto text-xs">
                         <table className="w-full text-left">
                             <thead className="bg-terminal-bg border-b border-terminal-border text-terminal-muted">
                                 <tr>
-                                    <th className="p-3">PERSON</th>
-                                    <th className="p-3">JOINED</th>
-                                    <th className="p-3">ROLE</th>
+                                    <th className="p-3">Person</th>
+                                    <th className="p-3">Joined</th>
+                                    <th className="p-3">Role</th>
                                     <th className="p-3" />
                                 </tr>
                             </thead>
@@ -149,18 +149,18 @@ export default function AdminUsersPage() {
                             </tbody>
                         </table>
                     </div>
-                    <p className="text-[10px] font-mono text-terminal-muted mt-3">
+                    <p className="text-xs text-terminal-muted mt-3">
                         Showing the 200 most recent matches. Every role change is saved to the audit log.
                     </p>
                 </div>
 
-                <aside className="p-5 rounded-lg bg-terminal-surface border border-terminal-border h-fit">
+                <aside className="p-5 rounded-2xl bg-terminal-surface border border-terminal-border h-fit">
                     <h2 className="text-sm font-bold text-terminal-text mb-4">What each role can do</h2>
                     <div className="space-y-4">
                         {ORDER.map((r) => (
                             <div key={r}>
-                                <div className="text-xs font-mono font-bold text-terminal-gold">{ROLE_INFO[r].label}</div>
-                                <div className="text-[11px] font-mono text-terminal-muted leading-relaxed">{ROLE_INFO[r].summary}</div>
+                                <div className="tabular-nums text-xs font-bold text-terminal-gold">{ROLE_INFO[r].label}</div>
+                                <div className="tabular-nums text-xs text-terminal-muted leading-relaxed">{ROLE_INFO[r].summary}</div>
                             </div>
                         ))}
                     </div>

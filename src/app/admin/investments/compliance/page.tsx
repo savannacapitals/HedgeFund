@@ -39,13 +39,13 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
 
     return (
         <div className="space-y-6">
-            <p className="rounded border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-[11px] text-terminal-muted">
-                <span className="font-mono uppercase tracking-wider text-terminal-gold">Internal register · </span>
+            <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted">
+                <span className="uppercase text-terminal-gold">Internal register · </span>
                 This tracks the firm&apos;s own compliance tasks: who owns each, when it is due, the evidence, and an independent sign-off. Every entry is typed in by staff. Nothing here is legal advice or certifies that anything is compliant.
             </p>
             {error && <p className="text-xs text-red-400">The register could not be loaded. Has migration 00031 been applied?</p>}
 
-            <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <div className="flex flex-wrap gap-1.5 text-xs">
                 {FILTERS.map(([k, l]) => (
                     <Link key={k} href={`/admin/investments/compliance?f=${k}`} className={`rounded-full border px-2.5 py-1 ${filter === k ? "border-terminal-gold text-terminal-gold" : "border-terminal-border text-terminal-muted"}`}>{l} ({counts(k)})</Link>
                 ))}
@@ -58,14 +58,14 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
                         const due = dueState(r, today);
                         const steps = availableSteps(r, { userId: p.userId, canManage, canSignOff });
                         return (
-                            <details key={r.id} className="rounded border border-terminal-border bg-terminal-surface p-3" open={r.status === "submitted" && steps.signOff}>
+                            <details key={r.id} className="rounded-xl border border-terminal-border bg-terminal-surface p-3" open={r.status === "submitted" && steps.signOff}>
                                 <summary className="flex cursor-pointer flex-wrap items-center gap-3 text-sm">
                                     <span className="font-semibold text-terminal-text">{r.title}</span>
                                     <Pill tone={statusTone(r.status)}>{r.status}</Pill>
-                                    <span className={`font-mono text-[11px] ${due === "overdue" ? "text-red-400" : due === "today" || due === "soon" ? "text-terminal-gold" : "text-terminal-muted"}`}>
+                                    <span className={`text-xs ${due === "overdue" ? "text-red-400" : due === "today" || due === "soon" ? "text-terminal-gold" : "text-terminal-muted"}`}>
                                         due {r.due_on}{due === "overdue" ? " · overdue" : due === "today" ? " · today" : ""}
                                     </span>
-                                    <span className="text-[11px] text-terminal-muted">{who(r.owner_id)}</span>
+                                    <span className="text-xs text-terminal-muted">{who(r.owner_id)}</span>
                                 </summary>
                                 <dl className="mt-3 grid gap-1 text-xs text-terminal-muted sm:grid-cols-2">
                                     <div>Category: {COMPLIANCE_CATEGORY_LABEL[r.category as keyof typeof COMPLIANCE_CATEGORY_LABEL] || r.category}</div>
@@ -81,7 +81,7 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
                                     {steps.returnBack && <ActionButton action="return_compliance_item" body={{ id: r.id }} label="Return to owner" prompt={{ field: "note", question: "What needs to change?", required: true }} />}
                                     {steps.waive && <ActionButton action="waive_compliance_item" body={{ id: r.id }} label="Waive" tone="danger" prompt={{ field: "reason", question: "Reason for waiving (at least 10 characters):", required: true }} />}
                                     {steps.cancel && <ActionButton action="cancel_compliance_item" body={{ id: r.id }} label="Cancel task" tone="danger" prompt={{ field: "reason", question: "Reason for cancelling:", required: true }} />}
-                                    {steps.hint && <span className="text-[11px] text-terminal-muted">{steps.hint}</span>}
+                                    {steps.hint && <span className="text-xs text-terminal-muted">{steps.hint}</span>}
                                 </div>
 
                                 {steps.submit && (
@@ -91,7 +91,7 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
                                 )}
                                 {steps.edit && (
                                     <details className="mt-4 border-t border-terminal-border pt-3">
-                                        <summary className="cursor-pointer text-[11px] font-mono uppercase tracking-[.14em] text-terminal-muted">Edit or reassign</summary>
+                                        <summary className="cursor-pointer text-xs text-terminal-muted">Edit or reassign</summary>
                                         <div className="mt-3">
                                             <ActionForm action="update_compliance_item" hidden={{ id: r.id }} selects={{ owner: ownerOpts }}
                                                 defaults={{ title: r.title, description: r.description || "", reference: r.reference || "", owner: r.owner_id, dueOn: r.due_on }} />
@@ -100,8 +100,8 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
                                 )}
 
                                 <div className="mt-4 border-t border-terminal-border pt-3">
-                                    <h4 className="text-[11px] font-mono uppercase tracking-[.14em] text-terminal-muted">History</h4>
-                                    <ul className="mt-1 space-y-0.5 text-[11px] text-terminal-muted">
+                                    <h4 className="text-xs text-terminal-muted">History</h4>
+                                    <ul className="mt-1 space-y-0.5 text-xs text-terminal-muted">
                                         {(eventsBy.get(r.id) || []).map((e: any) => (
                                             <li key={e.id}>{fmtDateTime(e.created_at)} · {String(e.action).replace(/_/g, " ")} · {who(e.actor_id)}{e.note ? ` — ${e.note}` : ""}</li>
                                         ))}

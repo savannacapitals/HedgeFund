@@ -30,14 +30,14 @@ const EMPTY_FORM = {
     showBanner: true,
 };
 
-const label = "block text-[10px] uppercase tracking-wider text-terminal-muted mb-1";
+const label = "block text-xs text-terminal-muted mb-1";
 
 function Field({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
     return (
         <label className="block">
             <span className={label}>{title}</span>
             {children}
-            {hint && <span className="block mt-1 text-[10px] text-terminal-muted leading-relaxed">{hint}</span>}
+            {hint && <span className="block mt-1 text-xs text-terminal-muted leading-relaxed">{hint}</span>}
         </label>
     );
 }
@@ -125,22 +125,22 @@ export default function AdminPromotionsPage() {
     return (
         <div className="space-y-6">
             <div className="border-b border-terminal-border pb-6 mb-6">
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">Administration · PROMOTIONS</p>
+                <p className="text-xs text-terminal-gold mb-1">Administration · PROMOTIONS</p>
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">Offers, Discounts & Promo Codes</h2>
-                <p className="text-xs font-mono text-terminal-muted mt-2 leading-relaxed max-w-3xl">
+                <p className="text-xs text-terminal-muted mt-2 leading-relaxed max-w-3xl">
                     Automatic offers apply to everyone eligible. Code offers apply only when the customer types the code. One offer applies per order (the largest wins). The discount is worked out on the server and saved on the order, so receipts stay correct if you later end or change an offer.
                 </p>
             </div>
 
-            {error && <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">{error}</div>}
-            {notice && <div className="mb-4 p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs font-mono">{notice}</div>}
+            {error && <div className="tabular-nums mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs">{error}</div>}
+            {notice && <div className="tabular-nums mb-4 p-3 rounded-xl bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs">{notice}</div>}
 
             {!creating ? (
                 <button className={primaryBtnCls + " mb-6"} onClick={() => setCreating(true)}>
                     + NEW PROMOTION
                 </button>
             ) : (
-                <div className="mb-8 p-5 rounded-lg bg-terminal-surface border border-terminal-border space-y-5">
+                <div className="mb-8 p-5 rounded-2xl bg-terminal-surface border border-terminal-border space-y-5">
                     <h2 className="font-bold text-sm text-terminal-text">New promotion</h2>
 
                     <div className="grid md:grid-cols-2 gap-4">
@@ -166,7 +166,7 @@ export default function AdminPromotionsPage() {
                         </Field>
                         {form.trigger === "code" && (
                             <Field title="Code" hint="5 to 24 letters, numbers or dashes. Avoid easy guesses on large discounts.">
-                                <input className={inputCls + " uppercase"} maxLength={24} value={form.code} onChange={(e) => set({ code: e.target.value.toUpperCase() })} />
+                                <input className={inputCls + ""} maxLength={24} value={form.code} onChange={(e) => set({ code: e.target.value.toUpperCase() })} />
                             </Field>
                         )}
                         <Field title="Discount">
@@ -228,7 +228,7 @@ export default function AdminPromotionsPage() {
                             <input className={inputCls} inputMode="numeric" value={form.maxPerUser} onChange={(e) => set({ maxPerUser: e.target.value })} />
                         </Field>
                         <div className="flex items-end">
-                            <label className="flex items-center gap-2 text-xs font-mono text-terminal-text pb-2">
+                            <label className="flex items-center gap-2 text-xs text-terminal-text pb-2">
                                 <input type="checkbox" checked={form.showBanner} onChange={(e) => set({ showBanner: e.target.checked })} />
                                 Advertise on the website banner
                             </label>
@@ -236,23 +236,23 @@ export default function AdminPromotionsPage() {
                     </div>
 
                     <div className="flex gap-3">
-                        <button className={primaryBtnCls} disabled={busy} onClick={create}>{busy ? "WORKING..." : "CREATE PROMOTION"}</button>
-                        <button className={btnCls} onClick={() => { setCreating(false); setForm(EMPTY_FORM); setError(null); }}>CANCEL</button>
+                        <button className={primaryBtnCls} disabled={busy} onClick={create}>{busy ? "Working…" : "Create promotion"}</button>
+                        <button className={btnCls} onClick={() => { setCreating(false); setForm(EMPTY_FORM); setError(null); }}>Cancel</button>
                     </div>
                 </div>
             )}
 
-            <div className="bg-terminal-surface rounded-lg border border-terminal-border overflow-x-auto font-mono text-xs">
+            <div className="bg-terminal-surface rounded-2xl border border-terminal-border overflow-x-auto text-xs">
                 <table className="w-full text-left">
                     <thead className="bg-terminal-bg border-b border-terminal-border text-terminal-muted">
                         <tr>
-                            <th className="p-3">PROMOTION</th>
-                            <th className="p-3">OFFER</th>
-                            <th className="p-3">APPLIES TO</th>
+                            <th className="p-3">Promotion</th>
+                            <th className="p-3">Offer</th>
+                            <th className="p-3">Applies to</th>
                             <th className="p-3">RUNS (EAT)</th>
-                            <th className="p-3">PLACES</th>
-                            <th className="p-3 text-right">GIVEN AWAY</th>
-                            <th className="p-3">STATE</th>
+                            <th className="p-3">Places</th>
+                            <th className="p-3 text-right">Given away</th>
+                            <th className="p-3">State</th>
                             <th className="p-3" />
                         </tr>
                     </thead>
@@ -293,8 +293,8 @@ export default function AdminPromotionsPage() {
                                                     value={editing.value}
                                                     onChange={(e) => setEditing({ id: p.id, value: e.target.value })}
                                                 />
-                                                <button className={primaryBtnCls} disabled={busy} onClick={saveLimit}>SAVE</button>
-                                                <button className={btnCls} onClick={() => setEditing(null)}>CANCEL</button>
+                                                <button className={primaryBtnCls} disabled={busy} onClick={saveLimit}>Save</button>
+                                                <button className={btnCls} onClick={() => setEditing(null)}>Cancel</button>
                                             </div>
                                         ) : ending === p.id ? (
                                             <div className="max-w-[16rem] ml-auto space-y-2 text-right">
@@ -302,22 +302,22 @@ export default function AdminPromotionsPage() {
                                                     New orders stop getting this discount straight away. Orders already placed keep their price while they are paid.
                                                 </p>
                                                 <div className="flex gap-2 justify-end">
-                                                    <button className={dangerBtnCls} disabled={busy} onClick={() => confirmEnd(p.id)}>END NOW</button>
-                                                    <button className={btnCls} onClick={() => setEnding(null)}>KEEP</button>
+                                                    <button className={dangerBtnCls} disabled={busy} onClick={() => confirmEnd(p.id)}>End now</button>
+                                                    <button className={btnCls} onClick={() => setEnding(null)}>Keep</button>
                                                 </div>
                                             </div>
                                         ) : (
                                             <div className="flex gap-2 justify-end flex-wrap">
                                                 {p.state !== "ended" && (
-                                                    <button className={btnCls} disabled={busy} onClick={() => setEditing({ id: p.id, value: p.max_redemptions ? String(p.max_redemptions) : "" })}>LIMIT</button>
+                                                    <button className={btnCls} disabled={busy} onClick={() => setEditing({ id: p.id, value: p.max_redemptions ? String(p.max_redemptions) : "" })}>Limit</button>
                                                 )}
                                                 {p.state === "live" || p.state === "scheduled" ? (
-                                                    <button className={btnCls} disabled={busy} onClick={() => run({ action: "pause", id: p.id }, "Promotion paused.")}>PAUSE</button>
+                                                    <button className={btnCls} disabled={busy} onClick={() => run({ action: "pause", id: p.id }, "Promotion paused.")}>Pause</button>
                                                 ) : p.state === "paused" ? (
-                                                    <button className={primaryBtnCls} disabled={busy} onClick={() => run({ action: "resume", id: p.id }, "Promotion resumed.")}>RESUME</button>
+                                                    <button className={primaryBtnCls} disabled={busy} onClick={() => run({ action: "resume", id: p.id }, "Promotion resumed.")}>Resume</button>
                                                 ) : null}
                                                 {p.state !== "ended" && (
-                                                    <button className={dangerBtnCls} disabled={busy} onClick={() => setEnding(p.id)}>END</button>
+                                                    <button className={dangerBtnCls} disabled={busy} onClick={() => setEnding(p.id)}>End</button>
                                                 )}
                                             </div>
                                         )}
@@ -335,7 +335,7 @@ export default function AdminPromotionsPage() {
                     </tbody>
                 </table>
             </div>
-            <p className="mt-3 text-[10px] font-mono text-terminal-muted">
+            <p className="mt-3 text-xs text-terminal-muted">
                 &ldquo;Given away&rdquo; counts discounts on orders that were paid. Refunded orders give their place back.
             </p>
         </div>

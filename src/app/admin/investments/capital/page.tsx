@@ -54,7 +54,7 @@ export default async function CapitalPage({ searchParams }: { searchParams: Prom
                     cols={[{ h: "Investor", render: (r) => who(r.investor_profile_id) }, { h: "Amount", align: "right", render: A }, { h: "Unit price", align: "right", render: (r) => fmtDecimal(r.proposed_unit_price, 6) }, { h: "Basis", render: (r) => r.pricing_basis }, { h: "Status", render: (r) => <Pill tone={tone(r.status)}>{r.status}</Pill> },
                         { h: "", render: (r) => decide("decide_subscription_request", r, r.created_by, "subscriptions") || (r.status === "approved" && c("subscriptions", "issue") ? <ActionButton action="issue_units" body={{ requestId: r.id }} label="Issue units" tone="primary" confirm="Issue units? This writes to the append-only unit register." /> : null) }]} />
                 {c("subscriptions", "create") && receipts.data.some((x) => x.status === "confirmed") && <div className="mt-4"><ActionForm action="create_subscription_request" selects={{ receiptId: receipts.data.filter((x) => x.status === "confirmed").map((x) => ({ value: x.id, label: `${who(x.investor_profile_id)} · ${A(x)}` })) }} /></div>}
-                <p className="mt-2 text-[11px] text-terminal-muted">Units are calculated by the database from the amount and the approved unit price. The app never computes them.</p>
+                <p className="mt-2 text-xs text-terminal-muted">Units are calculated by the database from the amount and the approved unit price. The app never computes them.</p>
             </Section>
             <Section title="Unit register (append-only)">
                 <Table keyOf={(r) => String(r.id)} rows={register.data} empty="No units issued."

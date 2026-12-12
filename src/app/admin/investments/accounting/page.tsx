@@ -51,7 +51,7 @@ export default async function AccountingPage({ searchParams }: { searchParams: P
             <Section title={`Trial balance as of ${todayUtc()}`}>
                 <Table keyOf={(r) => String(r.account_id)} rows={tb.data} empty={tb.error ? "Trial balance unavailable." : "No accounts."}
                     cols={[{ h: "Account", render: (r) => `${r.code} ${r.name}` }, { h: "Type", render: (r) => r.account_type }, { h: "Debit", align: "right", render: (r) => fmtDecimal(String(r.debit_total), 2) }, { h: "Credit", align: "right", render: (r) => fmtDecimal(String(r.credit_total), 2) }, { h: "Balance", align: "right", render: (r) => fmtDecimal(String(r.balance), 2) }]} />
-                <p className="mt-2 text-[11px] text-terminal-muted">Includes both simulated and operational entries while the fund is proposed. Figures from this report are rounded for display.</p>
+                <p className="mt-2 text-xs text-terminal-muted">Includes both simulated and operational entries while the fund is proposed. Figures from this report are rounded-xl for display.</p>
             </Section>
         </div>
     );

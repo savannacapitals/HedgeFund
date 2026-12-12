@@ -11,10 +11,10 @@ export default async function SectionGuard({ section, children }: { section: Sec
         return (
             <div className="max-w-xl mx-auto px-6 py-24 text-center">
                 <h1 className="text-2xl font-bold text-terminal-text mb-2">Not part of your role</h1>
-                <p className="text-terminal-muted text-xs font-mono mb-6">
+                <p className="text-terminal-muted text-xs mb-6">
                     Your role does not include this section. Ask an administrator if you need it.
                 </p>
-                <Link href="/admin/dashboard" className="text-xs font-mono text-terminal-gold hover:underline">
+                <Link href="/admin/dashboard" className="text-xs text-terminal-gold hover:underline">
                     &larr; Back to the dashboard
                 </Link>
             </div>

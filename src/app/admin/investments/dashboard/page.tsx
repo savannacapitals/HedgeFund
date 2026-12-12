@@ -28,7 +28,7 @@ const TYPE_LABEL: Record<string, string> = { equity: "Equity", fixed_income: "Fi
 function Panel({ title, aside, children, className = "" }: { title: string; aside?: React.ReactNode; children: React.ReactNode; className?: string }) {
     return (
         <section className={`rounded-xl border border-terminal-border bg-gradient-to-br from-terminal-surface to-terminal-bg p-5 ${className}`}>
-            <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-[11px] font-mono uppercase tracking-[.16em] text-terminal-muted">{title}</h2>{aside}</div>
+            <div className="tabular-nums mb-4 flex items-center justify-between gap-3"><h2 className="text-xs text-terminal-muted">{title}</h2>{aside}</div>
             {children}
         </section>
     );
@@ -114,12 +114,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-terminal-border bg-gradient-to-r from-terminal-surface to-terminal-bg px-5 py-4">
                 <div>
                     <h1 className="text-lg font-bold text-terminal-text">{fund.name}</h1>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-terminal-muted">
+                    <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-terminal-muted">
                         <Pill tone={fund.status === "active" ? "good" : "warn"}>{fund.status}</Pill>
                         <span>{latest ? `Latest published NAV: ${latest.date}` : "No published NAV in this view"}</span>
                     </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
                     {funds.data.length > 1 && funds.data.map((f) => <Link key={f.id} href={`/admin/investments/dashboard?fund=${f.id}&mode=${mode}`} className={`rounded-full border px-3 py-1 ${f.id === fund.id ? "border-terminal-gold text-terminal-gold" : "border-terminal-border text-terminal-muted"}`}>{f.name}</Link>)}
                     <span className="inline-flex overflow-hidden rounded-full border border-terminal-border">
                         <Link href={modeLink("simulated")} className={`px-3 py-1 ${mode === "simulated" ? "bg-terminal-gold/15 text-terminal-gold" : "text-terminal-muted"}`}>Simulated</Link>
@@ -129,15 +129,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             </div>
 
             {mode === "simulated"
-                ? <p className="rounded border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-[11px] text-terminal-muted"><span className="font-mono uppercase tracking-wider text-terminal-gold">Simulated · </span>This view shows rehearsal data entered by staff. It is not real performance and is never shown to investors.</p>
-                : <p className="rounded border border-terminal-border px-3 py-2 text-[11px] text-terminal-muted"><span className="font-mono uppercase tracking-wider text-terminal-text">Operational · </span>Real records only.{publishedOperational === 0 ? " None have been published yet, so figures below are empty. Nothing is estimated." : ""}</p>}
+                ? <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted"><span className="uppercase text-terminal-gold">Simulated · </span>This view shows rehearsal data entered by staff. It is not real performance and is never shown to investors.</p>
+                : <p className="tabular-nums rounded-xl border border-terminal-border px-3 py-2 text-xs text-terminal-muted"><span className="uppercase text-terminal-text">Operational · </span>Real records only.{publishedOperational === 0 ? " None have been published yet, so figures below are empty. Nothing is estimated." : ""}</p>}
 
             {attention.length > 0 && (
-                <Panel title="Needs attention" aside={<span className="font-mono text-[11px] text-terminal-muted">{attention.reduce((a, b) => a + b.count, 0)} items</span>}>
+                <Panel title="Needs attention" aside={<span className="tabular-nums text-xs text-terminal-muted">{attention.reduce((a, b) => a + b.count, 0)} items</span>}>
                     <ul className="flex flex-wrap gap-2">
                         {attention.map((a) => (
-                            <li key={a.key}><Link href={a.href} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs hover:border-terminal-gold/60 ${a.tone === "bad" ? "border-red-400/40 text-red-400" : "border-terminal-border text-terminal-text"}`}>
-                                <span className="font-mono font-bold">{a.count}</span>{a.label}</Link></li>
+                            <li key={a.key}><Link href={a.href} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs hover:border-terminal-text/40 ${a.tone === "bad" ? "border-red-400/40 text-red-400" : "border-terminal-border text-terminal-text"}`}>
+                                <span className="tabular-nums font-bold">{a.count}</span>{a.label}</Link></li>
                         ))}
                     </ul>
                 </Panel>
@@ -154,7 +154,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <Panel title="NAV per unit over time" className="lg:col-span-2">
                     <LineChart title="NAV per unit" unit={cur || undefined} points={pts.map((x) => ({ date: x.date, value: x.navPerUnit, label: x.navPerUnit ? fmtDecimal(x.navPerUnit) : "—", sub: `NAV ${fmtDecimal(x.nav, 2)}` }))} />
                 </Panel>
-                <Panel title="Portfolio by instrument type" aside={latestBatch ? <span className="font-mono text-[10px] text-terminal-muted">valued {latestBatch.valuation_date}</span> : undefined}>
+                <Panel title="Portfolio by instrument type" aside={latestBatch ? <span className="tabular-nums text-xs text-terminal-muted">valued {latestBatch.valuation_date}</span> : undefined}>
                     <StackedBar empty={has("valuations") ? "No approved valuation in this view." : "Your role cannot see valuations."}
                         slices={alloc.map((s) => ({ name: TYPE_LABEL[s.type] || s.type, weight: Number(s.value), value: `${fmtDecimal(s.value, 2)}${cur ? " " + cur : ""}`, percent: s.percent, note: `(${s.count})` }))} />
                 </Panel>
@@ -166,18 +166,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                         <dl className="space-y-3 text-xs">
                             {[["Commitments approved", committed], ["Receipts confirmed", received]].map(([label, rows]: any) => (
                                 <div key={label}><dt className="text-terminal-muted">{label}</dt>
-                                    <dd className="mt-1 space-y-0.5 font-mono tabular-nums text-terminal-text">{rows.length === 0 ? <span className="text-terminal-muted">none</span> : rows.map((r: any) => <div key={r.currency}>{fmtDecimal(r.total, 2)} {r.currency} <span className="text-terminal-muted">· {r.count}</span></div>)}</dd></div>
+                                    <dd className="mt-1 space-y-0.5 tabular-nums text-terminal-text">{rows.length === 0 ? <span className="text-terminal-muted">none</span> : rows.map((r: any) => <div key={r.currency}>{fmtDecimal(r.total, 2)} {r.currency} <span className="text-terminal-muted">· {r.count}</span></div>)}</dd></div>
                             ))}
-                            <div><dt className="text-terminal-muted">Subscriptions issued</dt><dd className="mt-1 font-mono tabular-nums text-terminal-text">{issued.length}</dd></div>
-                            <p className="text-[10px] text-terminal-muted">Amounts in different currencies are never added together.</p>
+                            <div><dt className="text-terminal-muted">Subscriptions issued</dt><dd className="mt-1 tabular-nums text-terminal-text">{issued.length}</dd></div>
+                            <p className="text-xs text-terminal-muted">Amounts in different currencies are never added together.</p>
                         </dl>
                     ) : <p className="text-xs text-terminal-muted">Your role cannot see capital records.</p>}
                 </Panel>
-                <Panel title="Investor pipeline" aside={has("enquiries") ? <Link href="/admin/investments/investors?view=enquiries" className="text-[11px] text-terminal-gold">Open</Link> : undefined}>
+                <Panel title="Investor pipeline" aside={has("enquiries") ? <Link href="/admin/investments/investors?view=enquiries" className="text-xs text-terminal-gold">Open</Link> : undefined}>
                     <CountBars empty={has("enquiries") ? "No enquiries yet." : "Your role cannot see enquiries."}
                         rows={ENQUIRY_STATUSES.map((s) => ({ label: ENQUIRY_STATUS_LABEL[s], count: enqCounts[s] || 0, tone: s === "not_proceeding" || s === "closed" ? "slate" : "gold" as const, href: `/admin/investments/investors?view=enquiries&status=${s}` }))} />
                 </Panel>
-                <Panel title="Verification status" aside={has("investor_profiles") ? <Link href="/admin/investments/investors?view=profiles" className="text-[11px] text-terminal-gold">Open</Link> : undefined}>
+                <Panel title="Verification status" aside={has("investor_profiles") ? <Link href="/admin/investments/investors?view=profiles" className="text-xs text-terminal-gold">Open</Link> : undefined}>
                     <CountBars empty={has("investor_profiles") ? "No investor profiles yet." : "Your role cannot see profiles."}
                         rows={VERIFICATION_STATUSES.map((s) => ({ label: VERIFICATION_LABEL[s], count: verCounts[s] || 0, tone: s === "verified" ? "emerald" : s === "rejected" || s === "suspended" ? "red" : "gold" as const, href: `/admin/investments/investors?view=profiles&status=${s}` }))} />
                 </Panel>
@@ -186,13 +186,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {(has("risk") || has("compliance")) && (
                 <div className="grid gap-4 lg:grid-cols-2">
                     {has("risk") && (
-                        <Panel title="Highest open risks" aside={<Link href="/admin/investments/risk" className="text-[11px] text-terminal-gold">Open register</Link>}>
+                        <Panel title="Highest open risks" aside={<Link href="/admin/investments/risk" className="text-xs text-terminal-gold">Open register</Link>}>
                             {topRisks.length === 0 ? <p className="text-xs text-terminal-muted">No open risks recorded.</p> : (
                                 <ul className="divide-y divide-terminal-border">
                                     {topRisks.map((r) => (
                                         <li key={r.id} className="flex items-center justify-between gap-3 py-2 text-xs">
                                             <span className="min-w-0 truncate text-terminal-text">{r.title}</span>
-                                            <span className="flex shrink-0 items-center gap-2 font-mono"><Pill tone={r.status === "accepted" ? "good" : "warn"}>{r.status}</Pill><span className="text-terminal-muted">L{r.likelihood}×I{r.impact}=</span><span className="text-terminal-text">{r.score}</span></span>
+                                            <span className="tabular-nums flex shrink-0 items-center gap-2"><Pill tone={r.status === "accepted" ? "good" : "warn"}>{r.status}</Pill><span className="text-terminal-muted">L{r.likelihood}×I{r.impact}=</span><span className="text-terminal-text">{r.score}</span></span>
                                         </li>
                                     ))}
                                 </ul>
@@ -200,7 +200,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                         </Panel>
                     )}
                     {has("compliance") && (
-                        <Panel title="Next compliance tasks" aside={<Link href="/admin/investments/compliance" className="text-[11px] text-terminal-gold">Open register</Link>}>
+                        <Panel title="Next compliance tasks" aside={<Link href="/admin/investments/compliance" className="text-xs text-terminal-gold">Open register</Link>}>
                             {nextCompliance.length === 0 ? <p className="text-xs text-terminal-muted">No open compliance tasks.</p> : (
                                 <ul className="divide-y divide-terminal-border">
                                     {nextCompliance.map((c) => {
@@ -208,7 +208,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                                         return (
                                             <li key={c.id} className="flex items-center justify-between gap-3 py-2 text-xs">
                                                 <span className="min-w-0 truncate text-terminal-text">{c.title}</span>
-                                                <span className={`shrink-0 font-mono ${d === "overdue" ? "text-red-400" : d === "today" || d === "soon" ? "text-terminal-gold" : "text-terminal-muted"}`}>{c.due_on}{d === "overdue" ? " · overdue" : ""}</span>
+                                                <span className={`shrink-0 ${d === "overdue" ? "text-red-400" : d === "today" || d === "soon" ? "text-terminal-gold" : "text-terminal-muted"}`}>{c.due_on}{d === "overdue" ? " · overdue" : ""}</span>
                                             </li>
                                         );
                                     })}
@@ -219,7 +219,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 </div>
             )}
 
-            <p className="text-[10px] leading-5 text-terminal-muted">
+            <p className="text-xs leading-5 text-terminal-muted">
                 Figures come straight from published NAV records, the unit register, approved valuations and the workflow registers; nothing is estimated or interpolated. Percentage changes are between the two latest published NAVs and are not time-weighted or annualised. Investor and capital counts follow your role&apos;s permissions. This dashboard does not activate the fund or change any record.
             </p>
         </div>

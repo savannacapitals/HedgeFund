@@ -46,7 +46,7 @@ export default function AdminShell({ role, showInvestments, children, title, sub
             topRight={
                 <Link
                     href="/dashboard"
-                    className="text-[11px] font-mono text-terminal-muted hover:text-terminal-gold transition-colors"
+                    className="text-xs text-terminal-muted hover:text-terminal-text transition-colors"
                 >
                     Exit admin →
                 </Link>

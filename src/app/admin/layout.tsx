@@ -26,7 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         return (
             <div className="min-h-screen bg-terminal-bg text-terminal-text px-6 py-24 max-w-xl mx-auto text-center">
                 <h1 className="text-2xl font-bold mb-2">No access</h1>
-                <p className="text-terminal-muted text-xs font-mono">
+                <p className="text-terminal-muted text-xs">
                     This area is for Savanna staff. If you think you should have access, ask an administrator.
                 </p>
             </div>

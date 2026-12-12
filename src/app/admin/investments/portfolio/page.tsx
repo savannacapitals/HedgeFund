@@ -37,7 +37,7 @@ export default async function PortfolioPage({ searchParams }: { searchParams: Pr
                     cols={[{ h: "Instrument", render: (r) => iname(r.instrument_id) }, { h: "As of", render: (r) => r.as_of_date }, { h: "Quantity", align: "right", render: (r) => fmtDecimal(r.quantity, 6) }, { h: "Status", render: (r) => <Pill tone={r.status === "approved" ? "good" : r.status === "rejected" ? "bad" : "warn"}>{r.status}</Pill> }, { h: "Data", render: (r) => r.data_status }, { h: "Note", render: (r) => r.note || "—" }, { h: "By", render: (r) => short(r.created_by) },
                         { h: "", render: (r) => r.status === "pending_approval" && c("approve") && r.created_by !== p.userId ? <span className="flex gap-2"><ActionButton action="decide_portfolio_holding" body={{ id: r.id, approve: true }} label="Approve" tone="primary" /><ActionButton action="decide_portfolio_holding" body={{ id: r.id, approve: false }} label="Reject" tone="danger" prompt={{ field: "note", question: "Reason for rejecting:", required: true }} /></span> : null }]} />
                 {c("record") && instruments.data.length > 0 && <div className="mt-4"><ActionForm action="record_portfolio_holding" selects={{ instrumentId: instruments.data.filter((i) => i.is_active).map((i) => ({ value: i.id, label: i.name })) }} /></div>}
-                <p className="mt-2 text-[11px] text-terminal-muted">Holdings are quantities only. Values come from approved valuation batches.</p>
+                <p className="mt-2 text-xs text-terminal-muted">Holdings are quantities only. Values come from approved valuation batches.</p>
             </Section>
         </div>
     );

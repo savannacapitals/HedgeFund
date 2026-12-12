@@ -22,9 +22,9 @@ const blank = () => ({ id: null as string | null, title: "", slug: "", category:
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
     return (
         <label className="block">
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-terminal-muted mb-1">{label}</span>
+            <span className="tabular-nums block text-xs text-terminal-muted mb-1">{label}</span>
             {children}
-            {hint && <span className="block text-[10px] font-mono text-terminal-muted mt-1">{hint}</span>}
+            {hint && <span className="tabular-nums block text-xs text-terminal-muted mt-1">{hint}</span>}
         </label>
     );
 }
@@ -130,15 +130,15 @@ export default function AdminContentPage() {
     if (form) {
         return (
             <div className="space-y-6">
-                <button onClick={() => setForm(null)} className="text-xs font-mono text-terminal-gold hover:underline mb-4">
+                <button onClick={() => setForm(null)} className="tabular-nums text-xs text-terminal-gold hover:underline mb-4">
                     &larr; All articles
                 </button>
                 <h1 className="text-2xl font-bold text-terminal-text mb-6">{form.id ? "Edit article" : "New article"}</h1>
 
-                {error && <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">{error}</div>}
-                {notice && <div className="mb-4 p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs font-mono">{notice}</div>}
+                {error && <div className="tabular-nums mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs">{error}</div>}
+                {notice && <div className="tabular-nums mb-4 p-3 rounded-xl bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs">{notice}</div>}
 
-                <div className="p-6 rounded-lg bg-terminal-surface border border-terminal-border space-y-5">
+                <div className="p-6 rounded-2xl bg-terminal-surface border border-terminal-border space-y-5">
                     <Field label="Title">
                         <input
                             className={inputCls}
@@ -195,13 +195,13 @@ export default function AdminContentPage() {
 
                     <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-terminal-border">
                         <button className={primaryBtnCls} disabled={busy} onClick={() => save()}>
-                            {busy ? "SAVING..." : "SAVE"}
+                            {busy ? "Saving…" : "Save"}
                         </button>
                         {perms.canPublish && form.status !== "published" && (
-                            <button className={btnCls} disabled={busy} onClick={() => save("published")}>SAVE & PUBLISH</button>
+                            <button className={btnCls} disabled={busy} onClick={() => save("published")}>Save & publish</button>
                         )}
                         {!perms.canPublish && form.status === "draft" && (
-                            <button className={btnCls} disabled={busy} onClick={() => save("review")}>SUBMIT FOR REVIEW</button>
+                            <button className={btnCls} disabled={busy} onClick={() => save("review")}>Submit for review</button>
                         )}
                         {form.id && form.status === "published" && (
                             <Link href={`/research/${form.slug}`} target="_blank" className={btnCls}>VIEW ON SITE &nearr;</Link>
@@ -220,14 +220,14 @@ export default function AdminContentPage() {
         <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-terminal-border pb-6 mb-6">
                 <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">Administration · CONTENT</p>
+                    <p className="text-xs text-terminal-gold mb-1">Administration · CONTENT</p>
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">Article Publishing & Editorial</h2>
                 </div>
                 <button className={primaryBtnCls} onClick={() => openEditor(null)}>+ NEW ARTICLE</button>
             </div>
 
-            {error && <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">{error}</div>}
-            {notice && <div className="mb-4 p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs font-mono">{notice}</div>}
+            {error && <div className="tabular-nums mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs">{error}</div>}
+            {notice && <div className="tabular-nums mb-4 p-3 rounded-xl bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs">{notice}</div>}
 
             <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between mb-4">
                 <div className="flex flex-wrap gap-2">
@@ -235,7 +235,7 @@ export default function AdminContentPage() {
                         <button
                             key={f}
                             onClick={() => setFilter(f)}
-                            className={`px-3 py-1.5 rounded text-xs font-mono border ${
+                            className={`px-3 py-1.5 rounded-full text-xs border ${
                                 filter === f ? "bg-terminal-gold text-terminal-bg border-terminal-gold font-bold" : "border-terminal-border text-terminal-muted hover:text-terminal-text"
                             }`}
                         >
@@ -246,14 +246,14 @@ export default function AdminContentPage() {
                 <input className={inputCls + " md:max-w-xs"} placeholder="Search title or slug" value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
 
-            <div className="bg-terminal-surface rounded-lg border border-terminal-border overflow-x-auto font-mono text-xs">
+            <div className="bg-terminal-surface rounded-2xl border border-terminal-border overflow-x-auto text-xs">
                 <table className="w-full text-left">
                     <thead className="bg-terminal-bg border-b border-terminal-border text-terminal-muted">
                         <tr>
-                            <th className="p-3">TITLE</th>
-                            <th className="p-3">CATEGORY</th>
-                            <th className="p-3">STATUS</th>
-                            <th className="p-3">AUTHOR</th>
+                            <th className="p-3">Title</th>
+                            <th className="p-3">Category</th>
+                            <th className="p-3">Status</th>
+                            <th className="p-3">Author</th>
                             <th className="p-3">UPDATED (UTC)</th>
                         </tr>
                     </thead>

@@ -56,12 +56,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                 <Section title="Investor profile" aside={<div className="flex gap-2"><Pill tone={vStatus === "verified" ? "good" : vStatus === "rejected" || vStatus === "suspended" ? "bad" : "warn"}>{VERIFICATION_LABEL[vStatus]}</Pill></div>}>
                     <h2 className="text-lg text-terminal-text">{profile.full_name}</h2>
                     <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
-                        <div><dt className="text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Email</dt><dd className="text-terminal-text">{profile.email}</dd></div>
-                        <div><dt className="text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Country</dt><dd className="text-terminal-text">{profile.country}</dd></div>
-                        <div><dt className="text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Category (self-declared)</dt><dd className="text-terminal-text">{profile.investor_category}</dd></div>
-                        <div><dt className="text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Eligibility</dt><dd className="text-terminal-text">{ELIGIBILITY_LABEL[profile.eligibility_status as EligibilityStatus]}{profile.eligibility_basis ? ` — ${profile.eligibility_basis}` : ""}</dd></div>
-                        <div><dt className="text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Verified</dt><dd className="text-terminal-text">{profile.verified_at ? `${fmtDateTime(profile.verified_at)} by ${label(profile.verified_by)}` : "—"}</dd></div>
-                        <div><dt className="text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Created</dt><dd className="text-terminal-text">{fmtDateTime(profile.created_at)} by {label(profile.created_by)}</dd></div>
+                        <div><dt className="tabular-nums text-xs text-terminal-muted">Email</dt><dd className="text-terminal-text">{profile.email}</dd></div>
+                        <div><dt className="tabular-nums text-xs text-terminal-muted">Country</dt><dd className="text-terminal-text">{profile.country}</dd></div>
+                        <div><dt className="tabular-nums text-xs text-terminal-muted">Category (self-declared)</dt><dd className="text-terminal-text">{profile.investor_category}</dd></div>
+                        <div><dt className="tabular-nums text-xs text-terminal-muted">Eligibility</dt><dd className="text-terminal-text">{ELIGIBILITY_LABEL[profile.eligibility_status as EligibilityStatus]}{profile.eligibility_basis ? ` — ${profile.eligibility_basis}` : ""}</dd></div>
+                        <div><dt className="tabular-nums text-xs text-terminal-muted">Verified</dt><dd className="text-terminal-text">{profile.verified_at ? `${fmtDateTime(profile.verified_at)} by ${label(profile.verified_by)}` : "—"}</dd></div>
+                        <div><dt className="tabular-nums text-xs text-terminal-muted">Created</dt><dd className="text-terminal-text">{fmtDateTime(profile.created_at)} by {label(profile.created_by)}</dd></div>
                     </dl>
                     {profile.source_enquiry_id && can(a.access, "enquiries", "read") && (
                         <p className="mt-3 text-xs"><Link className="text-terminal-gold hover:underline" href={`/admin/investments/investors/enquiries/${profile.source_enquiry_id}`}>View the original enquiry →</Link></p>
@@ -75,7 +75,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                                 <li key={e.id} className="border-l-2 border-terminal-border pl-3">
                                     <p className="text-xs text-terminal-text">{DECISION_LABEL[e.decision as VerificationDecision] || e.decision} <span className="text-terminal-muted">→ {VERIFICATION_LABEL[e.to_status as VerificationStatus] || e.to_status}</span></p>
                                     {e.note && <p className="mt-0.5 whitespace-pre-wrap text-xs text-terminal-muted">{e.note}</p>}
-                                    <p className="mt-0.5 font-mono text-[10px] text-terminal-muted">{label(e.decided_by)} · {fmtDateTime(e.created_at)}</p>
+                                    <p className="tabular-nums mt-0.5 text-xs text-terminal-muted">{label(e.decided_by)} · {fmtDateTime(e.created_at)}</p>
                                 </li>
                             ))}
                         </ol>

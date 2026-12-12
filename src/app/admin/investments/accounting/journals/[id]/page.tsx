@@ -40,7 +40,7 @@ export default async function JournalPage({ params }: { params: Promise<{ id: st
                 </div>
                 <div className="mt-4 flex flex-wrap gap-3">
                     {draft && can(p.access, "journals" as any, "post") && (sameMaker
-                        ? <span className="text-[11px] text-terminal-muted">Posting needs a different person from the one who prepared it.</span>
+                        ? <span className="text-xs text-terminal-muted">Posting needs a different person from the one who prepared it.</span>
                         : <ActionButton action="post_journal_entry" body={{ entryId: entry.id }} label="Post journal" tone="primary" confirm="Post this journal? Posted journals cannot be edited." />)}
                     {draft && can(p.access, "journals" as any, "create") && <ActionButton action="discard_journal_draft" body={{ entryId: entry.id }} label="Discard draft" tone="danger" prompt={{ field: "reason", question: "Reason for discarding:", required: true }} />}
                     {entry.status === "posted" && !entry.reversal_of && can(p.access, "journals" as any, "create") && <ActionButton action="create_reversal_draft" body={{ entryId: entry.id, postingDate: todayUtc() }} label="Create reversal draft" prompt={{ field: "reason", question: "Reason for reversal:", required: true }} />}

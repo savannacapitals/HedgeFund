@@ -29,7 +29,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/valuation" />
             <SimulatedNote />
             <Section title="Valuation batches">
-                <p className="mb-3 text-[11px] text-terminal-muted">Three different people: one prepares, one reviews, one approves. The database enforces it.</p>
+                <p className="mb-3 text-xs text-terminal-muted">Three different people: one prepares, one reviews, one approves. The database enforces it.</p>
                 <Table keyOf={(r) => r.id} rows={batches.data} empty="No valuation batches."
                     cols={[{ h: "Date", render: (r) => <Link className="text-terminal-gold" href={`/admin/investments/valuation/batches/${r.id}`}>{r.valuation_date}</Link> }, { h: "Method", render: (r) => r.method }, { h: "Status", render: (r) => <Pill tone={tone(r.status)}>{r.status}</Pill> }, { h: "Data", render: (r) => r.data_status }, { h: "Prepared", render: (r) => short(r.created_by) }, { h: "Reviewed", render: (r) => (r.reviewed_by ? short(r.reviewed_by) : "—") }, { h: "Approved", render: (r) => (r.approved_by ? short(r.approved_by) : "—") }]} />
                 {c("valuations", "create") && instruments.data.length > 0 && (
@@ -48,7 +48,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
                                     {c("nav", "create") && <ActionButton action="discard_nav_draft" body={{ navId: r.id }} label="Discard" tone="danger" prompt={{ field: "reason", question: "Reason for discarding:", required: true }} />}
                                 </span>) : r.status === "published" && c("nav", "publish") ? <ActionButton action="supersede_fund_nav" body={{ navId: r.id }} label="Supersede" prompt={{ field: "reason", question: "Reason for superseding:", required: true }} /> : null }]} />
                     {c("nav", "create") && <div className="mt-4"><ActionForm action="compute_fund_nav" hidden={{ fundId: fund.id }} submitLabel="Compute NAV draft" /></div>}
-                    <p className="mt-2 text-[11px] text-terminal-muted">Computed by the database from the approved valuation and the posted ledger. Published NAV records are frozen; a correction is a new record that supersedes the old one. Investors only ever see operational NAV.</p>
+                    <p className="mt-2 text-xs text-terminal-muted">Computed by the database from the approved valuation and the posted ledger. Published NAV records are frozen; a correction is a new record that supersedes the old one. Investors only ever see operational NAV.</p>
                 </Section>
             )}
         </div>

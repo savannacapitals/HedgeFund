@@ -15,7 +15,7 @@ export default function AdminPageHeader({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
             <div>
                 {eyebrow && (
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">
+                    <p className="text-xs text-terminal-gold mb-1">
                         {eyebrow}
                     </p>
                 )}

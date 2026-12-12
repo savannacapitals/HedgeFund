@@ -18,7 +18,7 @@ const isUuid = (v: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-
 function Row({ k, v }: { k: string; v: React.ReactNode }) {
     return (
         <div className="grid gap-1 py-2 sm:grid-cols-[10rem_1fr]">
-            <dt className="text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">{k}</dt>
+            <dt className="tabular-nums text-xs text-terminal-muted">{k}</dt>
             <dd className="break-words text-xs text-terminal-text">{v || "—"}</dd>
         </div>
     );
@@ -63,8 +63,8 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
                     </dl>
                     {enquiry.message && (
                         <div className="mt-4">
-                            <p className="mb-1 text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Message</p>
-                            <p className="whitespace-pre-wrap rounded border border-terminal-border bg-terminal-bg p-3 text-xs leading-6 text-terminal-text">{enquiry.message}</p>
+                            <p className="mb-1 text-xs text-terminal-muted">Message</p>
+                            <p className="whitespace-pre-wrap rounded-xl border border-terminal-border bg-terminal-bg p-3 text-xs leading-6 text-terminal-text">{enquiry.message}</p>
                         </div>
                     )}
                 </Section>
@@ -72,9 +72,9 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
                     {notes.length === 0 ? <p className="text-xs text-terminal-muted">No notes yet.</p> : (
                         <ul className="space-y-3">
                             {notes.map((n) => (
-                                <li key={n.id} className="rounded border border-terminal-border bg-terminal-bg p-3">
+                                <li key={n.id} className="rounded-xl border border-terminal-border bg-terminal-bg p-3">
                                     <p className="whitespace-pre-wrap text-xs leading-6 text-terminal-text">{n.body}</p>
-                                    <p className="mt-1 font-mono text-[10px] text-terminal-muted">{actors[n.author_id || ""] || "Unknown"} · {fmtDateTime(n.created_at)}</p>
+                                    <p className="tabular-nums mt-1 text-xs text-terminal-muted">{actors[n.author_id || ""] || "Unknown"} · {fmtDateTime(n.created_at)}</p>
                                 </li>
                             ))}
                         </ul>
@@ -87,11 +87,11 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
                 <Section title="Follow-up">
                     <div className="grid gap-5">
                         <div>
-                            <p className="mb-2 text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Log a contact</p>
+                            <p className="mb-2 text-xs text-terminal-muted">Log a contact</p>
                             <ActionForm action="log_enquiry_contact" hidden={{ id: enquiry.id }} defaults={{ channel: "email" }} submitLabel="Log contact" />
                         </div>
                         <div className="border-t border-terminal-border pt-4">
-                            <p className="mb-2 text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted">Owner and next follow-up</p>
+                            <p className="mb-2 text-xs text-terminal-muted">Owner and next follow-up</p>
                             <ActionForm action="set_enquiry_follow_up" hidden={{ id: enquiry.id }} selects={{ owner: owners.map((o) => ({ value: o.id, label: o.email })) }}
                                 defaults={{ owner: enquiry.owner_id || "", nextFollowUp: enquiry.next_follow_up_on || "" }} />
                         </div>

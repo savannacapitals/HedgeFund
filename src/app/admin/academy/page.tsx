@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const inputCls =
-    "w-full px-3 py-2 rounded bg-terminal-bg border border-terminal-border text-xs font-mono focus:outline-none focus:border-terminal-gold";
+    "w-full px-3 py-2 rounded-xl bg-terminal-bg border border-terminal-border text-xs focus:outline-none focus:border-terminal-emerald";
 const btnCls =
-    "px-3 py-1.5 rounded border border-terminal-border text-xs font-mono hover:bg-terminal-bg disabled:opacity-40";
+    "px-3 py-1.5 rounded-full border border-terminal-border text-xs hover:bg-terminal-bg disabled:opacity-40";
 const primaryBtnCls =
-    "px-3 py-1.5 rounded bg-terminal-gold text-terminal-bg text-xs font-mono font-bold hover:bg-terminal-gold/90 disabled:opacity-40";
+    "px-3 py-1.5 rounded-full bg-terminal-gold text-terminal-bg text-xs font-semibold hover:bg-terminal-gold/90 disabled:opacity-40";
 const dangerBtnCls =
-    "px-3 py-1.5 rounded border border-red-400/50 text-red-400 text-xs font-mono hover:bg-red-400/10 disabled:opacity-40";
+    "px-3 py-1.5 rounded-full border border-red-400/50 text-red-400 text-xs hover:bg-red-400/10 disabled:opacity-40";
 
 async function api(body: any) {
     const res = await fetch("/api/admin/academy", {
@@ -27,7 +27,7 @@ async function api(body: any) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
     return (
         <label className="block">
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-terminal-muted mb-1">{label}</span>
+            <span className="tabular-nums block text-xs text-terminal-muted mb-1">{label}</span>
             {children}
         </label>
     );
@@ -54,9 +54,9 @@ function QuestionEditor({
     const options = optionsText.split("\n").map((o) => o.trim()).filter(Boolean);
 
     return (
-        <div className="p-3 rounded border border-terminal-border bg-terminal-bg space-y-3">
+        <div className="p-3 rounded-xl border border-terminal-border bg-terminal-bg space-y-3">
             <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-terminal-gold">QUESTION {index + 1}</span>
+                <span className="tabular-nums text-xs text-terminal-gold">QUESTION {index + 1}</span>
                 <div className="flex gap-2">
                     <button className={btnCls} onClick={() => run(() => api({ action: "reorder", kind: "question", id: question.id, direction: "up" }))}>↑</button>
                     <button className={btnCls} onClick={() => run(() => api({ action: "reorder", kind: "question", id: question.id, direction: "down" }))}>↓</button>
@@ -136,16 +136,16 @@ function LessonEditor({
     const [passPercent, setPassPercent] = useState<string>(String(lesson.pass_percent ?? 70));
 
     return (
-        <div className="rounded border border-terminal-border bg-terminal-surface">
+        <div className="rounded-xl border border-terminal-border bg-terminal-surface">
             <button
                 onClick={() => setOpen(!open)}
                 className="w-full flex items-center justify-between gap-3 px-3 py-2 text-left text-xs"
             >
                 <span>
-                    <span className="font-mono text-terminal-muted mr-2">{index + 1}.</span>
+                    <span className="tabular-nums text-terminal-muted mr-2">{index + 1}.</span>
                     {lesson.title}
                 </span>
-                <span className="font-mono text-terminal-muted">
+                <span className="text-terminal-muted">
                     {lesson.content_type}
                     {lesson.is_preview ? " · preview" : ""}
                     {lesson.content_type === "quiz" ? ` · ${lesson.questions.length} q` : ""} {open ? "▲" : "▼"}
@@ -179,7 +179,7 @@ function LessonEditor({
                                 <input className={inputCls} type="number" min={1} max={100} value={passPercent} onChange={(e) => setPassPercent(e.target.value)} />
                             </Field>
                         )}
-                        <label className="flex items-center gap-2 text-xs font-mono mt-5">
+                        <label className="flex items-center gap-2 text-xs mt-5">
                             <input type="checkbox" checked={isPreview} onChange={(e) => setIsPreview(e.target.checked)} />
                             Free preview (visible without enrolling)
                         </label>
@@ -233,12 +233,12 @@ function LessonEditor({
 
                     {lesson.content_type === "quiz" && (
                         <div className="space-y-3 pt-3 border-t border-terminal-border">
-                            <h4 className="font-mono text-xs text-terminal-gold uppercase tracking-wider">Quiz questions</h4>
+                            <h4 className="text-xs text-terminal-gold">Quiz questions</h4>
                             {contentType !== "quiz" && (
-                                <p className="text-xs font-mono text-terminal-muted">Save the lesson to finish changing its type.</p>
+                                <p className="text-xs text-terminal-muted">Save the lesson to finish changing its type.</p>
                             )}
                             {lesson.questions.length === 0 && (
-                                <p className="text-xs font-mono text-terminal-muted">No questions yet.</p>
+                                <p className="text-xs text-terminal-muted">No questions yet.</p>
                             )}
                             {lesson.questions.map((q: any, qi: number) => (
                                 <QuestionEditor key={q.id} question={q} index={qi} run={run} />
@@ -265,7 +265,7 @@ function LessonEditor({
                         </div>
                     )}
                     {lesson.content_type !== "quiz" && contentType === "quiz" && (
-                        <p className="text-xs font-mono text-terminal-muted">
+                        <p className="text-xs text-terminal-muted">
                             Save this lesson as a quiz, then you can add questions here.
                         </p>
                     )}
@@ -292,9 +292,9 @@ function ModuleCard({
     const [description, setDescription] = useState<string>(module.description || "");
 
     return (
-        <div className="p-4 rounded-lg bg-terminal-surface border border-terminal-border space-y-4">
+        <div className="p-4 rounded-2xl bg-terminal-surface border border-terminal-border space-y-4">
             <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-terminal-gold uppercase tracking-wider">Module {index + 1}</span>
+                <span className="tabular-nums text-xs text-terminal-gold">Module {index + 1}</span>
                 <div className="flex gap-2">
                     <button className={btnCls} onClick={() => run(() => api({ action: "reorder", kind: "module", id: module.id, direction: "up" }))}>↑</button>
                     <button className={btnCls} onClick={() => run(() => api({ action: "reorder", kind: "module", id: module.id, direction: "down" }))}>↓</button>
@@ -331,7 +331,7 @@ function ModuleCard({
             </div>
 
             <div className="space-y-2 pt-2 border-t border-terminal-border">
-                {module.lessons.length === 0 && <p className="text-xs font-mono text-terminal-muted">No lessons yet.</p>}
+                {module.lessons.length === 0 && <p className="tabular-nums text-xs text-terminal-muted">No lessons yet.</p>}
                 {module.lessons.map((l: any, li: number) => (
                     <LessonEditor key={l.id} lesson={l} index={li} isAdmin={isAdmin} run={run} />
                 ))}
@@ -379,7 +379,7 @@ function CourseForm({
     const [published, setPublished] = useState<boolean>(!!course?.is_published);
 
     return (
-        <div className="p-5 rounded-lg bg-terminal-surface border border-terminal-border space-y-4">
+        <div className="p-5 rounded-2xl bg-terminal-surface border border-terminal-border space-y-4">
             <h2 className="font-bold">{course ? "Course details" : "New course"}</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -419,13 +419,13 @@ function CourseForm({
             </div>
 
             {course && (
-                <label className="flex items-center gap-2 text-xs font-mono">
+                <label className="flex items-center gap-2 text-xs">
                     <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} />
                     Published (visible in the catalogue). Needs at least one lesson, and every quiz needs questions.
                 </label>
             )}
             {!course && (
-                <p className="text-xs font-mono text-terminal-muted">
+                <p className="text-xs text-terminal-muted">
                     New courses start as drafts. Add modules and lessons, then come back to publish.
                 </p>
             )}
@@ -452,7 +452,7 @@ function CourseForm({
                         }, "Course saved.")
                     }
                 >
-                    {course ? "SAVE COURSE" : "CREATE COURSE"}
+                    {course ? "Save course" : "Create course"}
                 </button>
                 {course && course.is_published && (
                     <Link href={`/academy/courses/${course.slug}`} target="_blank" className={btnCls}>
@@ -478,7 +478,7 @@ function CourseForm({
                     </button>
                 )}
             </div>
-            {course && <p className="text-xs font-mono text-terminal-muted">{enrolments} enrolled learner(s)</p>}
+            {course && <p className="tabular-nums text-xs text-terminal-muted">{enrolments} enrolled learner(s)</p>}
         </div>
     );
 }
@@ -549,7 +549,7 @@ export default function AcademyAdminPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-terminal-bg text-terminal-text flex items-center justify-center font-mono text-xs">
+            <div className="min-h-screen bg-terminal-bg text-terminal-text flex items-center justify-center text-xs">
                 LOADING ACADEMY ADMIN...
             </div>
         );
@@ -559,7 +559,7 @@ export default function AcademyAdminPage() {
         return (
             <div className="min-h-screen bg-terminal-bg text-terminal-text px-6 py-24 max-w-xl mx-auto text-center">
                 <h1 className="text-2xl font-bold mb-2">No access</h1>
-                <p className="text-terminal-muted text-xs font-mono">{denied}</p>
+                <p className="tabular-nums text-terminal-muted text-xs">{denied}</p>
             </div>
         );
     }
@@ -569,17 +569,17 @@ export default function AcademyAdminPage() {
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-terminal-border pb-5 mb-6">
                     <div>
-                        <span className="font-mono text-xs text-terminal-gold tracking-widest uppercase">ACADEMY ADMIN</span>
+                        <span className="text-xs text-terminal-gold">Academy admin</span>
                         <h1 className="text-2xl font-bold mt-1">Courses, lessons and quizzes</h1>
                     </div>
-                    <span className="px-3 py-1.5 rounded bg-terminal-surface border border-terminal-border text-xs font-mono text-terminal-gold">
+                    <span className="px-3 py-1.5 rounded-full bg-terminal-surface border border-terminal-border text-xs text-terminal-gold">
                         ROLE: {role.toUpperCase()}
                     </span>
                 </div>
 
                 {notice && (
                     <div
-                        className={`mb-5 p-3 rounded border text-xs font-mono ${
+                        className={`mb-5 p-3 rounded-xl border text-xs ${
                             notice.kind === "ok"
                                 ? "border-terminal-emerald/40 bg-terminal-emerald/10 text-terminal-emerald"
                                 : "border-red-400/40 bg-red-400/5 text-red-400"
@@ -596,21 +596,21 @@ export default function AcademyAdminPage() {
                             + NEW COURSE
                         </button>
                         {courses.length === 0 && (
-                            <p className="text-xs font-mono text-terminal-muted">No courses yet.</p>
+                            <p className="text-xs text-terminal-muted">No courses yet.</p>
                         )}
                         {courses.map((c) => (
                             <button
                                 key={c.id}
                                 onClick={() => setSelected(c.id)}
-                                className={`w-full text-left p-3 rounded border text-xs transition-colors ${
+                                className={`w-full text-left p-3 rounded-xl border text-xs transition-colors ${
                                     selected === c.id
                                         ? "border-terminal-gold bg-terminal-surface"
                                         : "border-terminal-border hover:bg-terminal-surface"
                                 }`}
                             >
                                 <span className="block font-bold">{c.title}</span>
-                                <span className="block font-mono text-terminal-muted mt-1">
-                                    {c.is_published ? "PUBLISHED" : "DRAFT"} ·{" "}
+                                <span className="block text-terminal-muted mt-1">
+                                    {c.is_published ? "Published" : "Draft"} ·{" "}
                                     {Number(c.price) === 0 ? "free" : `${c.currency} ${Number(c.price)}`} · {c.enrolments} enrolled
                                 </span>
                             </button>
@@ -620,7 +620,7 @@ export default function AcademyAdminPage() {
                     {/* Editor */}
                     <main className="min-w-0 space-y-6">
                         {!selected && (
-                            <p className="text-sm font-mono text-terminal-muted">
+                            <p className="text-sm text-terminal-muted">
                                 Choose a course on the left, or create a new one.
                             </p>
                         )}
@@ -638,7 +638,7 @@ export default function AcademyAdminPage() {
                         )}
 
                         {selected && selected !== "new" && treeLoading && !tree && (
-                            <p className="text-xs font-mono text-terminal-muted">LOADING COURSE...</p>
+                            <p className="text-xs text-terminal-muted">Loading course…</p>
                         )}
 
                         {selected && selected !== "new" && tree && tree.course.id === selected && (
@@ -656,7 +656,7 @@ export default function AcademyAdminPage() {
                                 <div className="space-y-4">
                                     <h2 className="font-bold">Modules and lessons</h2>
                                     {tree.modules.length === 0 && (
-                                        <p className="text-xs font-mono text-terminal-muted">No modules yet.</p>
+                                        <p className="text-xs text-terminal-muted">No modules yet.</p>
                                     )}
                                     {tree.modules.map((m: any, mi: number) => (
                                         <ModuleCard key={m.id} module={m} index={mi} isAdmin={isAdmin} run={run} />

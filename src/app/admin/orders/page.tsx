@@ -15,17 +15,17 @@ const ACTIONS: Record<string, { label: string; help: string; cta: string }> = {
     confirm: {
         label: "Confirm payment",
         help: "Marks the order paid and gives the customer access to the course. Use this only after you have seen the money arrive.",
-        cta: "CONFIRM ORDER",
+        cta: "Confirm order",
     },
     fail: {
         label: "Cancel order (marks it failed)",
         help: "Cancels the order and its open payment. It will show as FAILED in the list. The customer would have to place a new order.",
-        cta: "CANCEL ORDER",
+        cta: "Cancel order",
     },
     refund: {
         label: "Record refund",
         help: "Marks the order refunded and removes course access. It does NOT send money back. Return the funds yourself from your wallet or exchange.",
-        cta: "RECORD REFUND",
+        cta: "Record refund",
     },
 };
 
@@ -91,15 +91,15 @@ export default function AdminOrdersPage() {
     return (
         <div className="space-y-6">
             <div className="border-b border-terminal-border pb-6 mb-6">
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">Administration · ORDERS</p>
+                <p className="text-xs text-terminal-gold mb-1">Administration · ORDERS</p>
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">Order Reconciliation & Refunds</h2>
-                <p className="text-xs font-mono text-terminal-muted mt-2">
+                <p className="text-xs text-terminal-muted mt-2">
                     Crypto payments confirm themselves when the exact amount arrives on-chain, and Pochi la Biashara payments when the M-Pesa SMS reaches the site. Bank transfers (and any Pochi payment still waiting) are confirmed here: check the money is in your account or Pochi, then confirm.
                 </p>
             </div>
 
-            {error && <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">{error}</div>}
-            {notice && <div className="mb-4 p-3 rounded bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs font-mono">{notice}</div>}
+            {error && <div className="tabular-nums mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs">{error}</div>}
+            {notice && <div className="tabular-nums mb-4 p-3 rounded-xl bg-terminal-emerald/10 border border-terminal-emerald/30 text-terminal-emerald text-xs">{notice}</div>}
 
             <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between mb-4">
                 <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export default function AdminOrdersPage() {
                         <button
                             key={f}
                             onClick={() => setFilter(f)}
-                            className={`px-3 py-1.5 rounded text-xs font-mono border ${
+                            className={`px-3 py-1.5 rounded-full text-xs border ${
                                 filter === f ? "bg-terminal-gold text-terminal-bg border-terminal-gold font-bold" : "border-terminal-border text-terminal-muted hover:text-terminal-text"
                             }`}
                         >
@@ -118,16 +118,16 @@ export default function AdminOrdersPage() {
                 <input className={inputCls + " md:max-w-xs"} placeholder="Search customer, course or order id" value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
 
-            <div className="bg-terminal-surface rounded-lg border border-terminal-border overflow-x-auto font-mono text-xs">
+            <div className="bg-terminal-surface rounded-2xl border border-terminal-border overflow-x-auto text-xs">
                 <table className="w-full text-left">
                     <thead className="bg-terminal-bg border-b border-terminal-border text-terminal-muted">
                         <tr>
-                            <th className="p-3">ORDER</th>
-                            <th className="p-3">CUSTOMER</th>
-                            <th className="p-3">COURSE</th>
-                            <th className="p-3 text-right">AMOUNT</th>
-                            <th className="p-3">STATUS</th>
-                            <th className="p-3">PAYMENT</th>
+                            <th className="p-3">Order</th>
+                            <th className="p-3">Customer</th>
+                            <th className="p-3">Course</th>
+                            <th className="p-3 text-right">Amount</th>
+                            <th className="p-3">Status</th>
+                            <th className="p-3">Payment</th>
                             <th className="p-3">PLACED (UTC)</th>
                             <th className="p-3" />
                         </tr>
@@ -186,13 +186,13 @@ export default function AdminOrdersPage() {
                                                     value={note}
                                                     onChange={(e) => setNote(e.target.value)}
                                                 />
-                                                {error && <div className="p-3 rounded bg-red-500/10 border border-red-500/30 text-red-400">{error}</div>}
+                                                {error && <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400">{error}</div>}
                                                 {note.trim().length < 5 && <p className="text-terminal-muted">Type a reason of at least 5 characters to enable the button.</p>}
                                                 <div className="flex gap-3">
                                                     <button className={open.action === "refund" ? dangerBtnCls : primaryBtnCls} disabled={busy || note.trim().length < 5} onClick={submit}>
-                                                        {busy ? "WORKING..." : ACTIONS[open.action].cta}
+                                                        {busy ? "Working…" : ACTIONS[open.action].cta}
                                                     </button>
-                                                    <button className={btnCls} onClick={() => setOpen(null)}>CLOSE</button>
+                                                    <button className={btnCls} onClick={() => setOpen(null)}>Close</button>
                                                 </div>
                                             </div>
                                         </td>

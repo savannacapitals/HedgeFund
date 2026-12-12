@@ -62,7 +62,7 @@ export default async function AdminDashboardPage() {
         <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold mb-1">
+                    <p className="text-xs text-terminal-gold mb-1">
                         Operations · Control Centre
                     </p>
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">
@@ -113,13 +113,13 @@ export default async function AdminDashboardPage() {
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
                             <h3 className="text-sm font-semibold text-terminal-text">Revenue by product</h3>
-                            <p className="text-[11px] font-mono text-terminal-muted mt-0.5">
+                            <p className="text-xs text-terminal-muted mt-0.5">
                                 Confirmed orders this month · USD and KES always shown
                             </p>
                         </div>
                         <Link
                             href="/admin/orders"
-                            className="text-[11px] font-mono text-terminal-gold hover:underline"
+                            className="text-xs text-terminal-gold hover:underline"
                         >
                             Open orders →
                         </Link>
@@ -136,17 +136,17 @@ export default async function AdminDashboardPage() {
                             return (
                                 <div
                                     key={bucket.key}
-                                    className="rounded-md border border-terminal-border bg-terminal-bg/40 p-4"
+                                    className="rounded-xl border border-terminal-border bg-terminal-bg/40 p-4"
                                 >
                                     <div className="flex items-center justify-between gap-2 mb-3">
                                         <span className="text-xs font-semibold text-terminal-text">{bucket.label}</span>
-                                        <span className="text-[10px] font-mono text-terminal-muted">
+                                        <span className="text-xs text-terminal-muted">
                                             {bucket.orderCount} order{bucket.orderCount === 1 ? "" : "s"}
                                         </span>
                                     </div>
                                     <div className="space-y-1.5">
                                         {lines.map((l) => (
-                                            <div key={l.currency} className="flex justify-between text-sm font-mono">
+                                            <div key={l.currency} className="tabular-nums flex justify-between text-sm">
                                                 <span className="text-terminal-muted">{l.currency}</span>
                                                 <span
                                                     className={
@@ -166,7 +166,7 @@ export default async function AdminDashboardPage() {
                     </div>
 
                     {/* Platform totals */}
-                    <div className="mt-4 pt-4 border-t border-terminal-border flex flex-wrap gap-x-8 gap-y-2 text-sm font-mono">
+                    <div className="mt-4 pt-4 border-t border-terminal-border flex flex-wrap gap-x-8 gap-y-2 text-sm">
                         <span className="text-terminal-muted">Platform total</span>
                         {totals.map((l) => (
                             <span key={l.currency} className="text-terminal-text">
@@ -183,17 +183,17 @@ export default async function AdminDashboardPage() {
                 <Card className="lg:col-span-2">
                     <div className="flex items-center justify-between mb-4">
                         <h3 className="text-sm font-semibold text-terminal-text">Operational Status</h3>
-                        <span className="text-[10px] font-mono text-terminal-muted">REAL-TIME</span>
+                        <span className="text-xs text-terminal-muted">Real-time</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                         <div className="space-y-2">
                             <div className="flex justify-between">
                                 <span className="text-terminal-muted">Open payments</span>
-                                <span className="font-mono tabular-nums">{num(m.payments.openPayments)}</span>
+                                <span className="tabular-nums">{num(m.payments.openPayments)}</span>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-terminal-muted">Unmatched transfers</span>
-                                <span className="font-mono tabular-nums text-red-400">
+                                <span className="tabular-nums text-red-400">
                                     {num(m.payments.unmatchedTransfers)}
                                 </span>
                             </div>
@@ -201,7 +201,7 @@ export default async function AdminDashboardPage() {
                                 <div className="flex justify-between">
                                     <span className="text-terminal-muted">Last payment scan</span>
                                     <span
-                                        className={`font-mono ${scanStale ? "text-red-400" : "text-terminal-emerald"}`}
+                                        className={`${scanStale ? "text-red-400" : "text-terminal-emerald"}`}
                                     >
                                         {ago(m.payments.lastScanAt)}
                                     </span>
@@ -211,11 +211,11 @@ export default async function AdminDashboardPage() {
                         <div className="space-y-2">
                             <div className="flex justify-between">
                                 <span className="text-terminal-muted">Scan errors</span>
-                                <span className="font-mono tabular-nums">{num(m.payments.scanErrors)}</span>
+                                <span className="tabular-nums">{num(m.payments.scanErrors)}</span>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-terminal-muted">Networks live</span>
-                                <span className="font-mono tabular-nums">
+                                <span className="tabular-nums">
                                     {m.payments.networks.length ? m.payments.networks.join(", ") : "—"}
                                 </span>
                             </div>
@@ -229,7 +229,7 @@ export default async function AdminDashboardPage() {
                         {canAccess(role, "users") && (
                             <Link
                                 href="/admin/users"
-                                className="px-3 py-2 rounded-md text-sm border border-terminal-border hover:border-terminal-gold/50 hover:bg-terminal-gold/5 transition-colors"
+                                className="px-3 py-2 rounded-xl text-sm border border-terminal-border hover:border-terminal-text/25 hover:bg-terminal-gold/5 transition-colors"
                             >
                                 Manage users & roles
                             </Link>
@@ -237,7 +237,7 @@ export default async function AdminDashboardPage() {
                         {canAccess(role, "academy") && (
                             <Link
                                 href="/admin/academy"
-                                className="px-3 py-2 rounded-md text-sm border border-terminal-border hover:border-terminal-gold/50 hover:bg-terminal-gold/5 transition-colors"
+                                className="px-3 py-2 rounded-xl text-sm border border-terminal-border hover:border-terminal-text/25 hover:bg-terminal-gold/5 transition-colors"
                             >
                                 Academy management
                             </Link>
@@ -245,7 +245,7 @@ export default async function AdminDashboardPage() {
                         {canAccess(role, "content") && (
                             <Link
                                 href="/admin/content"
-                                className="px-3 py-2 rounded-md text-sm border border-terminal-border hover:border-terminal-gold/50 hover:bg-terminal-gold/5 transition-colors"
+                                className="px-3 py-2 rounded-xl text-sm border border-terminal-border hover:border-terminal-text/25 hover:bg-terminal-gold/5 transition-colors"
                             >
                                 Research & editorial
                             </Link>
@@ -253,7 +253,7 @@ export default async function AdminDashboardPage() {
                         {canAccess(role, "orders") && (
                             <Link
                                 href="/admin/orders"
-                                className="px-3 py-2 rounded-md text-sm border border-terminal-border hover:border-terminal-gold/50 hover:bg-terminal-gold/5 transition-colors"
+                                className="px-3 py-2 rounded-xl text-sm border border-terminal-border hover:border-terminal-text/25 hover:bg-terminal-gold/5 transition-colors"
                             >
                                 Orders & payments
                             </Link>
@@ -266,12 +266,12 @@ export default async function AdminDashboardPage() {
                 <Card padding="none">
                     <div className="px-5 py-4 border-b border-terminal-border flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-sm font-semibold text-terminal-text">Audit Log</h3>
-                        <span className="text-[10px] font-mono text-terminal-gold uppercase tracking-wider">
+                        <span className="text-xs text-terminal-gold">
                             Append-only · Latest 10
                         </span>
                     </div>
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs font-mono">
+                        <table className="w-full text-left text-xs">
                             <thead className="bg-terminal-bg/60 text-terminal-muted">
                                 <tr>
                                     <th className="px-5 py-3 font-medium">ID</th>
