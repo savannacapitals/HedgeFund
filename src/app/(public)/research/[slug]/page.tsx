@@ -6,6 +6,7 @@ import ArticleToc from "@/components/research/ArticleToc";
 import PrintButton from "@/components/research/PrintButton";
 import PublicationArt from "@/components/research/PublicationArt";
 import { getArticleBySlug, getPublishedArticles } from "@/lib/research/data";
+import { jsonLd, siteOrigin } from "@/lib/seo/site";
 import { categoryHref, formatDate, parseBody, tagHref } from "@/lib/research/format";
 
 
@@ -44,8 +45,24 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
     const railCard = "rounded-2xl border border-terminal-border bg-terminal-surface p-6";
     const railTitle = "mb-4 text-sm font-semibold text-terminal-text";
 
+    const articleLd = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: article.title,
+        description: article.summary || undefined,
+        datePublished: article.publishedAt || undefined,
+        articleSection: article.category,
+        keywords: article.tags.length ? article.tags.join(", ") : undefined,
+        url: `${siteOrigin()}/research/${article.slug}`,
+        mainEntityOfPage: `${siteOrigin()}/research/${article.slug}`,
+        author: { "@type": "Organization", name: article.author },
+        publisher: { "@type": "Organization", name: "Savanna Capitals", logo: { "@type": "ImageObject", url: `${siteOrigin()}/brand/savanna-logo.png` } },
+        image: `${siteOrigin()}/brand/og-image.png`,
+    };
+
     return (
         <article>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }} />
             <style>{`
                 @page { size: A4; margin: 16mm; }
                 @media print {
