@@ -29,7 +29,7 @@ function date(value: any, label: string): string | null {
 }
 
 function refresh() {
-    revalidateTag("promotions");
+    revalidateTag("promotions", { expire: 0 }); // expire now so admin changes show immediately
     revalidatePath("/");
     revalidatePath("/pricing");
     revalidatePath("/academy", "layout");

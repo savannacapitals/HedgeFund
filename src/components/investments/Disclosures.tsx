@@ -8,7 +8,7 @@ export function Disclosures({ id = "disclosures" }: { id?: string }) {
                 <h2 id={`${id}-title`} className="text-sm font-medium text-terminal-emerald">
                     Regulatory and investment disclosures
                 </h2>
-                <ol className="mt-6 grid max-w-4xl list-decimal gap-3 pl-5 text-sm leading-7 text-terminal-muted marker:marker:text-terminal-muted">
+                <ol className="mt-6 grid max-w-4xl list-decimal gap-3 pl-5 text-sm leading-7 text-terminal-muted marker:text-terminal-muted">
                     {DISCLOSURES.map((d) => (
                         <li key={d}>{d}</li>
                     ))}

@@ -6,8 +6,7 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "lint": "next lint",
-        "test": "node scripts/run-tests.cjs"
+                "test": "node scripts/run-tests.cjs"
     },
     "dependencies": {
         "@noble/curves": "^2.4.0",
@@ -17,17 +16,17 @@
         "@scure/bip39": "^2.4.0",
         "@supabase/ssr": "^0.5.2",
         "@supabase/supabase-js": "^2.45.4",
-        "next": "15.5.28",
+        "next": "^16.5.1",
         "qrcode": "1.5.4",
-        "react": "^19.0.0",
-        "react-dom": "^19.0.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
         "viem": "2.57.13"
     },
     "devDependencies": {
         "@types/node": "^20",
         "@types/qrcode": "1.5.6",
-        "@types/react": "^19",
-        "@types/react-dom": "^19",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
         "autoprefixer": "^10.6.1",
         "postcss": "^8",
         "tailwindcss": "^3.4.1",

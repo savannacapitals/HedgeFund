@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Keeps the Supabase login session fresh on every request.
 // Without this, a session older than about an hour can stop working on server pages
 // (including the /admin pages) until the user signs in again.
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
     let response = NextResponse.next({ request });
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

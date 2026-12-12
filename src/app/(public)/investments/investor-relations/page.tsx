@@ -26,7 +26,7 @@ export default function InvestorRelationsPage() {
                     <div className="space-y-10 lg:col-span-4">
                         <div>
                             <h2 className="text-sm font-medium text-terminal-emerald">What happens next</h2>
-                            <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-terminal-muted marker:marker:text-terminal-muted">
+                            <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-terminal-muted marker:text-terminal-muted">
                                 {ENQUIRY_NEXT_STEPS.map((s) => <li key={s}>{s}</li>)}
                             </ol>
                         </div>
