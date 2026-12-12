@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { SECTION_ROLES } from "@/lib/auth/roles";
 import { HttpError, requireRole, ok, fail, dbError, text } from "@/lib/admin/api";
 import { logAudit } from "@/lib/admin/audit";
@@ -22,6 +23,12 @@ function slugify(input: string) {
 }
 
 // Keeps characters that would break a PostgREST filter out of the search text
+/** Makes the public Research pages pick up a change straight away. */
+function refreshResearch() {
+    revalidateTag("research", { expire: 0 });
+    revalidatePath("/research");
+}
+
 const cleanSearch = (q: string) => q.replace(/[,()%*\\]/g, " ").trim().slice(0, 80);
 
 export async function GET(request: Request) {
@@ -84,6 +91,7 @@ export async function POST(request: Request) {
             const { error } = await admin.from("research_articles").delete().eq("id", existing.id);
             if (error) throw dbError(error);
             await logAudit(admin, { actorId: userId, action: "ARTICLE_DELETE", target: `Research: ${existing.title}` });
+            refreshResearch();
             return ok({ success: true });
         }
 
@@ -153,6 +161,7 @@ export async function POST(request: Request) {
                 target: `Research: ${title}`,
                 details: statusChanged ? { from: existing.status, to: status } : undefined,
             });
+            refreshResearch();
             return ok({ success: true, id: existing.id });
         }
 
@@ -182,6 +191,7 @@ export async function POST(request: Request) {
             action: status === "published" ? "CONTENT_PUBLISH" : "ARTICLE_CREATE",
             target: `Research: ${title}`,
         });
+        refreshResearch();
         return ok({ success: true, id: created.id });
     } catch (err) {
         return fail(err);
