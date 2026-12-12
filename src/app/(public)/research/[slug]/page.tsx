@@ -8,7 +8,6 @@ import PublicationArt from "@/components/research/PublicationArt";
 import { getArticleBySlug, getPublishedArticles } from "@/lib/research/data";
 import { categoryHref, formatDate, parseBody, tagHref } from "@/lib/research/format";
 
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;

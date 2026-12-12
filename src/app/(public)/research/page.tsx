@@ -6,7 +6,6 @@ import { getPublishedArticles } from "@/lib/research/data";
 import { CATEGORY_SCOPE, CORE_CATEGORIES, categoryHref, formatDate } from "@/lib/research/format";
 
 // Published articles must show up the moment an editor publishes them
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
     title: "Research",
