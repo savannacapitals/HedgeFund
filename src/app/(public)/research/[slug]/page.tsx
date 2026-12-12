@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleBody from "@/components/research/ArticleBody";
 import ArticleToc from "@/components/research/ArticleToc";
+import PrintButton from "@/components/research/PrintButton";
 import PublicationArt from "@/components/research/PublicationArt";
-import { getArticleBySlug } from "@/lib/research/data";
+import { getArticleBySlug, getPublishedArticles } from "@/lib/research/data";
 import { categoryHref, formatDate, parseBody, tagHref } from "@/lib/research/format";
 
 export const dynamic = "force-dynamic";
@@ -36,72 +37,87 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
     const { blocks, toc } = parseBody(article.body);
     const showToc = toc.length >= 2;
 
+    // Related research: same category first, then the most recent of the rest. Never blocks the article if the list fails.
+    const { articles: all } = await getPublishedArticles();
+    const others = all.filter((a) => a.slug !== article.slug);
+    const related = [...others.filter((a) => a.category === article.category), ...others.filter((a) => a.category !== article.category)].slice(0, 3);
+
+    const railCard = "rounded-2xl border border-terminal-border bg-terminal-surface p-6";
+    const railTitle = "mb-4 text-sm font-semibold text-terminal-text";
+
     return (
         <article>
-            {/* ---------------------------------------------------------------- Header */}
-            <header className="border-b border-terminal-border">
-                <div className="mx-auto max-w-[1240px] px-5 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-10 lg:px-12">
-                    <Link
-                        href="/research#library"
-                        className="inline-flex min-h-[44px] items-center gap-2 text-sm text-terminal-muted transition-colors hover:text-terminal-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
-                    >
-                        <span aria-hidden="true">&larr;</span> Research
-                    </Link>
+            <style>{`
+                @media print {
+                    header, footer, .no-print { display: none !important; }
+                    body { background: #ffffff !important; color: #000000 !important; }
+                }
+            `}</style>
 
-                    <div className="mt-8 max-w-4xl">
-                        <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-terminal-muted">
-                            <Link href={categoryHref(article.category)} className="font-medium text-terminal-emerald hover:underline">
-                                {article.category}
-                            </Link>
-                            <span aria-hidden="true">&middot;</span>
-                            <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, "long")}</time>
-                            <span aria-hidden="true">&middot;</span>
-                            <span>{article.readingMinutes} min read</span>
+            {/* ---------------------------------------------------------------- Masthead */}
+            <header className="border-b border-terminal-border bg-terminal-surface">
+                <div className="mx-auto max-w-[1320px] px-5 pb-12 pt-8 sm:px-8 sm:pb-16 lg:px-12">
+                    <nav aria-label="Breadcrumb" className="no-print flex flex-wrap items-center gap-x-2 text-sm text-terminal-muted">
+                        <Link href="/research" className="transition-colors hover:text-terminal-text">Research</Link>
+                        <span aria-hidden="true">/</span>
+                        <Link href={categoryHref(article.category)} className="transition-colors hover:text-terminal-text">{article.category}</Link>
+                    </nav>
+
+                    <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+                        <div>
+                            <p className="text-sm font-semibold text-terminal-emerald">{article.category}</p>
+                            <h1 className="mt-4 max-w-4xl text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.04em] text-terminal-text sm:text-5xl lg:text-[3.75rem]">
+                                {article.title}
+                            </h1>
+                            {article.summary && (
+                                <p className="mt-6 max-w-3xl text-lg leading-8 text-terminal-muted sm:text-xl sm:leading-9">{article.summary}</p>
+                            )}
                         </div>
-                        <h1 className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.035em] text-terminal-text sm:text-5xl lg:text-[3.5rem]">
-                            {article.title}
-                        </h1>
-                        <p className="mt-6 text-base text-terminal-muted">
-                            By <span className="font-medium text-terminal-text">{article.author}</span>
-                        </p>
-                    </div>
 
-                    <div className="mt-10 h-20 overflow-hidden rounded-2xl border border-terminal-border bg-terminal-bg sm:h-28">
-                        <PublicationArt slug={article.slug} category={article.category} />
+                        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-end border-t border-terminal-border pt-6 text-sm lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                            <div>
+                                <dt className="text-terminal-muted">Author</dt>
+                                <dd className="mt-1 font-medium text-terminal-text">{article.author}</dd>
+                            </div>
+                            <div>
+                                <dt className="text-terminal-muted">Published</dt>
+                                <dd className="mt-1 font-medium tabular-nums text-terminal-text">
+                                    <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, "long")}</time>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="text-terminal-muted">Reading time</dt>
+                                <dd className="mt-1 font-medium tabular-nums text-terminal-text">{article.readingMinutes} min</dd>
+                            </div>
+                            <div className="no-print">
+                                <dt className="sr-only">Actions</dt>
+                                <dd>
+                                    <PrintButton className="inline-flex h-10 items-center rounded-full border border-terminal-border px-5 text-sm font-medium text-terminal-text transition hover:border-terminal-text/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold" />
+                                </dd>
+                            </div>
+                        </dl>
                     </div>
                 </div>
             </header>
 
+            <div className="no-print mx-auto max-w-[1320px] px-5 pt-10 sm:px-8 lg:px-12">
+                <div className="h-28 overflow-hidden rounded-3xl border border-terminal-border bg-terminal-bg sm:h-44 lg:h-56">
+                    <PublicationArt slug={article.slug} category={article.category} />
+                </div>
+            </div>
+
             {/* ---------------------------------------------------------------- Reading area */}
-            <div className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
-                <div className={showToc ? "grid gap-x-16 lg:grid-cols-[15rem_minmax(0,44rem)] lg:justify-center" : "mx-auto max-w-[44rem]"}>
-                    {showToc && (
-                        <aside className="hidden lg:block">
-                            <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
-                                <ArticleToc items={toc} variant="sidebar" />
-                            </div>
-                        </aside>
-                    )}
-
-                    <div className="min-w-0">
-                        {article.summary && (
-                            <section aria-labelledby="executive-summary" className="mb-12 rounded-3xl bg-terminal-surface p-6 sm:p-8">
-                                <h2 id="executive-summary" className="mb-3 text-sm font-medium text-terminal-emerald">
-                                    Summary
-                                </h2>
-                                <p className="text-[1.2rem] leading-[1.6] tracking-[-0.01em] text-terminal-text sm:text-[1.35rem]">{article.summary}</p>
-                            </section>
-                        )}
-
+            <div className="mx-auto max-w-[1320px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+                <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+                    <div className="min-w-0 lg:max-w-[820px]">
                         {showToc && (
-                            <div className="lg:hidden">
+                            <div className="no-print lg:hidden">
                                 <ArticleToc items={toc} variant="inline" />
                             </div>
                         )}
 
                         <ArticleBody blocks={blocks} />
 
-                        {/* ------------------------------------------------ Tags */}
                         {article.tags.length > 0 && (
                             <div className="mt-14 border-t border-terminal-border pt-8">
                                 <p className="mb-4 text-sm text-terminal-muted">Topics</p>
@@ -120,8 +136,7 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                             </div>
                         )}
 
-                        {/* ------------------------------------------------ Disclaimer */}
-                        <aside role="note" aria-labelledby="research-disclaimer" className="mt-12 rounded-2xl border border-terminal-border p-6">
+                        <aside role="note" aria-labelledby="research-disclaimer" className="mt-12 rounded-2xl border border-terminal-border p-6 sm:p-8">
                             <h2 id="research-disclaimer" className="mb-3 text-sm font-semibold text-terminal-text">
                                 Research disclaimer
                             </h2>
@@ -135,16 +150,44 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                                 professional advice before acting on anything you read here.
                             </p>
                         </aside>
-
-                        <div className="mt-10 border-t border-terminal-border pt-8">
-                            <Link
-                                href="/research#library"
-                                className="inline-flex h-12 items-center gap-2 rounded-full border border-terminal-border px-7 text-[15px] font-medium text-terminal-text transition hover:border-terminal-text/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
-                            >
-                                <span aria-hidden="true">&larr;</span> Back to research
-                            </Link>
-                        </div>
                     </div>
+
+                    {/* ------------------------------------------------ Side panel */}
+                    <aside aria-label="About this report" className="no-print">
+                        <div className="space-y-6 lg:sticky lg:top-24">
+                            {showToc && (
+                                <div className={`hidden lg:block ${railCard}`}>
+                                    <p className={railTitle}>In this report</p>
+                                    <div className="max-h-[50vh] overflow-y-auto pr-1">
+                                        <ArticleToc items={toc} variant="sidebar" />
+                                    </div>
+                                </div>
+                            )}
+
+                            {related.length > 0 && (
+                                <div className={railCard}>
+                                    <p className={railTitle}>Related research</p>
+                                    <ul className="divide-y divide-terminal-border">
+                                        {related.map((item) => (
+                                            <li key={item.slug} className="py-4 first:pt-0 last:pb-0">
+                                                <Link href={`/research/${encodeURIComponent(item.slug)}`} className="group block focus-visible:outline-none">
+                                                    <span className="text-xs text-terminal-muted">
+                                                        <span className="font-medium text-terminal-emerald">{item.category}</span> &middot; {formatDate(item.publishedAt)}
+                                                    </span>
+                                                    <span className="mt-1 block text-[15px] font-semibold leading-snug tracking-[-0.01em] text-terminal-text group-hover:underline">
+                                                        {item.title}
+                                                    </span>
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <Link href="/research#library" className="mt-5 inline-block text-sm font-medium text-terminal-emerald hover:underline">
+                                        All research &rarr;
+                                    </Link>
+                                </div>
+                            )}
+                        </div>
+                    </aside>
                 </div>
             </div>
         </article>
