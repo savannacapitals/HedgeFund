@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import PromoBanner from "@/components/promotions/PromoBanner";
+import { preload } from "react-dom";
 import styles from "./homepage.module.css";
 
 export const revalidate = 60;
@@ -55,6 +56,9 @@ const coverage = [
 ];
 
 export default function Home() {
+    // The hero photograph is a CSS background, which the browser finds late. Ask for it up front.
+    preload("/images/capital-markets-at-dusk.webp", { as: "image", fetchPriority: "high" });
+
     return (
         <div className={styles.home}>
             <PromoBanner />
@@ -99,7 +103,7 @@ export default function Home() {
             <section className={styles.introduction}>
                 <div className={styles.introBg} aria-hidden="true">
                     <Image
-                        src="/images/boardroom.jpg"
+                        src="/images/boardroom.webp"
                         alt=""
                         fill
                         sizes="100vw"

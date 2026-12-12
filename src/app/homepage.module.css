@@ -423,7 +423,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: url("/images/boardroom.jpg");
+    background-image: url("/images/boardroom.webp");
     background-size: cover;
     background-position: center 48%;
 }
@@ -494,7 +494,7 @@
     background-image:
         linear-gradient(90deg, rgba(4, 17, 12, .94) 0%, rgba(4, 17, 12, .82) 30%, rgba(4, 17, 12, .36) 54%, rgba(4, 17, 12, .04) 100%),
         linear-gradient(0deg, rgba(4, 17, 12, .22), transparent 38%),
-        url("/images/capital-markets-at-dusk.png");
+        url("/images/capital-markets-at-dusk.webp");
     background-size: cover;
     background-position: center center;
     isolation: isolate;
@@ -504,7 +504,7 @@
     inset: -18px auto -18px -18px;
     width: 64%;
     opacity: .88;
-    background-image: url("/images/capital-markets-at-dusk.png");
+    background-image: url("/images/capital-markets-at-dusk.webp");
     background-size: cover;
     background-position: left center;
     filter: blur(17px);
@@ -575,7 +575,7 @@
         background-image:
             linear-gradient(90deg, rgba(4, 17, 12, .84), rgba(4, 17, 12, .46) 76%, rgba(4, 17, 12, .24)),
             linear-gradient(0deg, rgba(4, 17, 12, .36), transparent 55%),
-            url("/images/capital-markets-at-dusk.png");
+            url("/images/capital-markets-at-dusk.webp");
     }
     .heroInner { width: calc(100% - 42px); padding: 76px 0 60px; }
     .heroCopy { width: 100%; max-width: 560px; }
