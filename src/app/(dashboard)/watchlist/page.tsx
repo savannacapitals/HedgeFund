@@ -51,7 +51,7 @@ export default function WatchlistPage() {
                 <p className="text-xs text-terminal-emerald mb-1">
                     Preview · Not live prices
                 </p>
-                <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-terminal-text">
                     Market watchlist
                 </h2>
                 <p className="mt-1 text-sm text-terminal-muted max-w-2xl">

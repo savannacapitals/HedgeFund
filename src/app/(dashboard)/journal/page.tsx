@@ -45,7 +45,7 @@ export default function JournalPage() {
                     <p className="text-xs text-terminal-emerald mb-1">
                         Preview · Sample entries only
                     </p>
-                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-terminal-text">
+                    <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-terminal-text">
                         Trading journal
                     </h2>
                     <p className="mt-1 text-sm text-terminal-muted max-w-xl">
@@ -67,7 +67,7 @@ export default function JournalPage() {
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                                 <span
-                                    className={`px-2 py-0.5 rounded font-bold ${
+                                    className={`px-2.5 py-0.5 rounded-full font-semibold ${
                                         entry.type === "BUY"
                                             ? "bg-terminal-emerald/20 text-terminal-emerald"
                                             : "bg-red-500/20 text-red-400"

@@ -10,21 +10,21 @@ import { fmtBytes, fmtDateTime } from "@/lib/investments/format";
 
 export const dynamic = "force-dynamic";
 
-const TONE = { good: "text-emerald-400", bad: "text-red-400", warn: "text-terminal-gold" } as const;
+const TONE = { good: "text-emerald-400", bad: "text-red-400", warn: "text-terminal-emerald" } as const;
 
 /** Reachable by a linked investor BEFORE verification (unlike the data pages), because this is where verification is completed. */
 export default async function VerificationPage() {
     const s = await getInvestorSession();
     if (s.status === "anonymous") redirect("/login");
     if (s.status === "unavailable") return <Empty title="Temporarily unavailable"><p>We could not load your records. Please try again shortly.</p></Empty>;
-    if (s.state.kind === "not_linked") return <Empty title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation.</p><p><Link className="text-terminal-gold" href="/invest">About the fund</Link></p></Empty>;
+    if (s.state.kind === "not_linked") return <Empty title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation.</p><p><Link className="text-terminal-emerald" href="/invest">About the fund</Link></p></Empty>;
 
     const profile = s.state.profile;
     const uploads = await myUploads(s.userId);
     return (
         <div className="space-y-5">
             <div>
-                <h1 className="text-lg font-bold text-terminal-text">Verification</h1>
+                <h1 className="text-2xl font-semibold tracking-[-0.03em] text-terminal-text">Verification</h1>
                 <p className="mt-1 text-xs text-terminal-muted">{profile.verification_status === "verified" ? "You are verified." : VERIFICATION_COPY[profile.verification_status] || "Your verification is not complete."} Documents you send here are reviewed by our team; nothing is shown to other investors.</p>
             </div>
             {canOfferUpload(profile.verification_status)
@@ -38,7 +38,7 @@ export default async function VerificationPage() {
                         { h: "Type", render: (r) => INVESTOR_UPLOAD_LABEL[r.document_type as InvestorUploadType] || String(r.document_type).replace(/_/g, " ") },
                         { h: "Size", render: (r) => fmtBytes(r.size_bytes) },
                         { h: "Sent", render: (r) => fmtDateTime(r.uploaded_at) },
-                        { h: "Status", render: (r) => { const c = uploadStatusCopy(r as { status: string; review_note?: string | null }); return <span className={TONE[c.tone]}>{c.label}{c.detail ? <span className="block text-[10px] text-terminal-muted">{c.detail}</span> : null}</span>; } },
+                        { h: "Status", render: (r) => { const c = uploadStatusCopy(r as { status: string; review_note?: string | null }); return <span className={TONE[c.tone]}>{c.label}{c.detail ? <span className="block text-xs text-terminal-muted">{c.detail}</span> : null}</span>; } },
                     ]} />
                 )}
             </section>

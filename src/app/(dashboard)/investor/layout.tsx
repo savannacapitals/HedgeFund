@@ -5,7 +5,7 @@ const TABS = [["Overview", "/investor"], ["Holdings", "/investor/holdings"], ["P
 export default function InvestorLayout({ children }: { children: React.ReactNode }) {
     return (
         <div className="space-y-6">
-            <nav aria-label="Investor" className="flex flex-wrap gap-2 border-b border-terminal-border pb-3 text-xs">
+            <nav aria-label="Investor" className="flex flex-wrap gap-1 border-b border-terminal-border pb-3 text-sm">
                 {TABS.map(([l, h]) => <Link key={h} href={h} className="rounded px-3 py-1 text-terminal-muted hover:text-terminal-text">{l}</Link>)}
             </nav>
             {children}

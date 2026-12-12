@@ -18,17 +18,17 @@ export default async function InvestorOverview() {
             <Heading name={g.profile.full_name} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {vals.filter(Boolean).map((x) => (
-                    <div key={x!.v.kind === "holding" ? x!.v.fundId : ""} className="rounded border border-terminal-border bg-terminal-panel p-4">
-                        <p className="text-[10px] font-mono uppercase tracking-wider text-terminal-muted">{FUND_NAME}</p>
-                        <p className="mt-2 text-2xl font-bold text-terminal-text">{x!.val ? `${fmtDecimal(String(x!.val.holding_value), 2)} ${x!.val.currency}` : "—"}</p>
-                        <p className="mt-1 text-[11px] text-terminal-muted">{x!.v.kind === "holding" ? fmtDecimal(x!.v.units, 6) : ""} units{x!.val ? ` · NAV per unit ${fmtDecimal(String(x!.val.nav_per_unit), 6)} at ${x!.val.nav_date}` : " · no published NAV yet"}</p>
+                    <div key={x!.v.kind === "holding" ? x!.v.fundId : ""} className="rounded-2xl border border-terminal-border bg-terminal-surface p-4">
+                        <p className="text-xs text-terminal-muted">{FUND_NAME}</p>
+                        <p className="mt-2 text-3xl font-semibold tracking-[-0.02em] tabular-nums text-terminal-text">{x!.val ? `${fmtDecimal(String(x!.val.holding_value), 2)} ${x!.val.currency}` : "—"}</p>
+                        <p className="mt-1 text-xs text-terminal-muted">{x!.v.kind === "holding" ? fmtDecimal(x!.v.units, 6) : ""} units{x!.val ? ` · NAV per unit ${fmtDecimal(String(x!.val.nav_per_unit), 6)} at ${x!.val.nav_date}` : " · no published NAV yet"}</p>
                     </div>
                 ))}
             </div>
-            <p className="text-[11px] text-terminal-muted">Values are units × the latest published NAV per unit. <Link href="/investor/holdings" className="text-terminal-gold">Details</Link></p>
+            <p className="text-xs text-terminal-muted">Values are units × the latest published NAV per unit. <Link href="/investor/holdings" className="text-terminal-emerald">Details</Link></p>
         </div>
     );
 }
 function Heading({ name }: { name: string }) {
-    return <div><p className="mb-1 text-[10px] font-mono uppercase tracking-[0.2em] text-terminal-gold">Investor workspace</p><h1 className="text-xl font-bold text-terminal-text">{name}</h1></div>;
+    return <div><h1 className="text-3xl font-semibold tracking-[-0.03em] text-terminal-text">{name}</h1></div>;
 }

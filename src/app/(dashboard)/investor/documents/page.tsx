@@ -12,8 +12,8 @@ export default async function DocumentsPage() {
     if (docs.length === 0) return <Empty title="No documents yet"><p>Documents the fund shares with you will appear here.</p></Empty>;
     return (
         <div className="space-y-4">
-            <h1 className="text-lg font-bold text-terminal-text">Documents</h1>
-            <Table keyOf={(r) => r.id} rows={docs} cols={[{ h: "Title", render: (r) => r.title }, { h: "Type", render: (r) => String(r.document_type).replace(/_/g, " ") }, { h: "Size", render: (r) => fmtBytes(r.size_bytes) }, { h: "Added", render: (r) => fmtDateTime(r.uploaded_at) }, { h: "", render: (r) => <a className="text-terminal-gold" href={`/api/investor/documents/${r.id}/download`}>Download</a> }]} />
+            <h1 className="text-2xl font-semibold tracking-[-0.03em] text-terminal-text">Documents</h1>
+            <Table keyOf={(r) => r.id} rows={docs} cols={[{ h: "Title", render: (r) => r.title }, { h: "Type", render: (r) => String(r.document_type).replace(/_/g, " ") }, { h: "Size", render: (r) => fmtBytes(r.size_bytes) }, { h: "Added", render: (r) => fmtDateTime(r.uploaded_at) }, { h: "", render: (r) => <a className="text-terminal-emerald" href={`/api/investor/documents/${r.id}/download`}>Download</a> }]} />
         </div>
     );
 }
