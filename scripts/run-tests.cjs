@@ -8,8 +8,10 @@ const root = path.resolve(__dirname, "..");
 const out = path.join(root, "node_modules", ".cache", "savanna-tests");
 fs.rmSync(out, { recursive: true, force: true });
 
-const tsc = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "-p", "tsconfig.test.json"], { cwd: root, stdio: "inherit" });
-if (tsc.status !== 0) process.exit(tsc.status || 1);
+for (const project of ["tsconfig.test.json", "tsconfig.test-security.json"]) {
+    const tsc = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "-p", project], { cwd: root, stdio: "inherit" });
+    if (tsc.status !== 0) process.exit(tsc.status || 1);
+}
 
 const files = [];
 (function walk(dir) {

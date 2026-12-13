@@ -33,6 +33,7 @@ export async function POST(request: Request) {
 
         return NextResponse.json({ received: true, status: normalized.status });
     } catch (error: any) {
-        return NextResponse.json({ error: error.message || "Webhook processing failed" }, { status: 500 });
+        console.error("Payment webhook failed:", error?.message);
+        return NextResponse.json({ error: "Webhook processing failed." }, { status: 500 });
     }
 }
