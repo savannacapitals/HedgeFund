@@ -11,7 +11,7 @@ export const ALL_ROLES = [
     "finance_operator",
 ] as const;
 
-export type SectionKey = "overview" | "content" | "academy" | "users" | "orders" | "promotions";
+export type SectionKey = "overview" | "content" | "academy" | "users" | "orders" | "promotions" | "strategy" | "kpis";
 
 export const SECTION_ROLES: Record<SectionKey, string[]> = {
     overview: ["researcher", "editor", "finance_operator", "administrator"],
@@ -19,6 +19,8 @@ export const SECTION_ROLES: Record<SectionKey, string[]> = {
     academy: ["editor", "administrator"],
     users: ["administrator"],
     orders: ["finance_operator", "administrator"],
+    strategy: ["administrator"], // the advisor and KPI allocation: administrators only
+    kpis: ["researcher", "editor", "finance_operator", "administrator"], // staff see only their own targets
     promotions: ["finance_operator", "administrator"], // discounts change revenue, so they sit with the money roles
 };
 

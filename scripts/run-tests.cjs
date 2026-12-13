@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "..");
 const out = path.join(root, "node_modules", ".cache", "savanna-tests");
 fs.rmSync(out, { recursive: true, force: true });
 
-for (const project of ["tsconfig.test.json", "tsconfig.test-security.json"]) {
+for (const project of ["tsconfig.test.json", "tsconfig.test-security.json", "tsconfig.test-strategy.json"]) {
     const tsc = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "-p", project], { cwd: root, stdio: "inherit" });
     if (tsc.status !== 0) process.exit(tsc.status || 1);
 }
