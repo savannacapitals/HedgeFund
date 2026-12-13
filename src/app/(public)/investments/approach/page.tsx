@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ShortDisclosure } from "@/components/investments/Disclosures";
+import Leadership from "@/components/investments/Leadership";
 import SectionHeader from "@/components/investments/SectionHeader";
 import { PHILOSOPHY, PROCESS_STEPS } from "@/lib/investments/content";
 
@@ -69,6 +70,7 @@ export default function ApproachPage() {
                     </p>
                 </div>
             </section>
+            <Leadership />
             <ShortDisclosure />
         </>
     );

@@ -8,6 +8,7 @@ const LINKS = [
     { href: "/investments/approach", label: "Approach" },
     { href: "/investments/strategies", label: "Strategies" },
     { href: "/investments/risk", label: "Risk" },
+    { href: "/investments/fee-calculator", label: "Fee calculator" },
     { href: "/investments/investor-relations", label: "Investor relations" },
 ];
 
