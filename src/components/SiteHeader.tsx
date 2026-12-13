@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AuthButtons from "@/components/AuthButtons";
+import SiteSearch from "@/components/SiteSearch";
 import ThemeToggle from "@/components/ThemeToggle";
 import MobileMenu from "@/components/MobileMenu";
 import BrandMark from "@/components/BrandMark";
@@ -51,6 +52,7 @@ export default function SiteHeader() {
                     )}
                 </nav>
                 <div className="header-actions">
+                    <SiteSearch />
                     <ThemeToggle />
                     <div className="header-auth">
                         <AuthButtons />

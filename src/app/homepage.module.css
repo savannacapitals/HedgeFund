@@ -22,6 +22,7 @@
     background: var(--paper);
     font-family: var(--font-sans);
     overflow: hidden;
+    overflow: clip; /* clip (not hidden) keeps scroll-driven animations tied to the page scroll */
 }
 
 .home * { box-sizing: border-box; }
@@ -626,4 +627,74 @@
     .researchFeature, .academyStrip { width: calc(100% - 32px); padding: 48px 26px; border-radius: 24px; }
     .researchFeature { grid-template-columns: 1fr; gap: 36px; }
     .academyStrip { margin: 64px auto; grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ---- Bento grid for the three disciplines ---- */
+.bento {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+.bentoCard {
+    position: relative;
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 240px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: #fffdf8;
+    transition: translate .25s ease, border-color .25s ease;
+}
+.bentoCard:hover { translate: 0 -3px; border-color: rgba(169, 130, 63, .55); }
+.bentoCard h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.bentoCard p { margin: 12px 0 0; max-width: 46ch; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.bentoLink { color: #7a5a22; font-size: 15px; font-weight: 600; }
+.bentoLink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole card is clickable */
+.bentoLink:focus-visible { outline: none; }
+.bentoLink:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 3px; }
+.bentoFeature {
+    grid-column: span 4;
+    min-height: 300px;
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #f7f5ef;
+}
+.bentoFeature h3 { font-size: 32px; }
+.bentoFeature p { color: rgba(247, 245, 239, .8); font-size: 16px; }
+.bentoFeature .bentoLink { color: var(--gold-light); }
+.bentoCoverage { grid-column: span 4; min-height: 0; justify-content: flex-start; background: var(--paper-deep); }
+.bentoCoverage:hover { translate: none; border-color: var(--line); }
+.bentoCoverage ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.bentoCoverage li { position: relative; padding-left: 18px; font-size: 16px; font-weight: 500; }
+.bentoCoverage li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+@media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bentoCard, .bentoFeature, .bentoCoverage { grid-column: span 2; min-height: 0; }
+    .bentoCard, .bentoFeature { padding: 26px; border-radius: 24px; }
+    .bentoFeature h3 { font-size: 26px; }
+}
+@media (max-width: 520px) {
+    .bentoCoverage ul { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Scroll reveals: native CSS, no JavaScript. Browsers without support simply show everything. ---- */
+@keyframes revealIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+    .reveal {
+        animation: revealIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none !important; }
+    .bentoCard { transition: none; }
 }
