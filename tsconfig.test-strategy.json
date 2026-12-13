@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "node_modules/.cache/savanna-tests/strategy",
+    "rootDir": "src/lib/strategy",
+    "jsx": "preserve",
+    "plugins": []
+  },
+  "include": ["src/lib/strategy/__tests__/*.ts"],
+  "exclude": ["node_modules"]
+}

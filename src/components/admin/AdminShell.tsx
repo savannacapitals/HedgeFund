@@ -12,6 +12,8 @@ const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
     { section: "users", label: "Users & Roles", href: "/admin/users" },
     { section: "orders", label: "Orders & Payments", href: "/admin/orders" },
     { section: "promotions", label: "Promotions", href: "/admin/promotions" },
+    { section: "strategy", label: "Strategy advisor", href: "/admin/strategy" },
+    { section: "kpis", label: "My KPIs", href: "/admin/my-kpis" },
 ];
 
 type AdminShellProps = {
