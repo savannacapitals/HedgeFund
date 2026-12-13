@@ -34,8 +34,9 @@ export default function RegisterPage() {
         setNotice(null);
 
         try {
+            const cleanEmail = email.trim().toLowerCase();
             const { data, error: signUpError } = await supabase.auth.signUp({
-                email,
+                email: cleanEmail,
                 password,
                 options: {
                     data: {
@@ -48,6 +49,14 @@ export default function RegisterPage() {
 
             if (signUpError) {
                 setError(signUpError.message);
+                setLoading(false);
+                return;
+            }
+
+            // When the address already has an account, Supabase answers as if sign-up worked (so nobody can probe which
+            // emails are registered) but returns no identities. Say so plainly without revealing anything either way.
+            if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+                setNotice("If this email is new, we have sent a confirmation link. If you already have an account with this email, sign in or reset your password instead. Each email can have only one account.");
                 setLoading(false);
                 return;
             }
