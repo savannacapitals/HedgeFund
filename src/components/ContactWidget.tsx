@@ -122,8 +122,17 @@ export default function ContactWidget() {
                 onClick={() => setOpen((o) => !o)}
                 aria-label={open ? "Close contact form" : "Contact us"}
                 aria-expanded={open}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-terminal-border bg-terminal-surface text-terminal-text shadow-md transition hover:border-terminal-text/40"
+                className="group flex h-11 items-center rounded-full border border-terminal-border bg-terminal-surface px-3 text-terminal-text shadow-md transition-colors hover:border-terminal-text/40 focus-visible:border-terminal-text/40"
             >
+                {/* Slides out on hover or keyboard focus. The button already has an accessible name, so this is hidden from screen readers. */}
+                <span
+                    aria-hidden="true"
+                    className={`overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition-all duration-200 ease-out motion-reduce:transition-none ${
+                        open ? "max-w-0" : "max-w-0 group-hover:mr-2 group-hover:max-w-[6rem] group-hover:opacity-100 group-focus-visible:mr-2 group-focus-visible:max-w-[6rem] group-focus-visible:opacity-100"
+                    }`}
+                >
+                    Contact us
+                </span>
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
                     <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 0 1 4 13.5v-7Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
                 </svg>
