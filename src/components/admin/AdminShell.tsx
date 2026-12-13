@@ -4,6 +4,7 @@ import { type ReactNode } from "react";
 import Link from "next/link";
 import DashboardShell, { type ShellNavItem } from "@/components/dashboard/DashboardShell";
 import { canAccess, type SectionKey } from "@/lib/auth/roles";
+import MessageBell from "@/components/admin/MessageBell";
 
 const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
     { section: "overview", label: "Overview", href: "/admin/dashboard" },
@@ -12,6 +13,7 @@ const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
     { section: "users", label: "Users & Roles", href: "/admin/users" },
     { section: "orders", label: "Orders & Payments", href: "/admin/orders" },
     { section: "promotions", label: "Promotions", href: "/admin/promotions" },
+    { section: "messages", label: "Messages", href: "/admin/messages" },
     { section: "strategy", label: "Strategy advisor", href: "/admin/strategy" },
     { section: "kpis", label: "My KPIs", href: "/admin/my-kpis" },
 ];
@@ -46,12 +48,15 @@ export default function AdminShell({ role, showInvestments, children, title, sub
             subtitle={subtitle}
             roleLabel={role ? role.replace("_", " ") : undefined}
             topRight={
+                <div className="flex items-center gap-4">
+                {canAccess(role, "messages") && <MessageBell />}
                 <Link
                     href="/dashboard"
                     className="text-xs text-terminal-muted hover:text-terminal-text transition-colors"
                 >
                     Exit admin →
                 </Link>
+                </div>
             }
             actions={actions}
         >
