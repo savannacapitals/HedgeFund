@@ -69,14 +69,5 @@ export async function POST() {
         return NextResponse.json({ error: "Could not create the order. Please try again." }, { status: 500 });
     }
 
-    // Two people can click for the last place at the same moment. The order of creation settles it.
-    if (!status.isMember) {
-        const { data: pos } = await admin.rpc("tutoring_order_position", { p_order: order.id });
-        if (Number(pos) > status.capacity) {
-            await admin.from("orders").update({ status: "failed", updated_at: new Date().toISOString() }).eq("id", order.id).eq("status", "pending");
-            return NextResponse.json({ error: "All places this month are taken.", full: true }, { status: 409 });
-        }
-    }
-
     return NextResponse.json({ redirectTo: `/checkout/${order.id}` });
 }

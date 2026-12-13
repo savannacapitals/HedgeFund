@@ -14,7 +14,7 @@ export interface TutoringStatus {
     isMember: boolean;
 }
 
-/** Real numbers only: places held by paying members plus people part-way through paying. SERVER ONLY. */
+/** Real numbers only: places held by members whose payment is confirmed. SERVER ONLY. */
 export async function getTutoringStatus(userId?: string | null): Promise<TutoringStatus> {
     const admin = createAdminClient();
     const capacity = tutoringCapacity();
