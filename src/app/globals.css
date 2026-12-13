@@ -2274,3 +2274,21 @@ a.aio-card:hover, .aio-card.hover:hover { border-color: rgb(var(--sc-green-rgb) 
 .reading-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; pointer-events: none; }
 .reading-progress-bar { height: 100%; transform: scaleX(0); transform-origin: left; background: var(--sc-gold); }
 @media (prefers-reduced-motion: no-preference) { .reading-progress-bar { transition: transform .08s linear; } }
+
+/* ---- Loading skeletons ---- */
+.skeleton {
+    border-radius: 10px;
+    background: linear-gradient(100deg, rgb(var(--t-text) / .06) 30%, rgb(var(--t-text) / .12) 50%, rgb(var(--t-text) / .06) 70%);
+    background-size: 220% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: skeleton-shimmer 1.4s ease-in-out infinite; }
+    @keyframes skeleton-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+}
+
+/* ---- Theme switch: colours ease between light and dark when the visitor changes the theme (class set by ThemeToggle) ---- */
+@media (prefers-reduced-motion: no-preference) {
+    html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+        transition: background-color .28s ease, border-color .28s ease, color .28s ease, fill .28s ease, stroke .28s ease, box-shadow .28s ease !important;
+    }
+}

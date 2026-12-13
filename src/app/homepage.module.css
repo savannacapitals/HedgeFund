@@ -16,6 +16,9 @@
     --gold: #a9823f;
     --gold-light: #d8b876;
     --line: rgba(21, 32, 26, .14);
+    --card: #fffdf8;
+    --mark: rgba(17, 38, 28, .05);
+    --link: #7a5a22;
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
         var(--font-inter), "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--ink);
@@ -338,7 +341,7 @@
     right: max(40px, calc((100% - 1190px) / 2));
     top: 50%;
     transform: translateY(-50%);
-    color: rgba(17,38,28,.05);
+    color: var(--mark);
     font-weight: 650;
     font-size: clamp(190px, 28vw, 360px);
     line-height: .8;
@@ -347,7 +350,7 @@
 }
 .disclaimer {
     padding: 22px max(40px, calc((100% - 1190px) / 2));
-    color: #5b635a;
+    color: var(--muted);
     background: var(--paper);
     font-size: 12.5px;
     line-height: 1.7;
@@ -647,13 +650,13 @@
     padding: 32px;
     border: 1px solid var(--line);
     border-radius: 28px;
-    background: #fffdf8;
+    background: var(--card);
     transition: translate .25s ease, border-color .25s ease;
 }
 .bentoCard:hover { translate: 0 -3px; border-color: rgba(169, 130, 63, .55); }
 .bentoCard h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
 .bentoCard p { margin: 12px 0 0; max-width: 46ch; color: var(--muted); font-size: 15px; line-height: 1.7; }
-.bentoLink { color: #7a5a22; font-size: 15px; font-weight: 600; }
+.bentoLink { color: var(--link); font-size: 15px; font-weight: 600; }
 .bentoLink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole card is clickable */
 .bentoLink:focus-visible { outline: none; }
 .bentoLink:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -698,3 +701,17 @@
     .reveal { animation: none !important; }
     .bentoCard { transition: none; }
 }
+
+/* ---- Dark theme: the ivory sections follow the site theme; forest-green sections stay as they are ---- */
+:global(:root[data-theme="dark"]) .home {
+    --paper: #080d12;
+    --paper-deep: #0d151c;
+    --ink: #edf4f2;
+    --muted: #9fb0b3;
+    --line: rgba(153, 184, 190, .16);
+    --card: #101a22;
+    --link: #d8b876;
+    --mark: rgba(237, 244, 242, .05);
+}
+:global(:root[data-theme="dark"]) .home .ctaTextLink { border-color: rgba(237, 244, 242, .3); }
+:global(:root[data-theme="dark"]) .home .capabilityLink:hover { background: var(--gold); border-color: var(--gold); color: #11261c; }

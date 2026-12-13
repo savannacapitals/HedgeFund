@@ -18,6 +18,7 @@ const columns = [
         links: [
             { href: "/academy", label: "Course catalogue" },
             { href: "/dashboard", label: "Your dashboard" },
+            { href: "/tools/position-size", label: "Position size calculator" },
             { href: "/verify", label: "Verify a certificate" },
             { href: "/community/killzone", label: "Killzone Journal" },
         ],

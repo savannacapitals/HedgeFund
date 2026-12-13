@@ -15,6 +15,7 @@ export const SEARCH_PAGES: SearchPage[] = [
     { title: "Risk", href: "/investments/risk", hint: "Investments" },
     { title: "Fee calculator", href: "/investments/fee-calculator", hint: "See what fees do to growth" },
     { title: "Investor relations", href: "/investments/investor-relations", hint: "Investor enquiries" },
+    { title: "Position size calculator", href: "/tools/position-size", hint: "Size a trade by the loss you accept" },
     { title: "Pricing", href: "/pricing", hint: "Academy course pricing" },
     { title: "Contact", href: "/contact", hint: "Get in touch" },
     { title: "Verify a certificate", href: "/verify", hint: "Check a Savanna Academy certificate" },
