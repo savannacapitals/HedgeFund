@@ -99,7 +99,7 @@ export default function PricingPage() {
             <div className="mx-auto max-w-4xl rounded-2xl border border-terminal-border p-6 text-center text-sm leading-relaxed text-terminal-muted">
                 <span className="font-semibold text-terminal-emerald">Please note: </span>
                 Savanna Capitals provides research, education and independent guidance only. We do not accept investment deposits, pool capital, manage live accounts or custody assets.
-                Need a custom conversation? <Link href="/contact" className="text-terminal-emerald hover:underline">Contact us</Link>.
+                Need a custom conversation? <Link href="/contact" className="text-terminal-emerald underline underline-offset-2">Contact us</Link>.
             </div>
         </div>
         </>

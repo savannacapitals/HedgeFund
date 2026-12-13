@@ -346,7 +346,7 @@
 }
 .disclaimer {
     padding: 22px max(40px, calc((100% - 1190px) / 2));
-    color: #737b72;
+    color: #5b635a;
     background: var(--paper);
     font-size: 12.5px;
     line-height: 1.7;
