@@ -33,7 +33,7 @@
     --sc-fg-1: #dce8e4;
     --sc-fg-2: #b1c4c2;
     --sc-fg-4: #788e90;
-    --sc-fg-5: #62767a;
+    --sc-fg-5: #788e90;
     --sc-fg-6: #3f5658;
     --sc-green: #42d6a4;
     --sc-green-rgb: 66 214 164;
@@ -136,9 +136,9 @@
     --t-bg: 242 239 231;         /* Ivory base */
     --t-surface: 255 255 255;
     --t-border: 210 214 208;
-    --t-muted: 100 108 98;
+    --t-muted: 90 98 88;
     --t-text: 17 21 18;          /* Deep charcoal text */
-    --t-gold: 160 122 50;        /* Darker champagne for light mode contrast */
+    --t-gold: 134 99 34;        /* Darker champagne for light mode contrast */
     --t-emerald: 23 77 56;       /* Forest green */
     --t-danger: 185 28 28;
     --t-danger-strong: 220 38 38;
@@ -2175,3 +2175,7 @@ a.aio-card:hover, .aio-card.hover:hover { border-color: rgb(var(--sc-green-rgb) 
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Accessibility: the forest green is too dark to read as text on the dark theme, so use a lighter green there. */
+:root:not([data-theme="light"]) .text-terminal-emerald,
+:root:not([data-theme="light"]) .hover\:text-terminal-emerald:hover { color: rgb(86 184 140); }
