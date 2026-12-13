@@ -27,7 +27,7 @@ export default function LoginPage() {
         const message = oauthErrorMessage(params.get("error"));
         if (message) setError(message);
         if (params.get("reason") === "session_ended") {
-            setNotice("You were signed out because this account was signed in on another device. Each account can be used on one device at a time. Sign in again to continue here.");
+            setNotice("You were signed out because this account was signed in on more devices than allowed. Each account can be used on up to two devices at a time. Sign in again to continue here.");
         }
 
         // Keep the destination (for example the membership checkout) through Google sign-in
