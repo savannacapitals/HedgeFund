@@ -177,7 +177,12 @@ export default function AcademyCataloguePage() {
           }
         </section>
 
-        <section className="mt-24 rounded-3xl bg-terminal-surface px-7 py-12 sm:px-12 lg:flex lg:items-center lg:justify-between lg:py-14">
+        <section className="mt-24 flex flex-col gap-6 rounded-3xl border border-terminal-border px-7 py-10 sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+          <div><p className="text-sm font-medium text-terminal-emerald">Learn one-to-one</p><h2 className="mt-2 max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl">Private trading tutoring.</h2><p className="mt-3 max-w-xl text-base leading-7 text-terminal-muted">Eight sessions a month, two each week, booked on Google Calendar. A small number of places each month.</p></div>
+          <Link href="/academy/tutoring" className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full border border-terminal-border px-7 text-[15px] font-semibold transition hover:border-terminal-text/40 lg:self-auto">See tutoring <Arrow /></Link>
+        </section>
+
+        <section className="mt-8 rounded-3xl bg-terminal-surface px-7 py-12 sm:px-12 lg:flex lg:items-center lg:justify-between lg:py-14">
           <div><h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">Build the judgement behind better financial decisions.</h2><p className="mt-4 max-w-xl text-base leading-7 text-terminal-muted">Start with the fundamentals, develop your analytical process, and keep improving how you read capital and markets.</p></div>
           <a href="#course-catalogue" className="mt-8 inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-terminal-gold px-7 text-[15px] font-semibold text-terminal-bg transition hover:opacity-90 lg:mt-0">Browse courses <Arrow /></a>
         </section>

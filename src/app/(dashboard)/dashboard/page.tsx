@@ -316,9 +316,14 @@ export default function DashboardPage() {
                             detail: "Enrol in another course",
                         },
                         {
+                            href: "/academy/tutoring",
+                            title: "Private tutoring",
+                            detail: "One-to-one trading sessions",
+                        },
+                        {
                             href: "/community/killzone",
                             title: "Killzone Journal",
-                            detail: "Private trading community",
+                            detail: "Online class with other traders",
                         },
                         {
                             href: "/watchlist",

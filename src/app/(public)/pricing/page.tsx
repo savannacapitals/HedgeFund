@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PromoBanner from "@/components/promotions/PromoBanner";
+import { tutoringPrice } from "@/lib/tutoring/config";
+import { unlockPrice } from "@/lib/community/access";
 
 // Refresh the offer strip at least once a minute (staff changes clear it immediately)
 export const revalidate = 60;
@@ -26,6 +28,22 @@ const TIERS = [
         popular: false,
         cta: "Browse Academy courses",
         href: "/academy",
+    },
+    {
+        id: "tutoring",
+        name: "Private trading tutoring",
+        price: `$${tutoringPrice()}`,
+        cadence: "month",
+        description: "One-to-one trading sessions with limited places each month. Access runs one month from payment and is renewed by hand.",
+        features: [
+            "8 sessions a month, 2 each week",
+            "Booked on Google Calendar",
+            "Focused on trading and risk management",
+            `If places are full, join the Killzone Journal online class for $${unlockPrice()} a month`,
+        ],
+        popular: false,
+        cta: "See tutoring",
+        href: "/academy/tutoring",
     },
     {
         id: "research",
@@ -59,7 +77,7 @@ export default function PricingPage() {
                 </p>
             </div>
 
-            <div className="mb-16 grid grid-cols-1 items-stretch gap-8 md:grid-cols-2">
+            <div className="mb-16 grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {TIERS.map((tier) => (
                     <div
                         key={tier.id}

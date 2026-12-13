@@ -39,6 +39,7 @@ export async function completeOrder(orderId: string): Promise<FulfilResult> {
 
     // The Killzone Journal unlock fee: confirms the order and grants the community pass (no course involved)
     if (order.kind === "community") return completeCommunityOrder(admin, order);
+    if (order.kind === "tutoring") return completeTutoringOrder(admin, order);
     if (!order.course_id) return { ok: false, code: "order_not_payable", message: "Order is not linked to a course." };
 
     const alreadyFulfilled = order.status === "confirmed";
@@ -102,12 +103,31 @@ async function completeCommunityOrder(admin: ReturnType<typeof createAdminClient
         if (updateError) return { ok: false, code: "database_error", message: updateError.message };
     }
 
-    const { error: passError } = await admin
-        .from("community_access")
-        .upsert({ user_id: order.user_id, source: "unlock_fee", order_id: order.id }, { onConflict: "user_id" });
+    // One month from payment (stacking on a month still running). Idempotent per order.
+    const { error: passError } = await admin.rpc("grant_community_month", { p_order: order.id });
     if (passError) return { ok: false, code: "database_error", message: passError.message };
 
     return { ok: true, alreadyFulfilled, courseSlug: null, redirectTo: "/community/killzone" };
+}
+
+/** Confirms a private tutoring order and starts the member's month. Safe to call more than once. */
+async function completeTutoringOrder(admin: ReturnType<typeof createAdminClient>, order: any): Promise<FulfilResult> {
+    const alreadyFulfilled = order.status === "confirmed";
+
+    if (order.status === "pending") {
+        const { error: updateError } = await admin
+            .from("orders")
+            .update({ status: "confirmed", updated_at: new Date().toISOString() })
+            .eq("id", order.id)
+            .eq("status", "pending");
+        if (updateError) return { ok: false, code: "database_error", message: updateError.message };
+    }
+
+    // The payment is honoured even if the places filled up while the buyer was paying; staff can see it in the logs
+    const { error: grantError } = await admin.rpc("grant_tutoring_period", { p_order: order.id });
+    if (grantError) return { ok: false, code: "database_error", message: grantError.message };
+
+    return { ok: true, alreadyFulfilled, courseSlug: null, redirectTo: "/academy/tutoring" };
 }
 
 /** Sandbox only: checks the amount against the order total, then completes the order */

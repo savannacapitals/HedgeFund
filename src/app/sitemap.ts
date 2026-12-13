@@ -14,6 +14,7 @@ const PAGES = [
     "/investments/risk",
     "/investments/fee-calculator",
     "/tools/position-size",
+    "/academy/tutoring",
     "/investments/investor-relations",
 ];
 
