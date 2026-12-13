@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { enforceSingleSession } from "@/lib/auth/single-session";
 import { classifyProviderError } from "@/lib/auth/oauth-errors";
 
 // Where Google (via Supabase) sends the visitor back after they approve sign-in.
@@ -48,6 +49,7 @@ export async function GET(request: Request) {
             const { error } = await supabase.auth.exchangeCodeForSession(code);
 
             if (!error) {
+                await enforceSingleSession(supabase); // members: sign this account out everywhere else
                 // Behind a proxy / load balancer the real public host arrives in x-forwarded-host
                 const forwardedHost = request.headers.get("x-forwarded-host");
                 const isLocal = process.env.NODE_ENV === "development";
