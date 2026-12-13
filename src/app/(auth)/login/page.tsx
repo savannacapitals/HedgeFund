@@ -23,8 +23,12 @@ export default function LoginPage() {
 
     // The Google callback sends people back here with ?error=... if something went wrong
     useEffect(() => {
-        const message = oauthErrorMessage(new URLSearchParams(window.location.search).get("error"));
+        const params = new URLSearchParams(window.location.search);
+        const message = oauthErrorMessage(params.get("error"));
         if (message) setError(message);
+        if (params.get("reason") === "session_ended") {
+            setNotice("You were signed out because this account was signed in on more devices than allowed. Each account can be used on up to two devices at a time. Sign in again to continue here.");
+        }
 
         // Keep the destination (for example the membership checkout) through Google sign-in
         const n = safeNextPath(new URLSearchParams(window.location.search).get("next"));
@@ -58,6 +62,9 @@ export default function LoginPage() {
                 setLoading(false);
                 return;
             }
+
+            // Members: end this account's sessions on other devices (a shared login then works for one person at a time)
+            await fetch("/api/auth/single-session", { method: "POST" }).catch(() => {});
 
             router.push(safeNextPath(new URLSearchParams(window.location.search).get("next")));
             router.refresh();
