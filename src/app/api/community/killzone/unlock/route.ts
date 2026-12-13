@@ -15,8 +15,10 @@ export async function POST(request: Request) {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
 
-    const { hasAccess } = await getKillzoneAccess(user.id);
-    if (hasAccess) return NextResponse.json({ redirectTo: KILLZONE_PAGE });
+    // Course students and staff grants never pay. A monthly member can renew in the last 7 days of their month.
+    const { hasAccess, reason, expiresAt } = await getKillzoneAccess(user.id);
+    const renewable = reason === "unlock_fee" && !!expiresAt && new Date(expiresAt).getTime() - Date.now() <= 7 * 86_400_000;
+    if (hasAccess && !renewable) return NextResponse.json({ redirectTo: KILLZONE_PAGE });
 
     let promoCode: string | undefined;
     try {

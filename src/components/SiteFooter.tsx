@@ -17,6 +17,7 @@ const columns = [
         title: "Learn",
         links: [
             { href: "/academy", label: "Course catalogue" },
+            { href: "/academy/tutoring", label: "Private tutoring" },
             { href: "/dashboard", label: "Your dashboard" },
             { href: "/tools/position-size", label: "Position size calculator" },
             { href: "/verify", label: "Verify a certificate" },

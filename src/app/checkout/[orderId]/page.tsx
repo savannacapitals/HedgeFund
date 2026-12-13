@@ -305,6 +305,16 @@ export default function CheckoutPage() {
                 true
             );
         }
+        if (order.kind === "tutoring") {
+            return shell(
+                "Payment received",
+                "Your month of private tutoring has started. Book your sessions from the tutoring page.",
+                <Link href={paid || "/academy/tutoring"} className={goldBtn}>
+                    Book sessions
+                </Link>,
+                true
+            );
+        }
         return order.kind === "community"
             ? shell(
                 "Payment received",
@@ -355,7 +365,9 @@ export default function CheckoutPage() {
                 ? "assistance request"
                 : order.kind === "community"
                     ? "Killzone Journal access"
-                    : "course";
+                    : order.kind === "tutoring"
+                        ? "private tutoring month"
+                        : "course";
 
     const productTitle =
         order.kind === "ai_membership"
@@ -363,8 +375,10 @@ export default function CheckoutPage() {
             : order.kind === "ai_assistance"
                 ? "Savanna AI Opportunities · Account assistance"
                 : order.kind === "community"
-                    ? "The Killzone Journal · Community Access"
-                    : order.courses?.title || "Academy Course Access";
+                    ? "The Killzone Journal · One month"
+                    : order.kind === "tutoring"
+                        ? "Private trading tutoring · One month (8 sessions)"
+                        : order.courses?.title || "Academy Course Access";
 
     return (
         <div className="min-h-screen bg-terminal-bg text-terminal-text antialiased flex flex-col" style={{ fontFamily: SF_FONT }}>

@@ -24,7 +24,7 @@ export interface PromotionRecord extends PromotionTerms {
 }
 
 export interface PurchaseTarget {
-    kind: "course" | "community";
+    kind: "course" | "community" | "tutoring";
     courseId?: string | null;
 }
 

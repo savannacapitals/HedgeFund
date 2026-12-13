@@ -94,7 +94,7 @@ export async function GET(request: Request) {
                 customerName: profileById.get(o.user_id)?.full_name || null,
                 course:
                     courseById.get(o.course_id)?.title ||
-                    ({ ai_membership: "AI Opportunities · Membership", ai_assistance: "AI Opportunities · Account assistance", community: "Killzone Journal" } as Record<string, string>)[o.kind] ||
+                    ({ ai_membership: "AI Opportunities · Membership", ai_assistance: "AI Opportunities · Account assistance", community: "Killzone Journal", tutoring: "Private tutoring" } as Record<string, string>)[o.kind] ||
                     null,
                 payment: pay
                     ? { status: pay.status, network: pay.paid_network, token: pay.paid_token, paidAt: pay.paid_at, label: pay.label ?? null }

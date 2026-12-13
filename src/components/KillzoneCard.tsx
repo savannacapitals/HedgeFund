@@ -8,12 +8,17 @@ interface AccessState {
     hasAccess: boolean;
     reason: "paid_course" | "unlock_fee" | "manual" | null;
     price: number;
+    expiresAt?: string | null;
+}
+
+function fmtDate(iso: string) {
+    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
 /**
  * The Killzone Journal (Telegram) card.
  *  - Paid-course students (or anyone who paid the unlock fee): active link.
- *  - Everyone else: still clickable, but it starts the one-time unlock checkout.
+ *  - Everyone else: still clickable, but it starts the monthly checkout ($25 a month, renewed by hand).
  * The Telegram URL itself never reaches the browser; the button opens /api/community/killzone/join.
  */
 export default function KillzoneCard() {
@@ -72,25 +77,42 @@ export default function KillzoneCard() {
         );
     }
 
+    const endsSoon =
+        state.reason === "unlock_fee" && !!state.expiresAt && new Date(state.expiresAt).getTime() - Date.now() <= 7 * 86_400_000;
+    const lapsed = !state.hasAccess && !!state.expiresAt;
+
     return (
         <div className={shell}>
             <div className="min-w-0">
                 <h3 className="text-lg font-semibold tracking-[-0.02em]">The Killzone Journal</h3>
                 <p className="mt-1 max-w-xl text-sm leading-6 text-terminal-muted">
                     {state.hasAccess
-                        ? "Your seat is active. Join the traders analysing the markets together on Telegram."
-                        : `Included free with any paid course. Unlock it with a one-time $${state.price} payment.`}
+                        ? state.reason === "unlock_fee" && state.expiresAt
+                            ? `Your month is active until ${fmtDate(state.expiresAt)}. Join the traders learning together in the online class.`
+                            : "Your seat is active. Join the traders learning together in the online class."
+                        : lapsed
+                            ? `Your month ended on ${fmtDate(state.expiresAt as string)}. Renew for $${state.price} a month to rejoin the online class.`
+                            : `An online class with other traders, $${state.price} a month. Included free with any paid course.`}
                 </p>
                 {error && <p role="alert" className="mt-2 text-sm text-red-400">{error}</p>}
             </div>
 
-            {state.hasAccess ? (
+            {state.hasAccess && endsSoon ? (
+                <div className="flex flex-wrap gap-2">
+                    <a href="/api/community/killzone/join" target="_blank" rel="noopener noreferrer" className={button}>
+                        Join on Telegram →
+                    </a>
+                    <button onClick={unlock} disabled={busy} className={button}>
+                        {busy ? "Opening checkout…" : `Renew for $${state.price}`}
+                    </button>
+                </div>
+            ) : state.hasAccess ? (
                 <a href="/api/community/killzone/join" target="_blank" rel="noopener noreferrer" className={button}>
                     Join on Telegram →
                 </a>
             ) : (
                 <button onClick={unlock} disabled={busy} className={button}>
-                    {busy ? "Opening checkout…" : `Unlock for $${state.price}`}
+                    {busy ? "Opening checkout…" : lapsed ? `Renew for $${state.price}` : `Join for $${state.price} a month`}
                 </button>
             )}
         </div>
