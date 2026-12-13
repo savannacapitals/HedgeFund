@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ContactWidget from "@/components/ContactWidget";
 import { jsonLd, siteOrigin } from "@/lib/seo/site";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <SiteHeader />
                 <main className="flex-1 overflow-x-clip">{children}</main>
                 <SiteFooter />
+                <ContactWidget />
                 <SpeedInsights />
             </body>
         </html>

@@ -25,6 +25,7 @@ test("cross-site writes are blocked, same-site and non-browser requests are not"
 test("every API path has a rule and pages have none", () => {
     assert.equal(ruleForPath("/research"), null);
     assert.equal(ruleForPath("/api/investments/enquiries")?.name, "enquiry");
+    assert.equal(ruleForPath("/api/contact")?.name, "contact");
     assert.equal(ruleForPath("/api/webhooks/pochi")?.name, "webhook");
     assert.equal(ruleForPath("/api/payments/checkout")?.name, "api");
     assert.ok(ruleForPath("/api/admin/users")!.limit > 0);
