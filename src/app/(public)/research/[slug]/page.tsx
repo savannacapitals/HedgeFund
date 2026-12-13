@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleBody from "@/components/research/ArticleBody";
 import ArticleToc from "@/components/research/ArticleToc";
+import ReadingProgress from "@/components/research/ReadingProgress";
 import PrintButton from "@/components/research/PrintButton";
 import PublicationArt from "@/components/research/PublicationArt";
 import { getArticleBySlug, getPublishedArticles } from "@/lib/research/data";
@@ -61,7 +62,8 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
     };
 
     return (
-        <article>
+        <article id="research-article">
+            <ReadingProgress targetId="research-article" />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }} />
             <style>{`
                 @page { size: A4; margin: 16mm; }

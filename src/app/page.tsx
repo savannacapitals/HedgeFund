@@ -142,7 +142,7 @@ export default function Home() {
 
                 <div className={styles.principleGrid}>
                     {principles.map((item) => (
-                        <article className={styles.principle} key={item.title}>
+                        <article className={`${styles.principle} ${styles.reveal}`} key={item.title}>
                             <h3>{item.title}</h3>
                             <p>{item.description}</p>
                             <span className={styles.cardRule} />
@@ -164,16 +164,24 @@ export default function Home() {
                     </p>
                 </div>
 
-                <div className={styles.capabilityList}>
-                    {capabilities.map((item) => (
-                        <article className={styles.capability} key={item.title}>
+                <div className={styles.bento}>
+                    {capabilities.map((item, i) => (
+                        <article className={`${styles.bentoCard} ${styles.reveal} ${i === 0 ? styles.bentoFeature : ""}`} key={item.title}>
                             <h3>{item.title}</h3>
                             <p>{item.description}</p>
-                            <Link href={item.href} className={styles.capabilityLink} aria-label={`${item.link}: ${item.title}`}>
-                                <span aria-hidden="true">→</span>
+                            <Link href={item.href} className={styles.bentoLink}>
+                                {item.link} <span aria-hidden="true">→</span>
                             </Link>
                         </article>
                     ))}
+                    <div className={`${styles.bentoCard} ${styles.bentoCoverage} ${styles.reveal}`}>
+                        <h3>Areas of coverage</h3>
+                        <ul>
+                            {coverage.map((c) => (
+                                <li key={c}>{c}</li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
             </section>
 
