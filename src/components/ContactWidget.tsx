@@ -75,7 +75,7 @@ export default function ContactWidget() {
     return (
         <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
             {open && (
-                <div role="dialog" aria-label="Contact us" className="absolute bottom-14 right-0 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-terminal-border bg-terminal-surface p-5 shadow-xl">
+                <div role="dialog" aria-label="Contact us" className="absolute bottom-14 right-0 w-[min(340px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-terminal-border border-t-2 border-t-terminal-gold bg-terminal-surface p-5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)]">
                     <div className="flex items-start justify-between gap-3">
                         <div>
                             <h2 className="text-base font-semibold tracking-[-0.01em] text-terminal-text">Contact us</h2>
@@ -122,7 +122,7 @@ export default function ContactWidget() {
                 onClick={() => setOpen((o) => !o)}
                 aria-label={open ? "Close contact form" : "Contact us"}
                 aria-expanded={open}
-                className="group flex h-11 items-center rounded-full border border-terminal-border bg-terminal-surface px-3 text-terminal-text shadow-md transition-colors hover:border-terminal-text/40 focus-visible:border-terminal-text/40"
+                className="group flex h-11 items-center rounded-full bg-terminal-gold px-3 text-terminal-bg shadow-[0_6px_18px_-6px_rgba(0,0,0,0.35)] ring-1 ring-black/5 transition hover:brightness-110 focus-visible:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold"
             >
                 {/* Slides out on hover or keyboard focus. The button already has an accessible name, so this is hidden from screen readers. */}
                 <span
