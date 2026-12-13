@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "node_modules/.cache/savanna-tests/security",
+    "rootDir": "src/lib/security",
+    "jsx": "preserve",
+    "plugins": []
+  },
+  "include": ["src/lib/security/__tests__/*.ts"],
+  "exclude": ["node_modules"]
+}

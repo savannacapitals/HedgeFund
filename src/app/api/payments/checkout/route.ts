@@ -44,6 +44,7 @@ export async function POST(request: Request) {
 
         return NextResponse.json({ success: true, payment: paymentResult });
     } catch (error: any) {
-        return NextResponse.json({ error: error.message || "Internal server error" }, { status: 500 });
+        console.error("Checkout failed:", error?.message);
+        return NextResponse.json({ error: "We could not start the payment. Please try again." }, { status: 500 });
     }
 }

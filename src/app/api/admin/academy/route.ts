@@ -153,7 +153,8 @@ export async function GET(request: Request) {
 
         return NextResponse.json({ role, course, enrolments: enrolmentCount ?? 0, modules: tree });
     } catch (err: any) {
-        return NextResponse.json({ error: err.message || "Server error." }, { status: err.status || 500 });
+        if (!err.status) console.error("Admin academy error:", err?.message);
+        return NextResponse.json({ error: err.status ? err.message : "Server error." }, { status: err.status || 500 });
     }
 }
 
@@ -423,6 +424,7 @@ export async function POST(request: Request) {
                 throw new HttpError("Unknown action.");
         }
     } catch (err: any) {
-        return NextResponse.json({ error: err.message || "Server error." }, { status: err.status || 500 });
+        if (!err.status) console.error("Admin academy error:", err?.message);
+        return NextResponse.json({ error: err.status ? err.message : "Server error." }, { status: err.status || 500 });
     }
 }
