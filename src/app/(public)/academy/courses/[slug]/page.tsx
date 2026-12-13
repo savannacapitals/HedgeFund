@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../../../../../lib/supabase/client";
@@ -164,8 +165,19 @@ export default function CourseLandingPage() {
 
     if (loading) {
         return (
-            <div className={`${shell} flex items-center justify-center text-sm text-terminal-muted`} style={{ fontFamily: SF_FONT }}>
-                Loading course…
+            <div className={shell} style={{ fontFamily: SF_FONT }}>
+                <div className="mx-auto max-w-7xl px-6 pb-20 pt-16">
+                    <p role="status" className="sr-only">Loading course</p>
+                    <Skeleton className="h-4 w-40" />
+                    <Skeleton className="mt-6 h-12 w-full max-w-2xl" />
+                    <Skeleton className="mt-4 h-5 w-full max-w-xl" />
+                    <div className="mt-10 grid gap-8 lg:grid-cols-12">
+                        <div className="grid gap-4 lg:col-span-8">
+                            {[0, 1, 2].map((i) => <Skeleton key={i} className="h-28 rounded-2xl" />)}
+                        </div>
+                        <Skeleton className="h-80 rounded-3xl lg:col-span-4" />
+                    </div>
+                </div>
             </div>
         );
     }

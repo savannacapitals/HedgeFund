@@ -25,6 +25,9 @@ function applyTheme(mode: Mode) {
             ? window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
             : mode;
     const root = document.documentElement;
+    // Ease the colour change for a moment (the class is removed again so normal hover effects are unaffected).
+    root.classList.add("theme-switching");
+    window.setTimeout(() => root.classList.remove("theme-switching"), 350);
     root.dataset.theme = resolved;
     root.classList.toggle("dark", resolved === "dark");
     root.style.colorScheme = resolved;
