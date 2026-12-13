@@ -2179,3 +2179,60 @@ a.aio-card:hover, .aio-card.hover:hover { border-color: rgb(var(--sc-green-rgb) 
 /* Accessibility: the forest green is too dark to read as text on the dark theme, so use a lighter green there. */
 :root:not([data-theme="light"]) .text-terminal-emerald,
 :root:not([data-theme="light"]) .hover\:text-terminal-emerald:hover { color: rgb(86 184 140); }
+
+/* ---- Footer: one responsive layout for every screen size (this block takes precedence over earlier footer rules) ---- */
+.site-footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.footer-grid,
+.footer-bottom {
+    width: min(1180px, calc(100% - 2 * clamp(20px, 5vw, 40px)));
+    margin-inline: auto;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 40px clamp(24px, 3vw, 48px);
+    padding: clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 40px);
+    align-items: start;
+}
+.footer-brand { grid-column: auto; min-width: 0; }
+.footer-brand p { max-width: 34ch; margin: 14px 0 0; line-height: 1.65; }
+.footer-col { display: flex; flex-direction: column; min-width: 0; }
+.footer-col h2 { margin: 0 0 10px; }
+.footer-col a { min-height: 36px; overflow-wrap: anywhere; line-height: 1.35; }
+.footer-bottom {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 18px 0 max(20px, env(safe-area-inset-bottom, 0px));
+    line-height: 1.6;
+}
+.footer-bottom span { min-width: 0; overflow-wrap: break-word; }
+.footer-bottom span:last-child { max-width: 62ch; text-align: right; }
+
+/* Tablet: brand row on top, three link columns below */
+@media (max-width: 960px) {
+    .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand p { max-width: 52ch; }
+}
+
+/* Phone: two link columns, stacked legal lines, comfortable touch targets */
+@media (max-width: 640px) {
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    .footer-col a { min-height: 44px; }
+    .footer-bottom { flex-direction: column; gap: 6px; }
+    .footer-brand .brand-mark { height: 84px; }
+    .footer-bottom span:last-child { max-width: none; text-align: left; }
+}
+
+/* Very small phones: one column */
+@media (max-width: 360px) {
+    .footer-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .footer-col a { min-height: 44px; }
+}
