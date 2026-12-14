@@ -2297,3 +2297,12 @@ a.aio-card:hover, .aio-card.hover:hover { border-color: rgb(var(--sc-green-rgb) 
 @media (min-width: 981px) {
     .footer-grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); }
 }
+
+/* Theme switch: a circular reveal from the toggle button. Only active while html has .theme-vt, so page-to-page fades are unchanged. */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+html.theme-vt::view-transition-old(root) { z-index: 1; }
+html.theme-vt::view-transition-new(root) { z-index: 2; }
