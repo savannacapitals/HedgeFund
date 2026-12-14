@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ArticleBody from "@/components/research/ArticleBody";
 import ArticleToc from "@/components/research/ArticleToc";
 import ReadingProgress from "@/components/research/ReadingProgress";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import ShareBar from "@/components/ShareBar";
 import PrintButton from "@/components/research/PrintButton";
 import PublicationArt from "@/components/research/PublicationArt";
@@ -155,6 +156,7 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                         <ArticleBody blocks={blocks} />
 
                         <ShareBar url={`${siteOrigin()}/research/${article.slug}`} title={article.title} className="no-print mt-12" />
+                        <NewsletterSignup className="no-print mt-8" />
 
                         {article.tags.length > 0 && (
                             <div className="mt-14 border-t border-terminal-border pt-8">

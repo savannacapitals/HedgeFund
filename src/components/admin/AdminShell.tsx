@@ -14,6 +14,7 @@ const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
     { section: "orders", label: "Orders & Payments", href: "/admin/orders" },
     { section: "promotions", label: "Promotions", href: "/admin/promotions" },
     { section: "messages", label: "Messages", href: "/admin/messages" },
+    { section: "subscribers", label: "Subscribers", href: "/admin/subscribers" },
     { section: "strategy", label: "Strategy advisor", href: "/admin/strategy" },
     { section: "kpis", label: "My KPIs", href: "/admin/my-kpis" },
 ];

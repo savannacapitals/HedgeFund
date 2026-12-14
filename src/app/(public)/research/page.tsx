@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PublicationArt from "@/components/research/PublicationArt";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import ResearchLibrary from "@/components/research/ResearchLibrary";
 import { getPublishedArticles } from "@/lib/research/data";
 import { CATEGORY_SCOPE, CORE_CATEGORIES, categoryHref, formatDate } from "@/lib/research/format";
@@ -193,6 +194,10 @@ export default async function ResearchLibraryPage({
                     )}
                 </div>
             </section>
+
+            <div className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 lg:px-12">
+                <NewsletterSignup />
+            </div>
 
             {/* ---------------------------------------------------------------- Philosophy */}
             <section id="philosophy" aria-labelledby="philosophy-heading" className="scroll-mt-24 border-t border-terminal-border bg-[var(--sc-section-alt)]">
