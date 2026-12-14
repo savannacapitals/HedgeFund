@@ -4,6 +4,8 @@ import Image from "next/image";
 import PromoBanner from "@/components/promotions/PromoBanner";
 import { preload } from "react-dom";
 import styles from "./homepage.module.css";
+import { getPublishedArticles } from "@/lib/research/data";
+import { formatDate } from "@/lib/research/format";
 
 export const revalidate = 60;
 
@@ -62,9 +64,12 @@ const coverage = [
     "Quantitative perspectives",
 ];
 
-export default function Home() {
+export default async function Home() {
     // The hero photograph is a CSS background, which the browser finds late. Ask for it up front.
     preload("/images/capital-markets-at-dusk.webp", { as: "image", fetchPriority: "high" });
+
+    // Falls back to the areas of coverage when nothing is published or the database cannot be reached.
+    const latest = (await getPublishedArticles()).articles.slice(0, 3);
 
     return (
         <div className={styles.home}>
@@ -181,41 +186,66 @@ export default function Home() {
                             </Link>
                         </article>
                     ))}
-                    <div className={`${styles.bentoCard} ${styles.bentoCoverage} ${styles.reveal}`}>
-                        <h3>Areas of coverage</h3>
-                        <ul>
-                            {coverage.map((c) => (
-                                <li key={c}>{c}</li>
-                            ))}
-                        </ul>
-                    </div>
                 </div>
             </section>
 
-            <section className={styles.researchFeature}>
-                <div className={styles.researchFeatureCopy}>
-                    <h2>
-                        Look beyond
-                        <br />
-                        the headlines.
-                    </h2>
-                    <p>
-                        Explore perspectives on African capital markets, monetary
-                        policy, global macroeconomic developments and the structural
-                        shifts influencing investment decisions.
-                    </p>
-                    <Link href="/research" className={styles.lightButton}>
-                        Visit the research desk <span aria-hidden="true">→</span>
-                    </Link>
+            {latest.length > 0 ? (
+                <section className={styles.latest} aria-labelledby="latest-heading">
+                    <div className={styles.latestHeader}>
+                        <h2 id="latest-heading">Latest research</h2>
+                        <Link href="/research" className={styles.textLink}>
+                            All research
+                        </Link>
+                    </div>
+                    <div className={styles.latestGrid}>
+                        {latest.map((a) => (
+                            <Link href={`/research/${encodeURIComponent(a.slug)}`} className={styles.latestCard} key={a.slug}>
+                                <span className={styles.latestMeta}>
+                                    {a.category} · {formatDate(a.publishedAt)}
+                                </span>
+                                <h3>{a.title}</h3>
+                                {a.summary && <p>{a.summary}</p>}
+                                <span className={styles.latestRead}>{a.readingMinutes} min read</span>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            ) : (
+                <section className={styles.researchFeature}>
+                    <div className={styles.researchFeatureCopy}>
+                        <h2>
+                            Look beyond
+                            <br />
+                            the headlines.
+                        </h2>
+                        <p>
+                            Explore perspectives on African capital markets, monetary
+                            policy, global macroeconomic developments and the structural
+                            shifts influencing investment decisions.
+                        </p>
+                        <Link href="/research" className={styles.lightButton}>
+                            Visit the research desk <span aria-hidden="true">→</span>
+                        </Link>
+                    </div>
+                    <div className={styles.researchFeatureAside}>
+                        <span className={styles.asideKicker}>Areas of coverage</span>
+                        {coverage.map((item) => (
+                            <div className={styles.coverageRow} key={item}>
+                                <strong>{item}</strong>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            <section className={styles.tool} aria-labelledby="tool-heading">
+                <div>
+                    <h2 id="tool-heading">Know your risk before you trade.</h2>
+                    <p>A free position size calculator and trading journal. Educational only, using your own numbers.</p>
                 </div>
-                <div className={styles.researchFeatureAside}>
-                    <span className={styles.asideKicker}>Areas of coverage</span>
-                    {coverage.map((item) => (
-                        <div className={styles.coverageRow} key={item}>
-                            <strong>{item}</strong>
-                        </div>
-                    ))}
-                </div>
+                <Link href="/tools/position-size" className={styles.primaryButton}>
+                    Open the calculator <span aria-hidden="true">→</span>
+                </Link>
             </section>
 
             <section className={styles.academyStrip}>

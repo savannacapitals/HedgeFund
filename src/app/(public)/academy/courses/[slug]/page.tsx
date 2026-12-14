@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ShareBar from "@/components/ShareBar";
 import CourseLanding from "@/components/CourseLanding";
 import { getPublicCourse } from "@/lib/academy/public";
 import { absoluteUrl, breadcrumbLd, jsonLd } from "@/lib/seo/site";
@@ -46,6 +47,9 @@ export default async function CoursePage({ params }: Params) {
                 <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(d) }} />
             ))}
             <CourseLanding />
+            {course && (
+                <ShareBar url={absoluteUrl(`/academy/courses/${slug}`)} title={`${course.title} | Savanna Academy`} className="mx-auto max-w-6xl px-6 pb-16" />
+            )}
         </>
     );
 }

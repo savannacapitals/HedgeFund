@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ShareBar from "@/components/ShareBar";
+import { absoluteUrl } from "@/lib/seo/site";
 import TradingJournal from "@/components/tools/TradingJournal";
 
 export const metadata: Metadata = {
@@ -20,6 +22,7 @@ export default function PositionSizePage() {
                 <div role="note" className="mt-8 max-w-3xl rounded-2xl border border-terminal-border bg-terminal-surface p-5 text-sm leading-7 text-terminal-muted">
                     <strong className="font-semibold text-terminal-text">Education only, not advice.</strong> This works from the numbers you type in. It does not say what to buy or sell, or where a market will go, and it ignores fees, spreads and price gaps. Capital is at risk.
                 </div>
+                <ShareBar url={absoluteUrl("/tools/position-size")} title="Position size calculator and trading journal" className="mt-6" />
             </section>
 
             <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6" aria-label="Trading journal and position size calculator">
