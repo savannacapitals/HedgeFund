@@ -852,3 +852,31 @@
 /* The text link beside the hero button: keep its underline snug under the words */
 .secondaryButton { min-height: 0; padding: 6px 0; }
 .secondaryButton::after { bottom: 0; }
+
+/* ---- Latest research and the free tool ---- */
+.latest, .tool { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); margin: 88px auto; }
+.latestHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.latestHeader h2, .tool h2 { margin: 0; font-weight: 650; letter-spacing: -.03em; line-height: 1.15; }
+.latestHeader h2 { font-size: clamp(32px, 4vw, 46px); }
+.latestGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.latestCard {
+    display: flex; flex-direction: column; gap: 12px; padding: 28px;
+    color: inherit; border: 1px solid var(--line); border-radius: 24px;
+    transition: transform .2s ease, border-color .2s ease;
+}
+.latestCard:hover { transform: translateY(-3px); border-color: var(--gold); }
+.latestCard h3 { margin: 0; font-weight: 600; font-size: 21px; line-height: 1.3; letter-spacing: -.02em; }
+.latestCard p { margin: 0; font-size: 15px; line-height: 1.65; opacity: .72; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.latestMeta { font-size: 13px; font-weight: 600; color: var(--gold); }
+.latestRead { margin-top: auto; font-size: 13px; opacity: .6; }
+.tool {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px;
+    padding: 40px; border: 1px solid var(--line); border-radius: 28px;
+}
+.tool h2 { font-size: clamp(26px, 3vw, 34px); }
+.tool p { margin: 12px 0 0; max-width: 520px; font-size: 15px; line-height: 1.7; opacity: .72; }
+@media (max-width: 680px) {
+    .latest, .tool { margin: 56px auto; }
+    .tool { padding: 32px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .latestCard { transition: none; } .latestCard:hover { transform: none; } }

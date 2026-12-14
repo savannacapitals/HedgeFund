@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ArticleBody from "@/components/research/ArticleBody";
 import ArticleToc from "@/components/research/ArticleToc";
 import ReadingProgress from "@/components/research/ReadingProgress";
+import ShareBar from "@/components/ShareBar";
 import PrintButton from "@/components/research/PrintButton";
 import PublicationArt from "@/components/research/PublicationArt";
 import { getArticleBySlug, getPublishedArticles } from "@/lib/research/data";
@@ -28,7 +29,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             publishedTime: article.publishedAt || undefined,
             section: article.category,
             tags: article.tags,
-            images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Savanna Capitals" }],
         },
     };
 }
@@ -153,6 +153,8 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                         )}
 
                         <ArticleBody blocks={blocks} />
+
+                        <ShareBar url={`${siteOrigin()}/research/${article.slug}`} title={article.title} className="no-print mt-12" />
 
                         {article.tags.length > 0 && (
                             <div className="mt-14 border-t border-terminal-border pt-8">
