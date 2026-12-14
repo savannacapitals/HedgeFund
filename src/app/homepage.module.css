@@ -880,3 +880,5 @@
     .tool { padding: 32px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .latestCard { transition: none; } .latestCard:hover { transform: none; } }
+.signup { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); margin: 88px auto; }
+@media (max-width: 680px) { .signup { margin: 56px auto; } }

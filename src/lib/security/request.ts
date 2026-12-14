@@ -34,6 +34,7 @@ export function ruleForPath(pathname: string): RateRule | null {
     if (!pathname.startsWith("/api/")) return null;
     if (pathname.startsWith("/api/webhooks/")) return { name: "webhook", limit: 120, windowSeconds: 60 };
     if (pathname.startsWith("/api/investments/enquiries")) return { name: "enquiry", limit: 10, windowSeconds: 600 };
+    if (pathname.startsWith("/api/newsletter")) return { name: "newsletter", limit: 8, windowSeconds: 600 };
     if (pathname.startsWith("/api/contact")) return { name: "contact", limit: 8, windowSeconds: 600 };
     if (pathname.startsWith("/api/csp-report")) return { name: "csp", limit: 30, windowSeconds: 60 };
     if (pathname.startsWith("/api/search-index")) return { name: "search", limit: 40, windowSeconds: 60 };

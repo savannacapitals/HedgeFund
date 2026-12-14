@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import PromoBanner from "@/components/promotions/PromoBanner";
 import { preload } from "react-dom";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import styles from "./homepage.module.css";
 import { getPublishedArticles } from "@/lib/research/data";
 import { formatDate } from "@/lib/research/format";
@@ -247,6 +248,10 @@ export default async function Home() {
                     Open the calculator <span aria-hidden="true">→</span>
                 </Link>
             </section>
+
+            <div className={styles.signup}>
+                <NewsletterSignup />
+            </div>
 
             <section className={styles.academyStrip}>
                 <div>
