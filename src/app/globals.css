@@ -2292,3 +2292,8 @@ a.aio-card:hover, .aio-card.hover:hover { border-color: rgb(var(--sc-green-rgb) 
         transition: background-color .28s ease, border-color .28s ease, color .28s ease, fill .28s ease, stroke .28s ease, box-shadow .28s ease !important;
     }
 }
+
+/* Footer: brand plus four link columns (Platform, Learn, Company, Legal) */
+@media (min-width: 981px) {
+    .footer-grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); }
+}

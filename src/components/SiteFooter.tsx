@@ -31,6 +31,16 @@ const columns = [
             { href: "/contact", label: "Contact" },
         ],
     },
+    {
+        title: "Legal",
+        links: [
+            { href: "/legal/terms", label: "Terms of use" },
+            { href: "/legal/privacy", label: "Privacy policy" },
+            { href: "/legal/cookies", label: "Cookies" },
+            { href: "/legal/refunds", label: "Refund policy" },
+            { href: "/legal/disclaimer", label: "Disclaimer" },
+        ],
+    },
 ];
 
 export default function SiteFooter() {

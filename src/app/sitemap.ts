@@ -15,6 +15,11 @@ const PAGES = [
     "/investments/fee-calculator",
     "/tools/position-size",
     "/academy/tutoring",
+    "/legal/terms",
+    "/legal/privacy",
+    "/legal/cookies",
+    "/legal/refunds",
+    "/legal/disclaimer",
     "/investments/investor-relations",
 ];
 

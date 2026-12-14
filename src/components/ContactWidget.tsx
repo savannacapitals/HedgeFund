@@ -110,7 +110,7 @@ export default function ContactWidget() {
                             <button type="submit" disabled={state === "sending"} className="h-10 w-full rounded-full bg-terminal-gold text-sm font-semibold text-terminal-bg transition hover:opacity-90 disabled:opacity-50">
                                 {state === "sending" ? "Sending…" : "Send message"}
                             </button>
-                            <p className="text-[11px] leading-4 text-terminal-muted">Please do not send passwords, card numbers or wallet keys.</p>
+                            <p className="text-[11px] leading-4 text-terminal-muted">Please do not send passwords, card numbers or wallet keys. See our <a href="/legal/privacy" className="underline underline-offset-2 hover:text-terminal-text">Privacy policy</a>.</p>
                         </form>
                     )}
                 </div>

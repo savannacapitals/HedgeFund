@@ -136,6 +136,12 @@ export default function RegisterPage() {
                     </button>
                 </form>
 
+                <p className="mt-4 text-center text-xs leading-5 text-terminal-muted">
+                    By creating an account you agree to our{" "}
+                    <Link href="/legal/terms" className="text-terminal-emerald underline underline-offset-2">Terms of use</Link> and{" "}
+                    <Link href="/legal/privacy" className="text-terminal-emerald underline underline-offset-2">Privacy policy</Link>.
+                </p>
+
                 <div className="mt-6 text-center text-xs text-terminal-muted">
                     Already have an account?{" "}
                     <Link href={wantsCheckout ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="inline-block py-2 -my-2 text-terminal-emerald hover:underline">
