@@ -715,3 +715,140 @@
 }
 :global(:root[data-theme="dark"]) .home .ctaTextLink { border-color: rgba(237, 244, 242, .3); }
 :global(:root[data-theme="dark"]) .home .capabilityLink:hover { background: var(--gold); border-color: var(--gold); color: #11261c; }
+
+/* ================================================================
+   ALIGNMENT PASS
+   One container width and one gutter for every section, centred content, and a steady vertical rhythm.
+   This block sits last on purpose so it settles the earlier experiments above.
+   ================================================================ */
+.home {
+    --wrap: 1190px;
+    --gutter: 40px;
+    --section-y: clamp(72px, 9vw, 120px);
+}
+@media (max-width: 680px) {
+    .home { --gutter: 20px; }
+}
+
+/* ---- Hero: centred, on an even scrim so the text reads wherever the photo is bright ---- */
+.hero::before { content: none; }
+.heroTexture { display: none; }
+.hero {
+    min-height: min(780px, calc(100svh - 70px));
+    text-align: center;
+    background-image:
+        radial-gradient(ellipse 70% 80% at 50% 50%, rgba(4, 17, 12, .58), rgba(4, 17, 12, .30) 100%),
+        linear-gradient(180deg, rgba(4, 17, 12, .46), rgba(4, 17, 12, .34) 50%, rgba(4, 17, 12, .72)),
+        url("/images/capital-markets-at-dusk.webp");
+    background-size: cover;
+    background-position: center 40%;
+}
+.hero::after { content: none; }
+.heroInner {
+    width: min(var(--wrap), calc(100% - 2 * var(--gutter)));
+    min-height: inherit;
+    margin: 0 auto;
+    padding: clamp(84px, 10vw, 128px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.heroCopy {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+}
+.hero h1 {
+    max-width: none;
+    margin: 0 auto;
+    font-size: clamp(38px, 6.4vw, 84px);
+    line-height: 1.04;
+}
+.heroLead {
+    max-width: 620px;
+    margin: clamp(20px, 2.4vw, 28px) auto 0;
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+.heroActions {
+    justify-content: center;
+    gap: 16px 32px;
+    margin-top: clamp(30px, 3.4vw, 42px);
+}
+@media (max-width: 680px) {
+    .hero { min-height: 0; }
+    .heroInner { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); padding: 84px 0 76px; }
+    .heroCopy { max-width: none; }
+    .hero h1 { font-size: clamp(38px, 10.4vw, 54px); }
+}
+
+/* ---- Introduction ---- */
+.introduction { padding-block: var(--section-y); padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2)); }
+
+/* ---- Section headings: centred, heading over a short paragraph ---- */
+.sectionHeading, .capabilitiesHeader { display: block; text-align: center; }
+.sectionHeading > p, .capabilitiesHeader > p { max-width: 560px; margin: clamp(16px, 2vw, 22px) auto 0; }
+
+/* ---- Principles ---- */
+.principles { padding-block: var(--section-y); padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2)); }
+.principleGrid { margin-top: clamp(40px, 5vw, 64px); }
+.principle { min-height: 0; padding: 36px 28px 44px; text-align: center; }
+.principle + .principle { padding-left: 28px; }
+.principle p { margin-inline: auto; }
+.cardRule { left: calc(50% - 16px); }
+@media (max-width: 680px) {
+    .principle, .principle + .principle { padding: 30px 4px 38px; }
+}
+
+/* ---- Capabilities (bento) ---- */
+.capabilities { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); padding: var(--section-y) 0; }
+.bento { margin-top: clamp(36px, 5vw, 56px); }
+@media (max-width: 680px) {
+    .capabilities { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); padding: 72px 0; }
+}
+
+/* ---- Research panel and Academy panel ---- */
+.researchFeature {
+    width: min(var(--wrap), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
+    align-items: center;
+}
+.academyStrip {
+    width: min(var(--wrap), calc(100% - 2 * var(--gutter)));
+    margin: clamp(56px, 7vw, 96px) auto;
+    padding: clamp(48px, 6vw, 72px) clamp(24px, 5vw, 64px);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: clamp(20px, 2.4vw, 28px);
+}
+.academyAction { display: flex; flex-direction: column; align-items: center; }
+.academyAction p { margin: 0 auto 26px; max-width: 520px; }
+@media (max-width: 900px) {
+    .researchFeature { grid-template-columns: minmax(0, 1fr); gap: 36px; text-align: center; }
+    .researchFeatureCopy > p { margin-inline: auto; }
+    .researchFeatureAside { text-align: center; }
+    .coverageRow { justify-content: center; }
+}
+@media (max-width: 680px) {
+    .researchFeature, .academyStrip { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); }
+    .academyStrip { margin: 56px auto; }
+}
+
+/* ---- Closing call to action: centred, with the mark faint behind the text ---- */
+.investorCta { padding-block: var(--section-y); padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2)); text-align: center; }
+.ctaInner { max-width: 640px; margin: 0 auto; }
+.investorCta p { margin: 22px auto 30px; }
+.ctaActions { justify-content: center; gap: 16px 30px; }
+.ctaMark { left: 50%; right: auto; top: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 680px) {
+    .ctaMark { left: 50%; right: auto; top: 50%; font-size: 200px; }
+}
+
+/* ---- Small print ---- */
+.disclaimer { text-align: center; padding-block: 24px; padding-inline: max(var(--gutter), calc((100% - 780px) / 2)); }
+.ctaMark span { color: var(--mark); }
+
+/* The text link beside the hero button: keep its underline snug under the words */
+.secondaryButton { min-height: 0; padding: 6px 0; }
+.secondaryButton::after { bottom: 0; }
