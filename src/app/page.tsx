@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import PromoBanner from "@/components/promotions/PromoBanner";
@@ -5,6 +6,12 @@ import { preload } from "react-dom";
 import styles from "./homepage.module.css";
 
 export const revalidate = 60;
+
+// Each page sets its own address, so none inherits the home page's by mistake.
+export const metadata: Metadata = {
+    alternates: { canonical: "/" },
+    openGraph: { url: "/", type: "website", siteName: "Savanna Capitals", title: "Savanna Capitals | Financial intelligence, research and trading education" },
+};
 
 const principles = [
     {

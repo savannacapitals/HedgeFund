@@ -6,7 +6,8 @@ import SectionHeader from "@/components/investments/SectionHeader";
 import { PHILOSOPHY, PROCESS_STEPS } from "@/lib/investments/content";
 
 export const metadata: Metadata = {
-    title: "Our approach | Savanna Capitals Investments",
+    alternates: { canonical: "/investments/approach" },
+    title: "Our approach",
     description: "The proposed investment philosophy and process behind the Savanna Strategic Opportunities Fund. Proposed; not an offer.",
 };
 

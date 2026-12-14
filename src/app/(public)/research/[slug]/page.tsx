@@ -18,7 +18,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {
         title: article.title,
         description: article.summary || undefined,
+        alternates: { canonical: `/research/${slug}` },
+        authors: [{ name: article.author }],
         openGraph: {
+            url: `/research/${slug}`,
             title: article.title,
             description: article.summary || undefined,
             type: "article",

@@ -5,7 +5,8 @@ import StrategyCard from "@/components/investments/StrategyCard";
 import { STRATEGIES, STRATEGY_NOTE_TEXT } from "@/lib/investments/content";
 
 export const metadata: Metadata = {
-    title: "Strategies | Savanna Capitals Investments",
+    alternates: { canonical: "/investments/strategies" },
+    title: "Strategies",
     description: "The six proposed strategy areas of the Savanna Strategic Opportunities Fund. All strategies are proposed and none has been approved.",
 };
 

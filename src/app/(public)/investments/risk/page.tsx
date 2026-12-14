@@ -5,7 +5,8 @@ import SectionHeader from "@/components/investments/SectionHeader";
 import { GOVERNANCE, PRINCIPAL_RISKS, RISK_FRAMEWORK } from "@/lib/investments/content";
 
 export const metadata: Metadata = {
-    title: "Risk | Savanna Capitals Investments",
+    alternates: { canonical: "/investments/risk" },
+    title: "Risk",
     description: "Principal risks of the proposed Savanna Strategic Opportunities Fund and the risk and governance framework being designed around it.",
 };
 

@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Member area: kept out of search results.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const TABS = [["Overview", "/investor"], ["Holdings", "/investor/holdings"], ["Performance", "/investor/performance"], ["Transactions", "/investor/transactions"], ["Statements", "/investor/statements"], ["Documents", "/investor/documents"], ["Verification", "/investor/verification"]];
 
