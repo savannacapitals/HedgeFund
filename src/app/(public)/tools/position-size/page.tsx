@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PositionSizeCalculator from "@/components/tools/PositionSizeCalculator";
+import TradingJournal from "@/components/tools/TradingJournal";
 
 export const metadata: Metadata = {
-    title: "Position size calculator | Savanna Capitals",
-    description: "Work out how many units to trade so a stop-out costs only the share of your account you chose. An educational tool using your own numbers.",
+    title: "Trading journal and position size calculator | Savanna Capitals",
+    description: "Size a trade by the loss you accept, then log it with your reasoning and charts. An educational tool using your own numbers.",
 };
 
 const SF = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif';
@@ -14,15 +14,15 @@ export default function PositionSizePage() {
         <div className="antialiased" style={{ fontFamily: SF }}>
             <section className="mx-auto max-w-7xl px-6 pb-10 pt-16 lg:pt-24">
                 <p className="mb-5 text-sm font-medium text-terminal-emerald">Tools</p>
-                <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-terminal-text sm:text-5xl">Size a position by the loss you can accept.</h1>
-                <p className="mt-5 max-w-2xl text-base leading-8 text-terminal-muted">Decide how much of your account you are willing to lose on one idea, set where you would be proven wrong, and the size follows. It is the habit behind the risk lessons in the Academy.</p>
+                <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-terminal-text sm:text-5xl">Trading journal and position size calculator.</h1>
+                <p className="mt-5 max-w-2xl text-base leading-8 text-terminal-muted">Size a trade by the loss you can accept, then log it with your reasoning and chart links, and review your results by week or month. It is the habit behind the risk lessons in the Academy.</p>
                 <div role="note" className="mt-8 max-w-3xl rounded-2xl border border-terminal-border bg-terminal-surface p-5 text-sm leading-7 text-terminal-muted">
                     <strong className="font-semibold text-terminal-text">Education only, not advice.</strong> This works from the numbers you type in. It does not say what to buy or sell, or where a market will go, and it ignores fees, spreads and price gaps. Capital is at risk.
                 </div>
             </section>
 
-            <section className="mx-auto max-w-7xl px-6 pb-16" aria-label="Position size calculator">
-                <PositionSizeCalculator />
+            <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6" aria-label="Trading journal and position size calculator">
+                <TradingJournal />
             </section>
 
             <section className="border-t border-terminal-border bg-terminal-surface/40">

@@ -15,7 +15,7 @@ export const SEARCH_PAGES: SearchPage[] = [
     { title: "Risk", href: "/investments/risk", hint: "Investments" },
     { title: "Fee calculator", href: "/investments/fee-calculator", hint: "See what fees do to growth" },
     { title: "Investor relations", href: "/investments/investor-relations", hint: "Investor enquiries" },
-    { title: "Position size calculator", href: "/tools/position-size", hint: "Size a trade by the loss you accept" },
+    { title: "Trading journal and position size calculator", href: "/tools/position-size", hint: "Size a trade, then log it" },
     { title: "Private trading tutoring", href: "/academy/tutoring", hint: "One-to-one sessions, 8 a month" },
     { title: "Terms of use", href: "/legal/terms", hint: "The rules for using Savanna Capitals" },
     { title: "Privacy policy", href: "/legal/privacy", hint: "How we handle your information" },
