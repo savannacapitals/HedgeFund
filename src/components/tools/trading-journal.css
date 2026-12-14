@@ -1,15 +1,16 @@
-/* Trading journal and position size calculator. Styles are scoped to .bj so they cannot touch the rest of the site. */
-.bj{--bg:#eef1f4;--card:#fff;--ink:#14202b;--mute:#5d6b78;--line:#d9e0e6;--win:#1f8a5b;--loss:#c2443a;--be:#8a97a3;--accent:#2f5d8a;--accent-ink:#fff;box-sizing:border-box;background:var(--bg);color:var(--ink);font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",var(--font-inter),"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bj{--bg:#0f161d;--card:#18222c;--ink:#e6edf3;--mute:#93a1ad;--line:#2a3743;--win:#3fbf85;--loss:#ee6a5e;--be:#6f7d89;--accent:#6aa3d8;--accent-ink:#0f161d}}
-:root[data-theme="dark"] .bj{--bg:#0f161d;--card:#18222c;--ink:#e6edf3;--mute:#93a1ad;--line:#2a3743;--win:#3fbf85;--loss:#ee6a5e;--be:#6f7d89;--accent:#6aa3d8;--accent-ink:#0f161d}
+/* Trading journal and position size calculator. Styles are scoped to .bj so they cannot touch the rest of the site.
+   Colours come from the site's own theme tokens, so it follows light and dark with everything else. */
+.bj{--bg:rgb(var(--t-bg));--card:rgb(var(--t-surface));--ink:rgb(var(--t-text));--mute:rgb(var(--t-muted));--line:rgb(var(--t-border));--win:#1f7a52;--loss:#b4372e;--be:rgb(var(--t-muted));--accent:rgb(var(--t-gold));--accent-ink:rgb(var(--t-bg));box-sizing:border-box;background:transparent;color:var(--ink);font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",var(--font-inter),"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .bj{--win:#3fbf85;--loss:#ee6a5e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bj{--win:#3fbf85;--loss:#ee6a5e}}
 .bj *,.bj *:before,.bj *:after{box-sizing:inherit}
-.bj .bj-main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
-.bj h1{font-size:24px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+.bj .bj-main{max-width:none;margin:0;padding:0}
+.bj .bj-title{font-size:24px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
 .bj h2{font-size:16px;font-weight:600;margin:0 0 12px}
 .bj .sub{color:var(--mute);margin:0 0 20px;font-size:13px}
-.bj .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.bj .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
 .bj .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
-.bj .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.bj .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 .bj .stat b{display:block;font-size:26px;font-weight:600;line-height:1.2}
 .bj .stat span{color:var(--mute);font-size:13px}
 .bj .charts{display:grid;gap:16px;grid-template-columns:1fr}
@@ -20,10 +21,10 @@
 .bj .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bj .full{grid-column:1/-1}
 .bj label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-.bj input,.bj select,.bj textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.bj input,.bj select,.bj textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
 .bj textarea{min-height:76px;resize:vertical}
 .bj input:focus-visible,.bj select:focus-visible,.bj textarea:focus-visible,.bj button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.bj button{font:inherit;font-weight:500;border:0;border-radius:8px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.bj button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .bj button.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);padding:5px 10px;font-size:13px}
 .bj button.ghost.arm{color:var(--loss);border-color:var(--loss)}
 .bj .msg{font-size:13px;color:var(--mute);margin-left:10px}
@@ -44,17 +45,17 @@
 .bj .links a{color:var(--accent);text-decoration:none;font-weight:500}
 .bj .links a:hover{text-decoration:underline}
 .bj .res{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
-.bj .res div{background:var(--bg);border-radius:8px;padding:10px 12px}
+.bj .res div{background:var(--bg);border-radius:12px;padding:10px 12px}
 .bj .res b{display:block;font-size:17px;font-weight:600}
 .bj .res span{color:var(--mute);font-size:12px}
 .bj .res .big b{font-size:26px}
-.bj .warn{border:1px solid var(--loss);color:var(--loss);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+.bj .warn{border:1px solid var(--loss);color:var(--loss);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px}
 .bj .note{color:var(--mute);font-size:13px;margin:8px 0}
 .bj summary{cursor:pointer;color:var(--accent);font-weight:500}
 @media (min-width:720px){.bj .res{grid-template-columns:repeat(4,1fr)}}
 .bj .seg{display:flex;gap:6px}
 .bj .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.bj .ghead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:8px;padding:8px 12px;margin:16px 0 4px}
+.bj .ghead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:8px 12px;margin:16px 0 4px}
 .bj .ghead:first-child{margin-top:0}
 .bj .ghead b{font-weight:600}
 .bj .ghead span{color:var(--mute);font-size:13px}
