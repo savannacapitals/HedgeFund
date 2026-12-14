@@ -10,9 +10,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-    const doc = getLegalDoc((await params).slug);
+    const slug = (await params).slug;
+    const doc = getLegalDoc(slug);
     if (!doc) return {};
-    return { title: `${doc.title} | Savanna Capitals`, description: doc.summary };
+    return { title: doc.title, description: doc.summary, alternates: { canonical: `/legal/${slug}` } };
 }
 
 const SF_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif';

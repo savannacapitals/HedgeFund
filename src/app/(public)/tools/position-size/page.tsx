@@ -3,7 +3,8 @@ import Link from "next/link";
 import TradingJournal from "@/components/tools/TradingJournal";
 
 export const metadata: Metadata = {
-    title: "Trading journal and position size calculator | Savanna Capitals",
+    alternates: { canonical: "/tools/position-size" },
+    title: "Trading journal and position size calculator",
     description: "Size a trade by the loss you accept, then log it with your reasoning and charts. An educational tool using your own numbers.",
 };
 

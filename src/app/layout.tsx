@@ -19,13 +19,46 @@ function siteUrl(): URL {
     }
 }
 
+const SITE_NAME = "Savanna Capitals";
+const SITE_DESCRIPTION =
+    "Independent financial intelligence, African and global market research, professional trading education and a proposed multi-asset fund, from Nairobi, Dubai and New York.";
+
 export const metadata: Metadata = {
     metadataBase: siteUrl(),
-    title: "Savanna Capitals | Financial Intelligence & Research",
-    description:
-        "Independent financial intelligence, African and global market research, professional education, and researched AI work platforms.",
-    openGraph: { siteName: "Savanna Capitals", type: "website" },
+    title: { default: "Savanna Capitals | Financial intelligence, research and trading education", template: "%s | Savanna Capitals" },
+    description: SITE_DESCRIPTION,
+    applicationName: SITE_NAME,
+    authors: [{ name: SITE_NAME }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
+    category: "finance",
+    keywords: [
+        "African markets research",
+        "financial research Kenya",
+        "trading education",
+        "trading course",
+        "investment analysis",
+        "Savanna Capitals",
+        "Savanna Academy",
+        "Nairobi",
+    ],
+    openGraph: {
+        siteName: SITE_NAME,
+        type: "website",
+        locale: "en_US",
+    },
     twitter: { card: "summary_large_image" },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
+    formatDetection: { telephone: false, email: false, address: false },
+    // Set these in hosting to prove you own the site to Google Search Console and Bing Webmaster Tools.
+    verification: {
+        google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+        other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+    },
 };
 
 // Tells the browser both themes are supported, so built-in controls, scrollbars and the
@@ -42,15 +75,44 @@ export const viewport: Viewport = {
 // the device setting. Keep the storage key in sync with ThemeToggle.tsx.
 const themeScript = `(function(){try{var m=localStorage.getItem("sc-theme");var t=(m==="light"||m==="dark")?m:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var d=document.documentElement;d.dataset.theme=t;d.classList.toggle("dark",t==="dark");d.style.colorScheme=t;}catch(e){}})();`;
 
-const organizationJsonLd = () => ({
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Savanna Capitals",
-    url: siteOrigin(),
-    logo: `${siteOrigin()}/brand/savanna-logo.png`,
-    description:
-        "Independent financial intelligence, African and global market research, and professional education.",
-});
+// Optional: set NEXT_PUBLIC_SOCIAL_URLS (comma separated) to the official profile addresses, and NEXT_PUBLIC_CONTACT_EMAIL.
+function organizationJsonLd() {
+    const origin = siteOrigin();
+    const sameAs = (process.env.NEXT_PUBLIC_SOCIAL_URLS || "")
+        .split(",")
+        .map((u) => u.trim())
+        .filter((u) => /^https:\/\//.test(u));
+    const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+    return {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": `${origin}/#organization`,
+        name: SITE_NAME,
+        url: origin,
+        logo: { "@type": "ImageObject", url: `${origin}/brand/savanna-logo.png` },
+        description: SITE_DESCRIPTION,
+        founder: { "@type": "Person", name: "Brian Angwenyi", jobTitle: "Founder and Chief Investment Officer" },
+        areaServed: ["Kenya", "Africa", "Worldwide"],
+        location: ["Nairobi, Kenya", "Dubai, United Arab Emirates", "New York, United States"].map((name) => ({ "@type": "Place", name })),
+        department: { "@type": "EducationalOrganization", name: "Savanna Academy", url: `${origin}/academy` },
+        contactPoint: email ? [{ "@type": "ContactPoint", contactType: "customer support", email, url: `${origin}/contact` }] : undefined,
+        sameAs: sameAs.length ? sameAs : undefined,
+    };
+}
+
+function websiteJsonLd() {
+    const origin = siteOrigin();
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        url: origin,
+        name: SITE_NAME,
+        description: SITE_DESCRIPTION,
+        inLanguage: "en",
+        publisher: { "@id": `${origin}/#organization` },
+    };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
@@ -58,6 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd()) }} />
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd()) }} />
             </head>
             <body className="min-h-dvh flex flex-col">
                 <SiteHeader />

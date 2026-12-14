@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Contact | Savanna Capitals",
+    alternates: { canonical: "/contact" },
+    title: "Contact Savanna Capitals",
     description: "Reach Savanna Capitals for research, Academy and institutional questions.",
 };
 

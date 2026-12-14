@@ -10,7 +10,8 @@ import KillzoneCard from "@/components/KillzoneCard";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-    title: "Private trading tutoring | Savanna Capitals Academy",
+    alternates: { canonical: "/academy/tutoring" },
+    title: "Private trading tutoring",
     description: `One-to-one trading tutoring: ${TUTORING_SESSIONS_PER_MONTH} sessions a month, booked on Google Calendar. A small number of places each month.`,
 };
 

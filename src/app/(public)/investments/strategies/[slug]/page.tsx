@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const s = getStrategy(slug);
     if (!s) return { title: "Strategy not found" };
-    return { title: `${s.name} (proposed) | Savanna Capitals Investments`, description: `${s.summary} Proposed strategy; not approved.` };
+    return { title: `${s.name} (proposed)`, description: `${s.summary} Proposed strategy; not approved.`, alternates: { canonical: `/investments/strategies/${slug}` } };
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {

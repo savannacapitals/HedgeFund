@@ -8,7 +8,8 @@ import { unlockPrice } from "@/lib/community/access";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-    title: "Pricing | Savanna Capitals",
+    alternates: { canonical: "/pricing" },
+    title: "Pricing",
     description: "What is free on Savanna Capitals, what you pay for, and how checkout works.",
 };
 

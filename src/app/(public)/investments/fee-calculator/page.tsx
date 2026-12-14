@@ -5,7 +5,8 @@ import { ShortDisclosure } from "@/components/investments/Disclosures";
 import SectionHeader from "@/components/investments/SectionHeader";
 
 export const metadata: Metadata = {
-    title: "Fee calculator | Savanna Capitals Investments",
+    alternates: { canonical: "/investments/fee-calculator" },
+    title: "Investment fee calculator",
     description: "See how management and performance fees change what an investment grows to, using your own assumptions. An illustration only; Savanna's fees are not set.",
 };
 

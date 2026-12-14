@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedArticles } from "@/lib/research/data";
+import { getPublicCourses } from "@/lib/academy/public";
+import { STRATEGIES } from "@/lib/investments/content";
 import { siteOrigin } from "@/lib/seo/site";
 
 const PAGES = [
@@ -25,12 +27,20 @@ const PAGES = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const origin = siteOrigin();
-    const { articles } = await getPublishedArticles();
+    const [{ articles }, courses] = await Promise.all([getPublishedArticles(), getPublicCourses()]);
     return [
-        ...PAGES.map((path) => ({ url: `${origin}${path === "/" ? "" : path}` })),
+        ...PAGES.map((path) => ({
+            url: `${origin}${path === "/" ? "" : path}`,
+            changeFrequency: path === "/" || path === "/research" ? ("daily" as const) : path.startsWith("/legal") ? ("yearly" as const) : ("monthly" as const),
+            priority: path === "/" ? 1 : ["/research", "/academy", "/investments"].includes(path) ? 0.9 : path.startsWith("/legal") ? 0.3 : 0.7,
+        })),
+        ...courses.map((c) => ({ url: `${origin}/academy/courses/${c.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+        ...STRATEGIES.map((st) => ({ url: `${origin}/investments/strategies/${st.slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
         ...articles.map((a) => ({
             url: `${origin}/research/${a.slug}`,
             lastModified: a.publishedAt ? new Date(a.publishedAt) : undefined,
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
         })),
     ];
 }

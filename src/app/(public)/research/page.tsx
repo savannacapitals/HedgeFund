@@ -8,7 +8,8 @@ import { CATEGORY_SCOPE, CORE_CATEGORIES, categoryHref, formatDate } from "@/lib
 // Published articles must show up the moment an editor publishes them
 
 export const metadata: Metadata = {
-    title: "Research",
+    alternates: { canonical: "/research" },
+    title: "Research on African and global markets",
     description:
         "Independent analysis of African and global markets: macroeconomics, fixed income, equities, policy and digital assets.",
 };

@@ -5,7 +5,8 @@ import SectionHeader from "@/components/investments/SectionHeader";
 import { ENQUIRY_NEXT_STEPS, ENQUIRY_NOT_REQUESTED } from "@/lib/investments/content";
 
 export const metadata: Metadata = {
-    title: "Investor relations | Savanna Capitals Investments",
+    alternates: { canonical: "/investments/investor-relations" },
+    title: "Investor relations",
     description: "Register a private enquiry about the proposed Savanna Strategic Opportunities Fund. Enquiries only: no investments or deposits are accepted.",
 };
 

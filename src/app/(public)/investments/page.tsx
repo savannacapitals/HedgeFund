@@ -14,7 +14,8 @@ import { getPublishedArticles } from "@/lib/research/data";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-    title: "Investments | Savanna Capitals",
+    alternates: { canonical: "/investments" },
+    title: "Proposed fund: Savanna Strategic Opportunities Fund",
     description:
         "Savanna Capitals' proposed Savanna Strategic Opportunities Fund: an actively managed, multi-asset, closed-ended pooled vehicle targeting selected African and global opportunities. Proposed; not an offer.",
 };
