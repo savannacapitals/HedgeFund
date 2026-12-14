@@ -508,6 +508,11 @@ export default function CheckoutPage() {
                             </div>
                         </div>
 
+                        <p className="text-xs leading-5 text-terminal-muted">
+                            By paying you agree to our <Link href="/legal/terms" className="text-terminal-emerald underline underline-offset-2">Terms of use</Link> and{" "}
+                            <Link href="/legal/refunds" className="text-terminal-emerald underline underline-offset-2">Refund policy</Link>.
+                        </p>
+
                         {/* Payment panel */}
                         <div className="rounded-2xl border border-terminal-border bg-terminal-surface overflow-hidden shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset]">
                             <div className="px-5 py-4 border-b border-terminal-border/70 flex items-center justify-between gap-3">
