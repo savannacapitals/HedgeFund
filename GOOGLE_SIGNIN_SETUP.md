@@ -5,16 +5,16 @@
 2. APIs & Services > Credentials > Create credentials > OAuth client ID > Web application.
 3. Authorized redirect URI (exactly one, from Supabase):
    https://<YOUR-SUPABASE-PROJECT-REF>.supabase.co/auth/v1/callback
-   (Authorized JavaScript origins: your site URL, and http://localhost:3000 for local testing.)
+   (Authorized JavaScript origins: https://savannacapitals.co.ke, https://www.savannacapitals.co.ke if you use www, and http://localhost:3000 for local testing.)
 4. Copy the Client ID and Client Secret.
 
 ## 2. Supabase dashboard (the project your website uses, not the Academy terminal one)
 1. Authentication > Providers > Google: enable, paste Client ID and Secret, save.
 2. Authentication > URL Configuration:
-   - Site URL: your live domain (e.g. https://yourdomain.com)
+   - Site URL: https://savannacapitals.co.ke
    - Redirect URLs: add one entry for EVERY address you open the site on, exactly as typed:
-       https://yourdomain.com/auth/callback
-       https://www.yourdomain.com/auth/callback     (only if you use www)
+       https://savannacapitals.co.ke/auth/callback
+       https://www.savannacapitals.co.ke/auth/callback     (only if you use www)
        http://localhost:3000/auth/callback
      A plain /auth/callback entry matches the plain /auth/callback address the button sends. A
      rejected address makes Supabase fall back to the Site URL and the sign-in never finishes.

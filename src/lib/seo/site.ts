@@ -1,6 +1,6 @@
 /** The public web address of the site. Set NEXT_PUBLIC_SITE_URL in hosting to the live domain. */
 export function siteOrigin(): string {
-    const fallback = "https://hedge-fund-ruby.vercel.app";
+    const fallback = "https://savannacapitals.co.ke";
     try {
         return new URL(process.env.NEXT_PUBLIC_SITE_URL || fallback).origin;
     } catch {
