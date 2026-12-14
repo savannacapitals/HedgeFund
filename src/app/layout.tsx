@@ -13,9 +13,9 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 // Needed so the social-preview image gets a full web address. Set NEXT_PUBLIC_SITE_URL to your live domain in hosting.
 function siteUrl(): URL {
     try {
-        return new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://hedge-fund-ruby.vercel.app/");
+        return new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://savannacapitals.co.ke/");
     } catch {
-        return new URL("https://hedge-fund-ruby.vercel.app/");
+        return new URL("https://savannacapitals.co.ke/");
     }
 }
 
