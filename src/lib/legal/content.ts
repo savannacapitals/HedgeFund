@@ -125,7 +125,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
             {
                 heading: "Who we are",
                 paragraphs: [
-                    "Savanna Capitals runs this website and Savanna Academy, and is responsible for the personal information described here. We have offices in Nairobi, Dubai and New York. You can contact us about privacy at {contact}.",
+                    "Savanna Capitals runs this website and Savanna Academy, and is responsible for the personal information described here. Our office is in Nairobi, Kenya. You can contact us about privacy at {contact}.",
                 ],
             },
             {
