@@ -216,7 +216,7 @@ export default async function Home() {
             </section>
 
             <section className={styles.about} aria-labelledby="about-heading">
-                <h2 id="about-heading">Offices in Nairobi, Dubai and New York.</h2>
+                <h2 id="about-heading">Based in Nairobi, Kenya.</h2>
                 <p>Founded by {founder.name}, {founder.role}.</p>
                 <Link href="/investments/approach" className={styles.textLink}>Meet the team and our approach</Link>
             </section>

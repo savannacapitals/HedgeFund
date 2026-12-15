@@ -21,7 +21,7 @@ function siteUrl(): URL {
 
 const SITE_NAME = "Savanna Capitals";
 const SITE_DESCRIPTION =
-    "Independent financial intelligence, African and global market research, professional trading education and a proposed multi-asset fund, from Nairobi, Dubai and New York.";
+    "Independent financial intelligence, African and global market research, professional trading education and a proposed multi-asset fund, from Nairobi, Kenya.";
 
 export const metadata: Metadata = {
     metadataBase: siteUrl(),
@@ -93,7 +93,7 @@ function organizationJsonLd() {
         description: SITE_DESCRIPTION,
         founder: { "@type": "Person", name: "Brian Angwenyi", jobTitle: "Founder and Chief Investment Officer" },
         areaServed: ["Kenya", "Africa", "Worldwide"],
-        location: ["Nairobi, Kenya", "Dubai, United Arab Emirates", "New York, United States"].map((name) => ({ "@type": "Place", name })),
+        location: ["Nairobi, Kenya"].map((name) => ({ "@type": "Place", name })),
         department: { "@type": "EducationalOrganization", name: "Savanna Academy", url: `${origin}/academy` },
         contactPoint: email ? [{ "@type": "ContactPoint", contactType: "customer support", email, url: `${origin}/contact` }] : undefined,
         sameAs: sameAs.length ? sameAs : undefined,
