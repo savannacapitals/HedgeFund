@@ -9,6 +9,7 @@ import MessageBell from "@/components/admin/MessageBell";
 const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
     { section: "overview", label: "Overview", href: "/admin/dashboard" },
     { section: "content", label: "Research & Content", href: "/admin/content" },
+    { section: "markets", label: "Markets", href: "/admin/markets" },
     { section: "academy", label: "Academy", href: "/admin/academy" },
     { section: "users", label: "Users & Roles", href: "/admin/users" },
     { section: "orders", label: "Orders & Payments", href: "/admin/orders" },

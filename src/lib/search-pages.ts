@@ -7,6 +7,7 @@ export interface SearchPage {
 /** Public pages offered by the site search. */
 export const SEARCH_PAGES: SearchPage[] = [
     { title: "Home", href: "/", hint: "Savanna Capitals" },
+    { title: "Kenya rates and markets", href: "/markets", hint: "Rates desk and chart of the week" },
     { title: "Research library", href: "/research", hint: "Market research and analysis" },
     { title: "Savanna Academy", href: "/academy", hint: "Courses and certificates" },
     { title: "Investments (proposed)", href: "/investments", hint: "Proposed fund information" },

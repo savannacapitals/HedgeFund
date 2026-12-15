@@ -7,6 +7,7 @@ import { siteOrigin } from "@/lib/seo/site";
 const PAGES = [
     "/",
     "/research",
+    "/markets",
     "/academy",
     "/pricing",
     "/contact",
