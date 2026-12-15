@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { enforceSingleSession } from "@/lib/auth/single-session";
 import { classifyProviderError } from "@/lib/auth/oauth-errors";
+import { addSubscriber } from "@/lib/newsletter";
 
 // Where Google (via Supabase) sends the visitor back after they approve sign-in.
 // Swaps the one-time ?code for a real login session, then forwards them on.
@@ -56,6 +57,17 @@ export async function GET(request: Request) {
                 const base = isLocal ? origin : forwardedHost ? `https://${forwardedHost}` : origin;
                 const res = NextResponse.redirect(`${base}${next}`);
                 res.cookies.set("sc-next", "", { path: "/", maxAge: 0 });
+                // Register page: "Send me research by email" was left ticked before choosing Google
+                if (/(?:^|;\s*)sc-news=1/.test(request.headers.get("cookie") ?? "")) {
+                    try {
+                        const { data } = await supabase.auth.getUser();
+                        const mail = data.user?.email?.trim().toLowerCase();
+                        if (mail) await addSubscriber(mail, "/register", request.headers);
+                    } catch (e: any) {
+                        console.error("Could not add Google sign-up to the research list:", e?.message || e); // never blocks sign-in
+                    }
+                }
+                res.cookies.set("sc-news", "", { path: "/", maxAge: 0 });
                 return res;
             }
             // Usually "PKCE code verifier not found": sign-in started on one address (www / no www,
