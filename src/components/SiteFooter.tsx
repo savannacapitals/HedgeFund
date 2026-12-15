@@ -21,6 +21,7 @@ const columns = [
             { href: "/academy/tutoring", label: "Private tutoring" },
             { href: "/dashboard", label: "Your dashboard" },
             { href: "/tools/position-size", label: "Journal and position size calculator" },
+            { href: "/tools/real-return", label: "Real return calculator" },
             { href: "/verify", label: "Verify a certificate" },
             { href: "/community/killzone", label: "Killzone Journal" },
         ],

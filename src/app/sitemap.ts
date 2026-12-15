@@ -17,6 +17,7 @@ const PAGES = [
     "/investments/risk",
     "/investments/fee-calculator",
     "/tools/position-size",
+    "/tools/real-return",
     "/academy/tutoring",
     "/legal/terms",
     "/legal/privacy",
