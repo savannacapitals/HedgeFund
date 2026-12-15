@@ -882,3 +882,40 @@
 @media (prefers-reduced-motion: reduce) { .latestCard { transition: none; } .latestCard:hover { transform: none; } }
 .signup { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); margin: 88px auto; }
 @media (max-width: 680px) { .signup { margin: 56px auto; } }
+
+/* ---- Landing refresh: brand background (no photograph until a Nairobi one is supplied), live strip, about line ---- */
+.home .hero { min-height: min(640px, calc(100svh - 150px)); background-image:
+    radial-gradient(ellipse 55% 70% at 80% 15%, rgba(216, 184, 118, .16), transparent 70%),
+    radial-gradient(ellipse 70% 80% at 10% 100%, rgba(29, 54, 40, .9), transparent 70%),
+    linear-gradient(180deg, #0b1d16, #071710) !important; }
+.home .hero::before, .home .hero::after, .home .heroTexture { background-image: none !important; content: none; }
+.live { width: min(var(--wrap, 1190px), calc(100% - 2 * var(--gutter, 40px))); margin: -44px auto 0; position: relative; z-index: 3;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 18px 50px rgba(17, 38, 28, .14); overflow: hidden; }
+.live:has(> :only-child) { grid-template-columns: 1fr; }
+.liveRates, .liveResearch { padding: 28px 32px; }
+.liveRates { display: flex; flex-direction: column; gap: 14px; }
+.liveRates h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--link); }
+.liveRates ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; }
+.liveRates li { display: flex; flex-direction: column; gap: 4px; }
+.liveLabel { font-size: 13px; color: var(--muted); }
+.liveRates strong { font-size: 30px; font-weight: 650; letter-spacing: -.03em; color: var(--ink); }
+.liveDate { font-size: 12px; color: var(--muted); }
+.liveResearch { display: flex; flex-direction: column; gap: 10px; color: inherit; border-left: 1px solid var(--line); transition: background .2s ease; }
+.liveResearch:only-child { border-left: 0; }
+.liveResearch:hover { background: var(--paper-deep); }
+.liveResearch strong { font-size: 20px; line-height: 1.3; letter-spacing: -.02em; font-weight: 600; }
+.toolActions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.about { width: min(var(--wrap, 1190px), calc(100% - 2 * var(--gutter, 40px))); margin: 88px auto; text-align: center; }
+.about h2 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 650; letter-spacing: -.03em; line-height: 1.2; }
+.about p { margin: 14px 0 20px; color: var(--muted); font-size: 16px; }
+@media (max-width: 820px) {
+    .live { grid-template-columns: 1fr; margin-top: -28px; }
+    .liveResearch { border-left: 0; border-top: 1px solid var(--line); }
+    .liveRates, .liveResearch { padding: 24px; }
+    .home .hero { min-height: 520px; }
+}
+/* Three cards: the feature spans the row and the other two share the next one. */
+.bento .bentoCard { grid-column: span 3; }
+.bento .bentoFeature { grid-column: span 6; min-height: 240px; }
+@media (max-width: 820px) { .bento .bentoCard, .bento .bentoFeature { grid-column: 1 / -1; } }
+.liveRates .textLink { align-self: flex-start; }

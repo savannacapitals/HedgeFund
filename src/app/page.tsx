@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import PromoBanner from "@/components/promotions/PromoBanner";
-import { preload } from "react-dom";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import styles from "./homepage.module.css";
 import { getPublishedArticles } from "@/lib/research/data";
 import { formatDate } from "@/lib/research/format";
+import { getIndicators } from "@/lib/markets/data";
+import { formatDay, formatValue } from "@/lib/markets/model";
+import { TEAM } from "@/lib/team";
 
 export const revalidate = 60;
 
@@ -15,24 +16,6 @@ export const metadata: Metadata = {
     alternates: { canonical: "/" },
     openGraph: { url: "/", type: "website", siteName: "Savanna Capitals", title: "Savanna Capitals | Financial intelligence, research and trading education" },
 };
-
-const principles = [
-    {
-        title: "Research before conviction",
-        description:
-            "We begin with evidence: economic fundamentals, market structure, valuation and the forces shaping capital allocation.",
-    },
-    {
-        title: "A long-term perspective",
-        description:
-            "We look beyond short-term market noise to understand structural change, risk and the conditions that create durable value.",
-    },
-    {
-        title: "Local insight. Global context.",
-        description:
-            "We connect African markets with global macroeconomic developments, capital flows and investment themes.",
-    },
-];
 
 const capabilities = [
     {
@@ -66,11 +49,11 @@ const coverage = [
 ];
 
 export default async function Home() {
-    // The hero photograph is a CSS background, which the browser finds late. Ask for it up front.
-    preload("/images/capital-markets-at-dusk.webp", { as: "image", fetchPriority: "high" });
-
-    // Falls back to the areas of coverage when nothing is published or the database cannot be reached.
-    const latest = (await getPublishedArticles()).articles.slice(0, 3);
+    // Both fall back quietly when there is nothing to show or the database cannot be reached.
+    const [{ articles }, allRates] = await Promise.all([getPublishedArticles(), getIndicators()]);
+    const latest = articles.slice(0, 3);
+    const rates = allRates.slice(0, 3);
+    const founder = TEAM[0];
 
     return (
         <div className={styles.home}>
@@ -87,18 +70,18 @@ export default async function Home() {
                         </h1>
 
                         <p className={styles.heroLead}>
-                            Research-led financial intelligence connecting African
-                            markets with the global forces shaping investment and
-                            economic opportunity.
+                            Independent research on Kenyan and African markets,
+                            Kenya rates with their sources, free tools and practical
+                            courses.
                         </p>
 
                         <div className={styles.heroActions}>
-                            <Link href="/investments" className={styles.primaryButton}>
-                                Our investment approach
+                            <Link href="/markets" className={styles.primaryButton}>
+                                See Kenya rates
                                 <span aria-hidden="true">→</span>
                             </Link>
                             <Link href="/research" className={styles.secondaryButton}>
-                                Explore research
+                                Read our research
                             </Link>
                         </div>
                     </div>
@@ -113,56 +96,34 @@ export default async function Home() {
                 </div>
             </section>
 
-            <section className={styles.introduction}>
-                <div className={styles.introBg} aria-hidden="true">
-                    <Image
-                        src="/images/boardroom.webp"
-                        alt=""
-                        fill
-                        sizes="100vw"
-                        quality={85}
-                        className={styles.introBgImage}
-                    />
-                    <div className={styles.introBgScrim} />
-                </div>
-                <div className={styles.introContent}>
-                    <h2>Better decisions begin with better understanding.</h2>
-                    <p>
-                        Financial markets are shaped by more than price. They reflect
-                        policy, institutions, capital flows and changing economic
-                        conditions. Savanna brings these forces into focus through
-                        independent research, thoughtful analysis and practical
-                        financial education.
-                    </p>
-                    <Link href="/research" className={styles.textLink}>
-                        Discover the Savanna perspective
-                    </Link>
-                </div>
-            </section>
-
-            <section className={styles.principles}>
-                <div className={styles.sectionHeading}>
-                    <h2>
-                        Clarity in thought.
-                        <br />
-                        Discipline in action.
-                    </h2>
-                    <p>
-                        A considered approach to financial markets starts with sound
-                        research, intellectual discipline and an appreciation of risk.
-                    </p>
-                </div>
-
-                <div className={styles.principleGrid}>
-                    {principles.map((item) => (
-                        <article className={`${styles.principle} ${styles.reveal}`} key={item.title}>
-                            <h3>{item.title}</h3>
-                            <p>{item.description}</p>
-                            <span className={styles.cardRule} />
-                        </article>
-                    ))}
-                </div>
-            </section>
+            {(rates.length > 0 || latest.length > 0) && (
+                <section className={styles.live} aria-label="Latest from Savanna">
+                    {rates.length > 0 && (
+                        <div className={styles.liveRates}>
+                            <h2>Kenya rates</h2>
+                            <ul>
+                                {rates.map((r) => (
+                                    <li key={r.id}>
+                                        <span className={styles.liveLabel}>{r.label}</span>
+                                        <strong>{formatValue(r.value, r.unit)}</strong>
+                                        <span className={styles.liveDate}>as of {formatDay(r.as_of)}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <Link href="/markets" className={styles.textLink}>
+                                All rates and sources
+                            </Link>
+                        </div>
+                    )}
+                    {latest[0] && (
+                        <Link href={`/research/${encodeURIComponent(latest[0].slug)}`} className={styles.liveResearch}>
+                            <span className={styles.latestMeta}>Latest research · {formatDate(latest[0].publishedAt)}</span>
+                            <strong>{latest[0].title}</strong>
+                            <span className={styles.latestRead}>{latest[0].readingMinutes} min read</span>
+                        </Link>
+                    )}
+                </section>
+            )}
 
             <section className={styles.capabilities}>
                 <div className={styles.capabilitiesHeader}>
@@ -241,36 +202,28 @@ export default async function Home() {
 
             <section className={styles.tool} aria-labelledby="tool-heading">
                 <div>
-                    <h2 id="tool-heading">Know your risk before you trade.</h2>
-                    <p>A free position size calculator and trading journal. Educational only, using your own numbers.</p>
+                    <h2 id="tool-heading">Free tools for everyday investors.</h2>
+                    <p>Work out what a rate really earns after tax and inflation, or size a trade by the loss you accept. Educational only, using your own numbers.</p>
                 </div>
-                <Link href="/tools/position-size" className={styles.primaryButton}>
-                    Open the calculator <span aria-hidden="true">→</span>
-                </Link>
+                <div className={styles.toolActions}>
+                    <Link href="/tools/real-return" className={styles.primaryButton}>
+                        Real return calculator <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link href="/tools/position-size" className={styles.textLink}>
+                        Position size calculator
+                    </Link>
+                </div>
+            </section>
+
+            <section className={styles.about} aria-labelledby="about-heading">
+                <h2 id="about-heading">Offices in Nairobi, Dubai and New York.</h2>
+                <p>Founded by {founder.name}, {founder.role}.</p>
+                <Link href="/investments/approach" className={styles.textLink}>Meet the team and our approach</Link>
             </section>
 
             <div className={styles.signup}>
                 <NewsletterSignup />
             </div>
-
-            <section className={styles.academyStrip}>
-                <div>
-                    <h2>
-                        Build knowledge.
-                        <br />
-                        Strengthen judgement.
-                    </h2>
-                </div>
-                <div className={styles.academyAction}>
-                    <p>
-                        Practical financial education for people who want to understand
-                        markets, investment analysis, quantitative methods and risk.
-                    </p>
-                    <Link href="/academy" className={styles.primaryButton}>
-                        Explore the Academy <span aria-hidden="true">→</span>
-                    </Link>
-                </div>
-            </section>
 
             <section className={styles.investorCta}>
                 <div className={styles.ctaInner}>
