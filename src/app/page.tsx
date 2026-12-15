@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PromoBanner from "@/components/promotions/PromoBanner";
+import { preload } from "react-dom";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import styles from "./homepage.module.css";
 import { getPublishedArticles } from "@/lib/research/data";
@@ -49,6 +50,10 @@ const coverage = [
 ];
 
 export default async function Home() {
+    // The hero picture is a CSS background, which the browser finds late. Ask for it up front.
+    preload("/images/savanna-hero.webp", { as: "image", fetchPriority: "high", media: "(min-width: 821px)" });
+    preload("/images/savanna-hero-sm.webp", { as: "image", fetchPriority: "high", media: "(max-width: 820px)" });
+
     // Both fall back quietly when there is nothing to show or the database cannot be reached.
     const [{ articles }, allRates] = await Promise.all([getPublishedArticles(), getIndicators()]);
     const latest = articles.slice(0, 3);
