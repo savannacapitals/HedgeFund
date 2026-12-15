@@ -15,6 +15,7 @@ export default function RegisterPage() {
     const [error, setError] = useState<string | null>(null);
     const [notice, setNotice] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [research, setResearch] = useState(true); // on by default; people can untick it
     const [next, setNext] = useState("/dashboard");
     const router = useRouter();
     const supabase = createClient();
@@ -50,6 +51,15 @@ export default function RegisterPage() {
                 setError(signUpError.message);
                 setLoading(false);
                 return;
+            }
+
+            // Research emails: asked for by the ticked box. A failure here never stops the sign-up.
+            if (research) {
+                fetch("/api/newsletter", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, page: "/register" }),
+                }).catch(() => {});
             }
 
             // With email confirmation switched on, there is no session until the link is clicked
@@ -88,7 +98,25 @@ export default function RegisterPage() {
                     </div>
                 )}
 
-                <GoogleButton onError={(m) => setError(m || null)} />
+                <label className="flex items-start gap-3 mb-5 cursor-pointer text-sm text-terminal-text">
+                    <input
+                        type="checkbox"
+                        checked={research}
+                        onChange={(e) => setResearch(e.target.checked)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--sc-gold,#d8b876)]"
+                    />
+                    <span>
+                        Get our research by email
+                        <span className="block text-xs text-terminal-muted mt-0.5">New reports and Kenya rates updates. Untick if you would rather not.</span>
+                    </span>
+                </label>
+
+                <GoogleButton
+                    onError={(m) => setError(m || null)}
+                    onBeforeStart={() => {
+                        document.cookie = research ? "sc-news=1; path=/; max-age=900; SameSite=Lax" : "sc-news=; path=/; max-age=0";
+                    }}
+                />
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>

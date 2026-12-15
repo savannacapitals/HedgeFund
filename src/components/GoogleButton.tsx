@@ -8,9 +8,12 @@ import { createClient } from "@/lib/supabase/client";
 export default function GoogleButton({
     next = "/dashboard",
     onError,
+    onBeforeStart,
 }: {
     next?: string;
     onError?: (message: string) => void;
+    /** Runs just before the browser leaves for Google (the register page saves the research-email choice here). */
+    onBeforeStart?: () => void;
 }) {
     const supabase = useMemo(() => createClient(), []);
     const [loading, setLoading] = useState(false);
@@ -19,6 +22,7 @@ export default function GoogleButton({
         setLoading(true);
         onError?.("");
         try {
+            onBeforeStart?.();
             // Supabase only redirects back to a URL that matches its "Redirect URLs" list, and a URL
             // with a ?next=... tail does NOT match an entry for plain /auth/callback (it then falls back
             // to the Site URL and the sign-in never completes). So the default destination is sent
