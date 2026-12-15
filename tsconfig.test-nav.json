@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "node_modules/.cache/savanna-tests/nav",
+    "rootDir": "src/lib",
+    "jsx": "preserve",
+    "plugins": []
+  },
+  "include": ["src/lib/__tests__/*.ts"],
+  "exclude": ["node_modules"]
+}

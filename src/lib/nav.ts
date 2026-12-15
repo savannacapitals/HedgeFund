@@ -1,16 +1,64 @@
-export type NavItem = { label: string; href: string; highlight?: boolean };
+export type NavChild = { label: string; href: string; description: string };
+export type NavItem = {
+    label: string;
+    href: string;
+    highlight?: boolean;
+    /** Pages listed in the dropdown (desktop) or the expandable section (phone). */
+    children?: NavChild[];
+    /** True when the topic has no page of its own, so clicking it only opens the list. */
+    menuOnly?: boolean;
+};
 
 export const MAIN_NAV: NavItem[] = [
     { label: "Platform", href: "/#platform" },
-    { label: "Investments", href: "/investments" },
-    { label: "Research", href: "/research" },
-    { label: "Markets", href: "/markets" },
-    { label: "Academy", href: "/academy" },
+    {
+        label: "Investments",
+        href: "/investments",
+        children: [
+            { label: "Our approach", href: "/investments/approach", description: "How we think about investing, and who is behind it" },
+            { label: "Strategies", href: "/investments/strategies", description: "The strategies we are proposing" },
+            { label: "Risk", href: "/investments/risk", description: "How we think about and limit risk" },
+            { label: "Fee calculator", href: "/investments/fee-calculator", description: "An illustration only. Fees are to be confirmed" },
+            { label: "Investor relations", href: "/investments/investor-relations", description: "Enquiries from investors" },
+        ],
+    },
+    {
+        label: "Research",
+        href: "/research",
+        children: [
+            { label: "Research library", href: "/research", description: "Reports on African and global markets" },
+            { label: "Kenya rates and markets", href: "/markets", description: "Rates with their sources, and the chart of the week" },
+        ],
+    },
+    {
+        label: "Academy",
+        href: "/academy",
+        children: [
+            { label: "Course catalogue", href: "/academy", description: "Structured courses in markets and investing" },
+            { label: "Private tutoring", href: "/academy/tutoring", description: "One-to-one sessions" },
+            { label: "Verify a certificate", href: "/verify", description: "Check a Savanna Academy certificate" },
+        ],
+    },
+    {
+        label: "Tools",
+        href: "/tools/real-return",
+        menuOnly: true,
+        children: [
+            { label: "Real return calculator", href: "/tools/real-return", description: "What a rate earns after tax and inflation" },
+            { label: "Position size calculator", href: "/tools/position-size", description: "Size a trade, then log it in the journal" },
+            { label: "Fee calculator", href: "/investments/fee-calculator", description: "An illustration of how fees would work" },
+        ],
+    },
     { label: "Pricing", href: "/pricing" },
 ];
 
-export function navItemIsActive(href: string, pathname: string) {
+function matches(href: string, pathname: string) {
     if (href.startsWith("/#")) return pathname === "/";
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** True for the topic's own page and for any page listed under it. */
+export function navItemIsActive(href: string, pathname: string, children: NavChild[] = []) {
+    return matches(href, pathname) || children.some((c) => matches(c.href, pathname));
 }

@@ -2306,3 +2306,35 @@ html.theme-vt::view-transition-new(root) {
 }
 html.theme-vt::view-transition-old(root) { z-index: 1; }
 html.theme-vt::view-transition-new(root) { z-index: 2; }
+
+/* ---- Navigation dropdowns ---- */
+.desktop-nav .nav-item { position: relative; display: flex; align-items: center; height: 68px; }
+.desktop-nav .nav-chevron, .desktop-nav .nav-trigger {
+    display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; cursor: pointer; color: var(--sc-fg-2); font: inherit;
+}
+.desktop-nav .nav-chevron { padding: 6px 2px 6px 4px; margin-right: -4px; }
+.desktop-nav .nav-trigger { font-size: 14px; font-weight: 500; padding: 0; white-space: nowrap; }
+.desktop-nav .nav-chevron svg, .desktop-nav .nav-trigger svg { transition: transform .2s ease; }
+.desktop-nav .is-open > .nav-chevron svg, .desktop-nav .is-open > .nav-trigger svg { transform: rotate(180deg); }
+.desktop-nav .nav-trigger.is-active, .desktop-nav .nav-trigger:hover, .desktop-nav .nav-chevron:hover, .desktop-nav .is-open > .nav-chevron { color: var(--sc-text); }
+.desktop-nav .nav-chevron:focus-visible, .desktop-nav .nav-trigger:focus-visible, .desktop-nav .nav-panel a:focus-visible { outline: 2px solid var(--sc-green); outline-offset: 2px; border-radius: 6px; }
+.desktop-nav .nav-panel {
+    position: absolute; top: 100%; left: -18px; z-index: 60; min-width: 320px; padding: 8px;
+    background: var(--sc-bg); border: 1px solid var(--sc-border); border-radius: 18px; box-shadow: 0 24px 48px var(--sc-shadow);
+    animation: navPanelIn .16s ease-out;
+}
+.desktop-nav .nav-panel a { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-radius: 12px; white-space: normal; }
+.desktop-nav .nav-panel a:hover, .desktop-nav .nav-panel a:focus-visible { background: var(--sc-tint); }
+.desktop-nav .nav-panel-title { font-size: 14px; font-weight: 600; color: var(--sc-text); }
+.desktop-nav .nav-panel-desc { font-size: 12.5px; font-weight: 400; line-height: 1.45; color: var(--sc-muted); }
+@keyframes navPanelIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .desktop-nav .nav-panel { animation: none; } .desktop-nav .nav-chevron svg, .desktop-nav .nav-trigger svg { transition: none; } }
+@media (min-width: 901px) and (max-width: 1200px) { .desktop-nav .nav-trigger { font-size: 12.5px; } .desktop-nav .nav-panel { min-width: 280px; } }
+
+.menu-group-toggle { width: 100%; justify-content: space-between; background: none; border-left: 0; border-right: 0; border-top: 0; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.menu-group-chevron { transition: transform .2s ease; }
+.menu-group-toggle[aria-expanded="true"] .menu-group-chevron { transform: rotate(180deg); }
+.menu-sub { padding: 2px 0 8px 14px; border-bottom: 1px solid var(--sc-border-soft); }
+.menu-sublink { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 6px 0; color: var(--sc-fg-2); font-size: 15px; }
+.menu-sublink small { margin-top: 2px; color: var(--sc-muted); font-size: 12.5px; line-height: 1.4; }
+.menu-sublink:hover { color: var(--sc-green); }
