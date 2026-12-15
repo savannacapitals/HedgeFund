@@ -4,6 +4,7 @@ export const MAIN_NAV: NavItem[] = [
     { label: "Platform", href: "/#platform" },
     { label: "Investments", href: "/investments" },
     { label: "Research", href: "/research" },
+    { label: "Markets", href: "/markets" },
     { label: "Academy", href: "/academy" },
     { label: "Pricing", href: "/pricing" },
 ];

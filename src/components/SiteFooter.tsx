@@ -9,6 +9,7 @@ const columns = [
             { href: "/investments", label: "Investments (proposed)" },
             { href: "/investments/investor-relations", label: "Investor enquiries" },
             { href: "/research", label: "Research library" },
+            { href: "/markets", label: "Kenya rates and markets" },
             { href: "/academy", label: "Savanna Academy" },
             { href: "/pricing", label: "Pricing" },
         ],
