@@ -107,7 +107,7 @@ export default function RegisterPage() {
                     />
                     <span>
                         Get our research by email
-                        <span className="block text-xs text-terminal-muted mt-0.5">New reports and Kenya rates updates. Untick if you would rather not.</span>
+                        <span className="block text-xs text-terminal-muted mt-0.5">New reports and market updates. Untick if you would rather not.</span>
                     </span>
                 </label>
 
