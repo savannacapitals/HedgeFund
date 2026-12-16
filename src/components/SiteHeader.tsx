@@ -89,7 +89,7 @@ export default function SiteHeader() {
         <header className="site-header">
             <div className="header-inner">
                 <Link href="/" className="brand-lockup" aria-label="Savanna Capitals home">
-                    <BrandMark />
+                    <BrandMark variant="tree" />
                 </Link>
                 <nav className="desktop-nav" aria-label="Main navigation">
                     {MAIN_NAV.map((item) => {
