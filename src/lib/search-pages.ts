@@ -16,6 +16,7 @@ export const SEARCH_PAGES: SearchPage[] = [
     { title: "Risk", href: "/investments/risk", hint: "Investments" },
     { title: "Fee calculator", href: "/investments/fee-calculator", hint: "See what fees do to growth" },
     { title: "Investor relations", href: "/investments/investor-relations", hint: "Investor enquiries" },
+    { title: "FAQ", href: "/faq", hint: "Answers about Savanna Capitals, the Academy and our tools" },
     { title: "Guides", href: "/guides", hint: "Plain-language answers on investing and trading" },
     { title: "About Savanna Capitals", href: "/about", hint: "Who we are and our editorial standards" },
     { title: "Real return calculator", href: "/tools/real-return", hint: "What a rate earns after tax and inflation" },

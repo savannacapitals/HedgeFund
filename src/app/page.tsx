@@ -227,6 +227,7 @@ export default async function Home() {
                 <h2 id="about-heading">Based in Nairobi, Kenya.</h2>
                 <p>Founded by {founder.name}, {founder.role}.</p>
                 <Link href="/about" className={styles.textLink}>About us and our editorial standards</Link>
+                <Link href="/faq" className={styles.textLink}>Frequently asked questions</Link>
             </section>
 
             <div className={styles.signup}>

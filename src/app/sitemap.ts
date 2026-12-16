@@ -13,6 +13,7 @@ const PAGES = [
     "/academy",
     "/pricing",
     "/about",
+    "/faq",
     "/contact",
     "/investments",
     "/investments/approach",

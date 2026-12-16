@@ -35,7 +35,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-5xl px-5 py-16 antialiased sm:px-8" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
             <h1 className="max-w-3xl text-4xl font-semibold text-terminal-text sm:text-5xl">Talk to us about the right part of the platform.</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-terminal-muted">
-                We publish research and teach through Savanna Academy. We do not take investment deposits or custody assets.
+                We publish research and teach through Savanna Academy. We do not take investment deposits or custody assets. Many answers are in our <Link href="/faq" className="text-terminal-emerald hover:underline">FAQ</Link>.
             </p>
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2">
