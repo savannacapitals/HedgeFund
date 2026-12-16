@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     openGraph: {
         siteName: SITE_NAME,
         type: "website",
-        locale: "en_US",
+        locale: "en_KE",
     },
     twitter: { card: "summary_large_image" },
     robots: {
