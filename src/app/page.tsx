@@ -14,8 +14,11 @@ export const revalidate = 60;
 
 // Each page sets its own address, so none inherits the home page's by mistake.
 export const metadata: Metadata = {
+    title: { absolute: "Savanna Capitals | Investment research and trading academy, Nairobi" },
+    description:
+        "Independent investment research on African and global markets, free investing tools, and practical trading and financial markets courses at Savanna Academy. Based in Nairobi, Kenya.",
     alternates: { canonical: "/" },
-    openGraph: { url: "/", type: "website", siteName: "Savanna Capitals", title: "Savanna Capitals | Financial intelligence, research and trading education" },
+    openGraph: { url: "/", type: "website", siteName: "Savanna Capitals", title: "Savanna Capitals | Investment research and trading academy, Nairobi" },
 };
 
 const capabilities = [
@@ -223,7 +226,7 @@ export default async function Home() {
             <section className={styles.about} aria-labelledby="about-heading">
                 <h2 id="about-heading">Based in Nairobi, Kenya.</h2>
                 <p>Founded by {founder.name}, {founder.role}.</p>
-                <Link href="/investments/approach" className={styles.textLink}>Meet the team and our approach</Link>
+                <Link href="/about" className={styles.textLink}>About us and our editorial standards</Link>
             </section>
 
             <div className={styles.signup}>

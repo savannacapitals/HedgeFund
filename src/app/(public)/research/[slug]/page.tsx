@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: article.title,
         description: article.summary || undefined,
         alternates: { canonical: `/research/${slug}` },
-        authors: [{ name: article.author }],
+        authors: [{ name: article.author, url: "/about" }],
         openGraph: {
             url: `/research/${slug}`,
             title: article.title,
@@ -60,9 +60,9 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
         keywords: article.tags.length ? article.tags.join(", ") : undefined,
         url: `${siteOrigin()}/research/${article.slug}`,
         mainEntityOfPage: `${siteOrigin()}/research/${article.slug}`,
-        author: { "@type": "Organization", name: article.author },
-        publisher: { "@type": "Organization", name: "Savanna Capitals", logo: { "@type": "ImageObject", url: `${siteOrigin()}/brand/savanna-logo.png` } },
-        image: `${siteOrigin()}/brand/og-image.png`,
+        author: { "@type": "Organization", name: article.author, url: `${siteOrigin()}/about` },
+        publisher: { "@type": "Organization", "@id": `${siteOrigin()}/#organization`, name: "Savanna Capitals", logo: { "@type": "ImageObject", url: `${siteOrigin()}/brand/savanna-logo.png` } },
+        image: `${siteOrigin()}/research/${article.slug}/opengraph-image`,
     };
 
     return (
@@ -114,7 +114,7 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
                         <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-end border-t border-terminal-border pt-6 text-sm lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                             <div>
                                 <dt className="text-terminal-muted">Author</dt>
-                                <dd className="mt-1 font-medium text-terminal-text">{article.author}</dd>
+                                <dd className="mt-1 font-medium text-terminal-text"><Link href="/about#standards" className="underline-offset-4 hover:underline">{article.author}</Link></dd>
                             </div>
                             <div>
                                 <dt className="text-terminal-muted">Published</dt>
