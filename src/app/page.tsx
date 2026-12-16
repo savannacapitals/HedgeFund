@@ -81,12 +81,12 @@ export default async function Home() {
                         </p>
 
                         <div className={styles.heroActions}>
-                            <Link href="/markets" className={styles.primaryButton}>
-                                See Kenya rates
+                            <Link href="/investments" className={styles.primaryButton}>
+                                Explore investments
                                 <span aria-hidden="true">→</span>
                             </Link>
-                            <Link href="/research" className={styles.secondaryButton}>
-                                Read our research
+                            <Link href="/academy" className={styles.secondaryButton}>
+                                Explore the Academy
                             </Link>
                         </div>
                     </div>
