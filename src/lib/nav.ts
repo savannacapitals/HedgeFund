@@ -27,6 +27,7 @@ export const MAIN_NAV: NavItem[] = [
         href: "/research",
         children: [
             { label: "Research library", href: "/research", description: "Reports on African and global markets" },
+            { label: "Guides", href: "/guides", description: "Plain-language answers on investing and trading" },
             { label: "Kenya rates and markets", href: "/markets", description: "Rates with their sources, and the chart of the week" },
         ],
     },
