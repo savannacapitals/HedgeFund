@@ -74,7 +74,7 @@ export default function PricingPage() {
                     Pay only for what is actually for sale.
                 </h1>
                 <p className="text-base text-terminal-muted md:text-lg">
-                    Course enrolments are confirmed after payment. We never take investment deposits. Checkout accepts Pochi la Biashara (M-Pesa), bank transfer, and USDC/USDT.
+                    Course enrolments are confirmed after payment. We never take investment deposits. Checkout accepts Pochi la Biashara (M-Pesa), bank transfer, and USDC/USDT. More answers are in our <Link href="/faq" className="text-terminal-emerald hover:underline">FAQ</Link>.
                 </p>
             </div>
 
