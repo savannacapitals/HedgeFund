@@ -97,6 +97,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 ))}
             </div>
 
+            {g.sources.length > 0 && (
             <section className="mt-12 border-t border-terminal-border pt-8" aria-labelledby="sources-h">
                 <h2 id="sources-h" className="text-lg font-semibold text-terminal-text">Sources</h2>
                 <ul className="mt-3 space-y-2 text-sm leading-6 text-terminal-muted">
@@ -108,6 +109,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     ))}
                 </ul>
             </section>
+            )}
 
             <section className="mt-10" aria-labelledby="next-h">
                 <h2 id="next-h" className="text-lg font-semibold text-terminal-text">Keep going</h2>
