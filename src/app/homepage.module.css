@@ -884,11 +884,12 @@
 @media (max-width: 680px) { .signup { margin: 56px auto; } }
 
 /* ---- Landing refresh: blurred Nairobi skyline background, live strip, about line ---- */
-.home .hero { min-height: min(640px, calc(100svh - 150px)); background-color: #071710; background-size: cover; background-position: center 62%; background-image:
+.home .hero { min-height: min(640px, calc(100svh - 150px)); background-color: #071710; background-size: cover; background-position: center 55%; background-image:
     radial-gradient(ellipse 55% 70% at 80% 15%, rgba(216, 184, 118, .10), transparent 70%),
-    linear-gradient(180deg, rgba(7, 23, 16, .38), rgba(7, 23, 16, .74)),
+    radial-gradient(ellipse 50% 45% at 50% 48%, rgba(7, 23, 16, .38), transparent 75%),
+    linear-gradient(180deg, rgba(7, 23, 16, .34), rgba(7, 23, 16, .72)),
     url("/images/nairobi-hero.webp") !important; }
-/* The photograph is blurred in the file itself and tinted dark green, so it reads as a texture, not a scene. */
+/* The photograph is blurred in the file itself, softest on the left and clearer towards the right and tinted dark green, so it reads as a texture, not a scene. */
 @media (max-width: 820px) { .home .hero { background-image:
     linear-gradient(180deg, rgba(7, 23, 16, .44), rgba(7, 23, 16, .80)),
     url("/images/nairobi-hero-sm.webp") !important; } }
