@@ -924,3 +924,6 @@
 .bento .bentoFeature { grid-column: span 6; min-height: 240px; }
 @media (max-width: 820px) { .bento .bentoCard, .bento .bentoFeature { grid-column: 1 / -1; } }
 .liveRates .textLink { align-self: flex-start; }
+
+/* ---- Home: featured courses ---- */
+.priceTag { font-weight: 650; opacity: 1; color: var(--gold); }

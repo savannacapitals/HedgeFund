@@ -9,6 +9,8 @@ import { formatDate } from "@/lib/research/format";
 import { getIndicators } from "@/lib/markets/data";
 import { formatDay, formatValue } from "@/lib/markets/model";
 import { TEAM } from "@/lib/team";
+import { getPublicCourses } from "@/lib/academy/public";
+import { formatPrice } from "@/lib/promotions/pricing";
 
 export const revalidate = 60;
 
@@ -58,7 +60,9 @@ export default async function Home() {
     preload("/images/nairobi-hero-sm.webp", { as: "image", fetchPriority: "high", media: "(max-width: 820px)" });
 
     // Both fall back quietly when there is nothing to show or the database cannot be reached.
-    const [{ articles }, allRates] = await Promise.all([getPublishedArticles(), getIndicators()]);
+    const [{ articles }, allRates, allCourses] = await Promise.all([getPublishedArticles(), getIndicators(), getPublicCourses()]);
+    // Free courses first, then the rest in the order the catalogue gives them
+    const courses = [...allCourses].sort((a, b) => Number(a.price > 0) - Number(b.price > 0)).slice(0, 3);
     const latest = articles.slice(0, 3);
     const rates = allRates.slice(0, 3);
     const founder = TEAM[0];
@@ -158,6 +162,29 @@ export default async function Home() {
                     ))}
                 </div>
             </section>
+
+            {courses.length > 0 && (
+                <section className={styles.latest} aria-labelledby="courses-heading">
+                    <div className={styles.latestHeader}>
+                        <h2 id="courses-heading">Learn at your own pace.</h2>
+                        <Link href="/academy" className={styles.textLink}>
+                            All courses
+                        </Link>
+                    </div>
+                    <div className={styles.latestGrid}>
+                        {courses.map((c) => (
+                            <Link href={`/academy/courses/${encodeURIComponent(c.slug)}`} className={styles.latestCard} key={c.id}>
+                                <span className={styles.latestMeta}>
+                                    {[c.level, c.durationHours ? `${c.durationHours} ${c.durationHours === 1 ? "hour" : "hours"}` : ""].filter(Boolean).join(" · ") || c.category}
+                                </span>
+                                <h3>{c.title}</h3>
+                                {c.description && <p>{c.description}</p>}
+                                <span className={`${styles.latestRead} ${styles.priceTag}`}>{c.price > 0 ? formatPrice(c.price, c.currency) : "Free"}</span>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {latest.length > 0 ? (
                 <section className={styles.latest} aria-labelledby="latest-heading">
