@@ -73,6 +73,11 @@ export const FAQ_GROUPS: FaqGroup[] = [
                 more: { label: "Private tutoring", href: "/academy/tutoring" },
             },
             {
+                q: "Do you run training for organisations and groups?",
+                a: "Yes. We run workshops and short programmes for SACCOs and chamas, employers, universities and professional groups, in person in Nairobi or online. Send an enquiry and we will reply with a plan and a quote.",
+                more: { label: "Group training", href: "/training" },
+            },
+            {
                 q: "What is the Killzone Journal?",
                 a: "The Killzone Journal is Savanna Academy's trading journal community. Access comes with paid courses, and if tutoring places are full you can join its online class instead. Pricing is on the pricing page.",
                 more: { label: "See pricing", href: "/pricing" },

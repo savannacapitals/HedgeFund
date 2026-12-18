@@ -20,6 +20,7 @@ const columns = [
         links: [
             { href: "/academy", label: "Course catalogue" },
             { href: "/academy/tutoring", label: "Private tutoring" },
+            { href: "/training", label: "Group training" },
             { href: "/dashboard", label: "Your dashboard" },
             { href: "/tools/position-size", label: "Journal and position size calculator" },
             { href: "/tools/real-return", label: "Real return calculator" },
