@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import ContactWidget from "@/components/ContactWidget";
-import { jsonLd, siteOrigin } from "@/lib/seo/site";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -19,8 +15,8 @@ function siteUrl(): URL {
     }
 }
 
-const SITE_NAME = "Savanna Capitals";
-const SITE_DESCRIPTION =
+export const SITE_NAME = "Savanna Capitals";
+export const SITE_DESCRIPTION =
     "Independent financial intelligence, African and global market research, professional trading education and a proposed multi-asset fund, from Nairobi, Kenya.";
 
 export const metadata: Metadata = {
@@ -75,58 +71,14 @@ export const viewport: Viewport = {
 // the device setting. Keep the storage key in sync with ThemeToggle.tsx.
 const themeScript = `(function(){try{var m=localStorage.getItem("sc-theme");var t=(m==="light"||m==="dark")?m:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var d=document.documentElement;d.dataset.theme=t;d.classList.toggle("dark",t==="dark");d.style.colorScheme=t;}catch(e){}})();`;
 
-// Optional: set NEXT_PUBLIC_SOCIAL_URLS (comma separated) to the official profile addresses, and NEXT_PUBLIC_CONTACT_EMAIL.
-function organizationJsonLd() {
-    const origin = siteOrigin();
-    const sameAs = (process.env.NEXT_PUBLIC_SOCIAL_URLS || "")
-        .split(",")
-        .map((u) => u.trim())
-        .filter((u) => /^https:\/\//.test(u));
-    const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
-    return {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": `${origin}/#organization`,
-        name: SITE_NAME,
-        url: origin,
-        logo: { "@type": "ImageObject", url: `${origin}/brand/savanna-logo.png` },
-        description: SITE_DESCRIPTION,
-        founder: { "@type": "Person", name: "Brian Angwenyi", jobTitle: "Founder and Chief Investment Officer" },
-        areaServed: ["Kenya", "Africa", "Worldwide"],
-        location: ["Nairobi, Kenya"].map((name) => ({ "@type": "Place", name })),
-        department: { "@type": "EducationalOrganization", name: "Savanna Academy", url: `${origin}/academy` },
-        contactPoint: email ? [{ "@type": "ContactPoint", contactType: "customer support", email, url: `${origin}/contact` }] : undefined,
-        sameAs: sameAs.length ? sameAs : undefined,
-    };
-}
-
-function websiteJsonLd() {
-    const origin = siteOrigin();
-    return {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": `${origin}/#website`,
-        url: origin,
-        name: SITE_NAME,
-        description: SITE_DESCRIPTION,
-        inLanguage: "en",
-        publisher: { "@id": `${origin}/#organization` },
-    };
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd()) }} />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd()) }} />
             </head>
             <body className="min-h-dvh flex flex-col">
-                <SiteHeader />
-                <main className="flex-1 overflow-x-clip">{children}</main>
-                <SiteFooter />
-                <ContactWidget />
+                {children}
                 <SpeedInsights />
             </body>
         </html>
