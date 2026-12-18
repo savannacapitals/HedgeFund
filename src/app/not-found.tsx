@@ -1,7 +1,12 @@
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function NotFound() {
     return (
+        <>
+        <SiteHeader />
+        <main className="flex-1">
         <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col justify-center px-6 py-20">
             <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-terminal-gold">404</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-[-.04em] text-terminal-text">This page is not on Savanna.</h1>
@@ -20,5 +25,8 @@ export default function NotFound() {
                 </Link>
             </div>
         </div>
+        </main>
+        <SiteFooter />
+        </>
     );
 }

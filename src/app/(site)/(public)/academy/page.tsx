@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { createClient } from "../../../lib/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 import { computeDiscount, formatPrice, type PromotionTerms } from "@/lib/promotions/pricing";
 
 type Offer = { id: string; autoApply: boolean; scope: string; courseId: string | null; label: string; terms: PromotionTerms };
