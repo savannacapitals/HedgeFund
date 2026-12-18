@@ -1,14 +1,16 @@
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 import { SHORT_DISCLOSURE } from "@/lib/investments/content";
 
 export default function InvestFooter({ mainUrl }: { mainUrl: string }) {
     const m = (path: string) => `${mainUrl}${path}`;
     return (
-        <footer className="border-t border-terminal-border bg-terminal-bg">
-            <div className="mx-auto max-w-7xl px-6 py-10 text-sm">
+        <footer className="border-t border-terminal-gold/30 bg-terminal-bg">
+            <div className="mx-auto max-w-7xl px-6 py-14 text-sm">
                 <div className="grid gap-8 sm:grid-cols-3">
                     <div>
-                        <p className="font-semibold text-terminal-text">Savanna Investments</p>
+                        <BrandMark variant="tree" />
+                        <p className="mt-4 font-semibold text-terminal-text">Savanna Investments</p>
                         <p className="mt-2 leading-6 text-terminal-muted">The investments arm of Savanna Capitals, Nairobi.</p>
                     </div>
                     <div>
