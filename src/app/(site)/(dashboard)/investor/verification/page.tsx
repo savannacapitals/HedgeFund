@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import UploadForm from "@/components/investor/UploadForm";
 import { Empty } from "@/components/investor/Gate";
 import Table from "@/components/investments/admin/fa/Table";
+import { adminPreview } from "@/components/investor/Gate";
 import { getInvestorSession, myUploads } from "@/lib/investments/investor/server";
 import { VERIFICATION_COPY } from "@/lib/investments/investor/state";
 import { INVESTOR_UPLOAD_LABEL, canOfferUpload, uploadStatusCopy, type InvestorUploadType } from "@/lib/investments/investor/uploads";
@@ -17,7 +18,11 @@ export default async function VerificationPage() {
     const s = await getInvestorSession();
     if (s.status === "anonymous") redirect("/login");
     if (s.status === "unavailable") return <Empty title="Temporarily unavailable"><p>We could not load your records. Please try again shortly.</p></Empty>;
-    if (s.state.kind === "not_linked") return <Empty title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation.</p><p><Link className="text-terminal-emerald" href="/invest">About the fund</Link></p></Empty>;
+    if (s.state.kind === "not_linked") {
+        const preview = await adminPreview();
+        if (preview) return <>{preview}</>;
+    }
+    if (s.state.kind === "not_linked") return <Empty title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation.</p><p><Link className="text-terminal-emerald" href="/investments">About the fund</Link></p></Empty>;
 
     const profile = s.state.profile;
     const uploads = await myUploads(s.userId);

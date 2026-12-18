@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getInvestorSession } from "@/lib/investments/investor/server";
+import { getStaffAccess } from "@/lib/auth/staff";
 import { VERIFICATION_COPY, type ProfileRow } from "@/lib/investments/investor/state";
 
 export const FUND_NAME = "Savanna Strategic Opportunities Fund";
@@ -15,6 +16,23 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 }
 
 /**
+ * Administrators can open the portal without an investor profile and without verification.
+ * They see a preview panel only: no investor's records are shown, because an administrator's database access spans
+ * every investor and must never be presented as one person's holdings. Investors are managed in the admin area.
+ */
+export async function adminPreview(): Promise<React.ReactNode | null> {
+    const staff = await getStaffAccess(["administrator"]);
+    if (staff.status !== "ok") return null;
+    return (
+        <Panel title="Administrator preview">
+            <p>You are signed in as an administrator, so you can open the investor portal without an investor profile or verification.</p>
+            <p>No investor&apos;s records are shown here. Holdings, performance, transactions and statements appear for each investor once they are linked and verified and the fund is operational.</p>
+            <p><a className="text-terminal-emerald" href="/admin/investments">Manage investors in the admin area</a></p>
+        </Panel>
+    );
+}
+
+/**
  * Server-side guard used by every investor page. Returns the verified profile, or the node to render instead.
  */
 export async function requireInvestor(): Promise<{ profile: ProfileRow; blocked?: undefined } | { profile?: undefined; blocked: React.ReactNode }> {
@@ -22,6 +40,10 @@ export async function requireInvestor(): Promise<{ profile: ProfileRow; blocked?
     if (s.status === "anonymous") redirect("/login");
     if (s.status === "unavailable") return { blocked: <Panel title="Temporarily unavailable"><p>We could not load your investor records. Please try again shortly.</p></Panel> };
     const st = s.state;
+    if (st.kind === "not_linked" || st.kind === "not_verified") {
+        const preview = await adminPreview();
+        if (preview) return { blocked: preview };
+    }
     if (st.kind === "not_linked") return { blocked: <Panel title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation after verification.</p><p><Link className="text-terminal-emerald" href="/investments">About the fund</Link></p></Panel> };
     if (st.kind === "not_verified") return { blocked: <Panel title="Verification in progress"><p>{VERIFICATION_COPY[st.profile.verification_status] || "Your verification is not complete."}</p><p>Holdings, performance and statements appear here once you are verified and the fund is operational.</p><p><Link className="text-terminal-emerald" href="/investor/verification">Send your verification documents</Link></p></Panel> };
     return { profile: st.profile };
