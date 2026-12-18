@@ -9,23 +9,20 @@ import { TEAM, TEAM_NOTE } from "@/lib/team";
 import { siteOrigin } from "@/lib/seo/site";
 import type { ResearchSummary } from "@/lib/research/format";
 
-const num = (i: number) => String(i + 1).padStart(2, "0");
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("");
 
 function Heading({ id, eyebrow, title, lead }: { id: string; eyebrow: string; title: string; lead?: string }) {
     return (
         <header>
-            <p className="inv-eyebrow">{eyebrow}</p>
-            <h2 id={id} className="inv-h2 mt-6 text-terminal-text">{title}</h2>
+            <p className="text-sm text-terminal-gold">{eyebrow}</p>
+            <h2 id={id} className="inv-h2 mt-3 text-terminal-text">{title}</h2>
             {lead && <p className="mt-6 max-w-2xl text-base leading-8 text-terminal-muted sm:text-lg">{lead}</p>}
         </header>
     );
 }
 
 const TextLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <Link href={href} className="inv-link group inline-flex items-center gap-2">
-        {children} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-    </Link>
+    <Link href={href} className="inv-link">{children}</Link>
 );
 
 /** The investor-journey sections under the hero: what the fund is, how it invests, risk, governance, people, enquiry. */
@@ -36,35 +33,32 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             <section id="philosophy" className="inv-section" aria-labelledby="philosophy-title">
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-5">
-                        <Heading id="philosophy-title" eyebrow={PHILOSOPHY.eyebrow} title={PHILOSOPHY.title} lead={PHILOSOPHY.lead} />
-                        <p className="mt-10 text-sm"><TextLink href="/approach">Read our approach</TextLink></p>
+                        <Heading id="philosophy-title" eyebrow="Approach" title="How we intend to invest" lead={PHILOSOPHY.lead} />
+                        <p className="mt-10 text-sm"><TextLink href="/approach">Read the full approach</TextLink></p>
                     </div>
-                    <ol className="lg:col-span-7">
-                        {PHILOSOPHY.pillars.map((p, i) => (
-                            <li key={p.title} className="grid gap-4 border-t border-terminal-border py-8 sm:grid-cols-[4rem_1fr]">
-                                <span className="inv-num">{num(i)}</span>
-                                <div>
-                                    <h3 className="text-xl font-medium tracking-[-0.02em] text-terminal-text">{p.title}</h3>
-                                    <p className="mt-3 max-w-xl text-sm leading-7 text-terminal-muted sm:text-base sm:leading-8">{p.body}</p>
-                                </div>
+                    <ul className="lg:col-span-7">
+                        {PHILOSOPHY.pillars.map((p) => (
+                            <li key={p.title} className="border-t border-terminal-border py-7">
+                                <h3 className="text-lg font-medium text-terminal-text">{p.title}</h3>
+                                <p className="mt-2 max-w-xl text-base leading-8 text-terminal-muted">{p.body}</p>
                             </li>
                         ))}
-                    </ol>
+                    </ul>
                 </div>
             </section>
 
             {/* Flagship fund */}
-            <section id="flagship" className="inv-section inv-glow" aria-labelledby="flagship-title">
+            <section id="flagship" className="inv-section inv-band" aria-labelledby="flagship-title">
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-6">
-                        <p className="inv-eyebrow">Flagship fund</p>
-                        <h2 id="flagship-title" className="inv-h2 mt-6 text-terminal-text">{FUND.name}</h2>
+                        <p className="text-sm text-terminal-gold">The proposed fund</p>
+                        <h2 id="flagship-title" className="inv-h2 mt-3 text-terminal-text">{FUND.name}</h2>
                         <div className="mt-6"><ProposedBadge /></div>
-                        <p className="mt-8 max-w-xl text-base leading-8 text-terminal-text/80 sm:text-lg">{FUND.description}</p>
+                        <p className="mt-8 max-w-xl text-base leading-8 text-terminal-text/85 sm:text-lg">{FUND.description}</p>
                         <p className="mt-5 max-w-xl text-sm leading-7 text-terminal-muted">{FUND.statusNote}</p>
                     </div>
                     <div className="lg:col-span-6">
-                        <h3 className="text-xs font-semibold uppercase tracking-[.16em] text-terminal-muted">Proposed key terms</h3>
+                        <h3 className="text-sm text-terminal-muted">Key terms (proposed)</h3>
                         <dl className="mt-5 divide-y divide-terminal-border border-y border-terminal-border">
                             {KEY_TERMS.map((t) => (
                                 <div key={t.label} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
@@ -83,20 +77,14 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Strategies */}
             <section id="strategies" className="inv-section" aria-labelledby="strategies-title">
                 <div className="inv-wrap">
-                    <Heading id="strategies-title" eyebrow="Multi-asset strategies" title="Six proposed strategies, one research-led framework." lead="Each strategy below is proposed. None has been approved, and no allocation between them has been set." />
+                    <Heading id="strategies-title" eyebrow="Strategies" title="Six proposed strategies" lead="None has been approved yet, and no split of money between them has been set." />
                     <ul className="mt-16 grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-                        {STRATEGIES.map((s, i) => (
+                        {STRATEGIES.map((s) => (
                             <li key={s.slug}>
                                 <Link href={`/strategies/${s.slug}`} className="inv-card group flex h-full flex-col border-t border-terminal-border py-8">
-                                    <span className="flex items-center justify-between text-xs">
-                                        <span className="inv-num">{num(i)}</span>
-                                        <span className="text-terminal-muted">{STRATEGY_STATUS_LABEL[s.status]}</span>
-                                    </span>
-                                    <h3 className="mt-6 text-xl font-medium tracking-[-0.02em] text-terminal-text">{s.name}</h3>
+                                    <h3 className="text-xl font-medium text-terminal-text group-hover:text-terminal-gold">{s.name}</h3>
+                                    <p className="mt-1 text-sm text-terminal-muted">{STRATEGY_STATUS_LABEL[s.status]}</p>
                                     <p className="mt-3 flex-1 text-sm leading-7 text-terminal-muted">{s.summary}</p>
-                                    <span className="mt-6 text-sm font-medium text-terminal-gold">
-                                        Read the proposed strategy <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                                    </span>
                                 </Link>
                             </li>
                         ))}
@@ -107,12 +95,11 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Process */}
             <section id="process" className="inv-section inv-band" aria-labelledby="process-title">
                 <div className="inv-wrap">
-                    <Heading id="process-title" eyebrow="Investment process" title="From research to reporting, with approvals at each stage." lead="The proposed process below describes how the fund is intended to operate once authorised." />
-                    <ol className="mt-16 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+                    <Heading id="process-title" eyebrow="Process" title="How a decision is made" lead="This is how the fund is intended to run once it is authorised." />
+                    <ol className="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                         {PROCESS_STEPS.map((s, i) => (
-                            <li key={s.title}>
-                                <span className="inv-bignum" aria-hidden="true">{num(i)}</span>
-                                <h3 className="mt-4 text-lg font-medium tracking-[-0.02em] text-terminal-text">{s.title}</h3>
+                            <li key={s.title} className="border-t border-terminal-border pt-5">
+                                <h3 className="text-lg font-medium text-terminal-text"><span className="mr-2 text-terminal-muted">{i + 1}.</span>{s.title}</h3>
                                 <p className="mt-2 text-sm leading-7 text-terminal-muted">{s.body}</p>
                             </li>
                         ))}
@@ -124,8 +111,8 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             <section id="risk" className="inv-section" aria-labelledby="risk-title">
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-5">
-                        <Heading id="risk-title" eyebrow="Risk management" title="Risk is considered before capital is committed." lead="Limits and policies are to be set in final documentation. The framework describes the controls the platform is being designed around." />
-                        <p className="mt-10 text-sm"><TextLink href="/risk">Principal risks of the proposed fund</TextLink></p>
+                        <Heading id="risk-title" eyebrow="Risk" title="How risk is handled" lead="Limits and policies will be set in the fund documents. These are the controls we are designing around." />
+                        <p className="mt-10 text-sm"><TextLink href="/risk">Read the principal risks</TextLink></p>
                     </div>
                     <dl className="lg:col-span-7">
                         {RISK_FRAMEWORK.map((r) => (
@@ -141,7 +128,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Governance */}
             <section id="governance" className="inv-section inv-band" aria-labelledby="governance-title">
                 <div className="inv-wrap">
-                    <Heading id="governance-title" eyebrow="Governance and oversight" title="Controls designed in, not added later." />
+                    <Heading id="governance-title" eyebrow="Oversight" title="Who checks what" />
                     <ul className="mt-16 grid gap-x-10 gap-y-2 md:grid-cols-2 lg:grid-cols-3">
                         {GOVERNANCE.map((g) => (
                             <li key={g.title} className="border-t border-terminal-border py-8">
@@ -156,7 +143,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Leadership */}
             <section id="leadership" className="inv-section" aria-labelledby="team-title">
                 <div className="inv-wrap">
-                    <Heading id="team-title" eyebrow="Leadership" title="The people behind Savanna Capitals." lead="Investment decisions start with accountable people. We will introduce each team member here as they join." />
+                    <Heading id="team-title" eyebrow="Leadership" title="Our team" lead="We will add each person here as they join." />
                     <ul className="mt-16 space-y-16">
                         {TEAM.map((m) => (
                             <li key={m.name} className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -170,8 +157,8 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
                                     )}
                                 </div>
                                 <div className="lg:col-span-8 lg:pt-4">
-                                    <h3 className="text-3xl font-medium tracking-[-0.03em] text-terminal-text sm:text-4xl">{m.name}</h3>
-                                    <p className="mt-2 text-sm font-semibold uppercase tracking-[.14em] text-terminal-gold">{m.role}</p>
+                                    <h3 className="text-3xl font-medium tracking-[-0.02em] text-terminal-text sm:text-4xl">{m.name}</h3>
+                                    <p className="mt-2 text-base text-terminal-gold">{m.role}</p>
                                     {m.bio?.map((p, i) => (
                                         <p key={i} className="mt-6 max-w-2xl text-base leading-8 text-terminal-muted">{p}</p>
                                     ))}
@@ -186,10 +173,10 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Research */}
             <section id="research" className="inv-section inv-band" aria-labelledby="research-title">
                 <div className="inv-wrap">
-                    <Heading id="research-title" eyebrow="Research integration" title="Research is the foundation of the process." lead="Our published research is independent analysis of African and global markets. It is general information, not investment advice, and not a recommendation of the proposed fund." />
+                    <Heading id="research-title" eyebrow="Research" title="What we are reading and writing" lead="Our published research covers African and global markets. It is general information, not investment advice, and not a recommendation of the proposed fund." />
                     <div className="mt-14"><ResearchIntegration articles={articles} failed={failed} /></div>
                     <p className="mt-8 text-sm">
-                        <a href={`${siteOrigin()}/research`} className="inv-link group inline-flex items-center gap-2">Open the research library <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></a>
+                        <a href={`${siteOrigin()}/research`} className="inv-link">Open the research library</a>
                     </p>
                 </div>
             </section>
@@ -198,8 +185,8 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             <section id="enquiries" className="inv-section" aria-labelledby="enquiries-title">
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-4">
-                        <Heading id="enquiries-title" eyebrow="Private investor enquiries" title="Register your interest." lead="For eligible private and sophisticated investors, subject to the applicable legal framework. This is an enquiry, not a subscription." />
-                        <p className="mt-10 text-sm"><TextLink href="/investor-relations">How enquiries are handled</TextLink></p>
+                        <Heading id="enquiries-title" eyebrow="Enquiries" title="Get in touch" lead="For eligible private and sophisticated investors, subject to the applicable legal framework. An enquiry is not a subscription." />
+                        <p className="mt-10 text-sm"><TextLink href="/investor-relations">How we handle enquiries</TextLink></p>
                     </div>
                     <div className="lg:col-span-8">
                         <EnquiryForm source="investments_page" contactEmail={contactEmail} />
