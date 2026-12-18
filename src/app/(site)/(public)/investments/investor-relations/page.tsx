@@ -17,7 +17,7 @@ export default function InvestorRelationsPage() {
             <section className="mx-auto max-w-7xl px-6 pb-8 pt-16 lg:pt-24">
                 <SectionHeader
                     eyebrow="Investor relations"
-                    title="Private enquiries."
+                    title="Private enquiries"
                     lead="The Savanna Strategic Opportunities Fund is proposed and is not open for subscription. If you are an eligible private or sophisticated investor and would like to be kept informed, you can register your interest below."
                 />
             </section>
@@ -26,19 +26,19 @@ export default function InvestorRelationsPage() {
                 <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-12">
                     <div className="space-y-10 lg:col-span-4">
                         <div>
-                            <h2 className="text-sm font-medium text-terminal-emerald">What happens next</h2>
+                            <h2 className="text-sm font-medium text-terminal-gold">What happens next</h2>
                             <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-terminal-muted marker:text-terminal-muted">
                                 {ENQUIRY_NEXT_STEPS.map((s) => <li key={s}>{s}</li>)}
                             </ol>
                         </div>
                         <div>
-                            <h2 className="text-sm font-medium text-terminal-emerald">What we do not ask for here</h2>
+                            <h2 className="text-sm font-medium text-terminal-gold">What we do not ask for here</h2>
                             <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-terminal-muted">
                                 {ENQUIRY_NOT_REQUESTED.map((s) => <li key={s}>{s}</li>)}
                             </ul>
                         </div>
                         <div>
-                            <h2 className="text-sm font-medium text-terminal-emerald">Eligibility</h2>
+                            <h2 className="text-sm font-medium text-terminal-gold">Eligibility</h2>
                             <p className="mt-4 text-sm leading-6 text-terminal-muted">
                                 Participation, if the fund proceeds, would be limited to eligible investors under the applicable legal framework. Your category is self-declared at this stage and is not verified.
                             </p>

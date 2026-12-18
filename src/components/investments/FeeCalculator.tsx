@@ -5,7 +5,7 @@ import { MAX_RATE, MAX_YEARS, illustrateFees } from "@/lib/investments/calculati
 
 const CURRENCIES = ["USD", "KES", "EUR", "GBP"] as const;
 
-const field = "mt-2 h-12 w-full rounded-xl border border-terminal-border bg-terminal-bg px-4 text-base text-terminal-text tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold";
+const field = "mt-2 h-12 w-full rounded border border-terminal-border bg-terminal-bg px-4 text-base text-terminal-text tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold";
 const labelCls = "block text-sm font-medium text-terminal-text";
 const hintCls = "mt-1 block text-xs leading-5 text-terminal-muted";
 
@@ -40,11 +40,11 @@ export default function FeeCalculator() {
     const y = (v: number) => PAD.t + (1 - v / maxV) * (H - PAD.t - PAD.b);
     const line = (key: "withFees" | "without") => pts.map((p, i) => `${i ? "L" : "M"}${x(p.year).toFixed(1)},${y(p[key]).toFixed(1)}`).join(" ");
 
-    const stat = "rounded-2xl border border-terminal-border bg-terminal-surface p-5";
+    const stat = "rounded-md border border-terminal-border bg-terminal-surface p-5";
 
     return (
         <div className="grid gap-8 lg:grid-cols-12">
-            <form className="rounded-3xl border border-terminal-border bg-terminal-surface p-6 lg:col-span-5" onSubmit={(e) => e.preventDefault()} aria-label="Fee assumptions">
+            <form className="rounded-md border border-terminal-border bg-terminal-surface p-6 lg:col-span-5" onSubmit={(e) => e.preventDefault()} aria-label="Fee assumptions">
                 <h2 className="text-lg font-semibold tracking-[-0.02em] text-terminal-text">Your assumptions</h2>
                 <p className="mt-1 text-sm leading-6 text-terminal-muted">Change any value. Everything on this page is worked out from what you enter.</p>
 
@@ -112,7 +112,7 @@ export default function FeeCalculator() {
                     </div>
                 </div>
 
-                <figure className="mt-6 rounded-3xl border border-terminal-border bg-terminal-surface p-5">
+                <figure className="mt-6 rounded-md border border-terminal-border bg-terminal-surface p-5">
                     <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-terminal-muted">
                         <span className="font-medium text-terminal-text">Value over time</span>
                         <span className="inline-flex items-center gap-2"><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="rgb(var(--t-gold))" strokeWidth="3" /></svg>After fees</span>
@@ -128,11 +128,11 @@ export default function FeeCalculator() {
                 </figure>
 
                 <div className="mt-4">
-                    <button type="button" onClick={() => setShowTable((s) => !s)} aria-expanded={showTable} className="inline-flex h-11 items-center rounded-full border border-terminal-border px-5 text-sm font-medium text-terminal-text transition-colors hover:bg-terminal-text/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold">
+                    <button type="button" onClick={() => setShowTable((s) => !s)} aria-expanded={showTable} className="inline-flex h-11 items-center rounded border border-terminal-border px-5 text-sm font-medium text-terminal-text transition-colors hover:bg-terminal-text/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold">
                         {showTable ? "Hide year-by-year table" : "Show year-by-year table"}
                     </button>
                     {showTable && (
-                        <div className="mt-4 overflow-x-auto rounded-2xl border border-terminal-border">
+                        <div className="mt-4 overflow-x-auto rounded-md border border-terminal-border">
                             <table className="w-full min-w-[620px] text-left text-sm tabular-nums">
                                 <caption className="sr-only">Year-by-year fee illustration</caption>
                                 <thead className="bg-terminal-surface text-terminal-muted">

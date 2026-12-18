@@ -2,7 +2,7 @@
 export default function ProposedBadge({ label = "Proposed", className = "" }: { label?: string; className?: string }) {
     return (
         <span
-            className={`inline-flex items-center rounded-full border border-terminal-border bg-terminal-text/[0.05] px-3 py-1 text-xs font-medium text-terminal-text ${className}`}
+            className={`inline-flex items-center rounded border border-terminal-border px-2 py-0.5 text-xs text-terminal-muted ${className}`}
         >
             {label}
         </span>
