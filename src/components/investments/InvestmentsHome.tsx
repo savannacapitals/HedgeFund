@@ -9,6 +9,7 @@ import StrategyCard from "@/components/investments/StrategyCard";
 import { FUND, GOVERNANCE, PHILOSOPHY, PROCESS_STEPS, RISK_FRAMEWORK, STRATEGIES } from "@/lib/investments/content";
 import { getPublishedArticles } from "@/lib/research/data";
 import InvestHero from "@/components/investments/site/InvestHero";
+import InvestSections from "@/components/investments/site/InvestSections";
 
 const section = "border-t border-terminal-border";
 const wrap = "mx-auto max-w-7xl px-6 py-16 lg:py-24";
@@ -18,9 +19,18 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
     const recent = articles.slice(0, 3);
     const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
 
+    if (variant === "invest") {
+        return (
+            <>
+                <InvestHero />
+                <InvestSections articles={recent} failed={failed} contactEmail={contactEmail} />
+            </>
+        );
+    }
+
     return (
         <>
-            {variant === "invest" ? <InvestHero /> : (
+            {(
             <>
             <section className="relative" aria-labelledby="hero-title">
                 <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-16 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-16 lg:pb-24 lg:pt-24">
