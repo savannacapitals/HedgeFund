@@ -37,6 +37,7 @@ export const MAIN_NAV: NavItem[] = [
         children: [
             { label: "Course catalogue", href: "/academy", description: "Structured courses in markets and investing" },
             { label: "Private tutoring", href: "/academy/tutoring", description: "One-to-one sessions" },
+            { label: "Group training", href: "/training", description: "Workshops for organisations" },
             { label: "Verify a certificate", href: "/verify", description: "Check a Savanna Academy certificate" },
         ],
     },
