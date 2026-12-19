@@ -47,7 +47,7 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
 
     const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
     const link = (on: boolean) =>
-        `shrink-0 rounded px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold ${on ? "text-terminal-text" : "text-terminal-muted hover:text-terminal-text"}`;
+        `shrink-0 rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold ${on ? "text-terminal-text" : "text-terminal-muted hover:text-terminal-text"}`;
 
     return (
         <>
@@ -67,10 +67,10 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
                     {signedIn ? (
                         <>
                             <Link href="/investor" className="px-2 py-2 text-terminal-muted hover:text-terminal-text">Investor portal</Link>
-                            <button type="button" onClick={signOut} className="whitespace-nowrap rounded border border-terminal-border px-3 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface">Sign out</button>
+                            <button type="button" onClick={signOut} className="whitespace-nowrap rounded-full border border-terminal-border px-4 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface">Sign out</button>
                         </>
                     ) : (
-                        <Link href="/login" className="whitespace-nowrap rounded border border-terminal-border px-3 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface">Sign in</Link>
+                        <Link href="/login" className="whitespace-nowrap rounded-full border border-terminal-border px-4 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface">Sign in</Link>
                     )}
                 </div>
             </div>
