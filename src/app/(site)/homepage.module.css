@@ -19,8 +19,7 @@
     --card: #fffdf8;
     --mark: rgba(17, 38, 28, .05);
     --link: #7a5a22;
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-        var(--font-inter), "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-sans: var(--font-stack);
     color: var(--ink);
     background: var(--paper);
     font-family: var(--font-sans);

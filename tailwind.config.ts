@@ -32,7 +32,7 @@ const config: Config = {
                 },
             },
             fontFamily: {
-                sans: ["var(--font-inter)", "sans-serif"],
+                sans: ["var(--font-stack)"],
                 mono: ["var(--font-jetbrains-mono)", "monospace"],
                 // Research section only (variables are set in app/(site)/(public)/research/layout.tsx)
                 headline: ["var(--font-headline)", "Georgia", "serif"],
