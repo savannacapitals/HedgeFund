@@ -58,3 +58,34 @@
 .invest-theme p { text-wrap: pretty; }
 .invest-theme header.fixed, .invest-theme header.sticky { -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 .inv-fact dd, .invest-theme [class*="tabular"] { font-variant-numeric: tabular-nums; }
+
+/* ---- Phone menu ---------------------------------------------------------------------
+   A slim bar (logo, Sign in, menu) that opens a full-screen frosted sheet, in the way of Apple's own sites. */
+.inv-menu-btn { position: relative; width: 44px; height: 44px; margin-right: -8px; border-radius: 999px; display: grid; place-items: center; color: rgb(var(--t-text)); }
+.inv-menu-btn:focus-visible { outline: 2px solid rgb(var(--t-gold)); outline-offset: 2px; }
+.inv-menu-icon, .inv-menu-icon::before { content: ""; position: absolute; left: 50%; width: 18px; height: 1.5px; margin-left: -9px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.32, .72, 0, 1); }
+.inv-menu-icon { top: 50%; transform: translateY(-3.5px); }
+.inv-menu-icon::before { top: 0; transform: translateY(7px); }
+.inv-menu-icon[data-open="true"] { transform: rotate(45deg); }
+.inv-menu-icon[data-open="true"]::before { transform: rotate(-90deg); }
+
+.inv-sheet { position: fixed; inset: 0; z-index: 30; padding-top: calc(3.5rem + env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain;
+    background: rgb(var(--t-bg) / .985); -webkit-backdrop-filter: saturate(180%) blur(28px); backdrop-filter: saturate(180%) blur(28px);
+    visibility: hidden; opacity: 0; transition: opacity .3s ease, visibility 0s linear .3s; }
+.inv-sheet[data-open="true"] { visibility: visible; opacity: 1; transition: opacity .3s ease; }
+.inv-sheet-body { display: flex; min-height: 100%; flex-direction: column; padding: 1.25rem 1.5rem calc(2rem + env(safe-area-inset-bottom)); }
+.inv-sheet ul { border-top: 1px solid rgb(var(--t-border)); }
+.inv-sheet li { border-bottom: 1px solid rgb(var(--t-border)); }
+.inv-sheet-link { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.75rem; font-weight: 600; letter-spacing: -.03em; color: rgb(var(--t-text)); }
+.inv-sheet-link svg { color: rgb(var(--t-muted)); flex-shrink: 0; }
+.inv-sheet-link[aria-current="page"] { color: rgb(var(--t-gold)); }
+.inv-sheet-link:focus-visible { outline: 2px solid rgb(var(--t-gold)); outline-offset: 4px; border-radius: 8px; }
+.inv-sheet-actions { display: grid; gap: .75rem; margin-top: 2rem; }
+.inv-sheet-aux { margin-top: .5rem; text-align: center; font-size: .95rem; color: rgb(var(--t-muted)); padding: .75rem; }
+.inv-sheet-note { margin-top: auto; padding-top: 2rem; font-size: .75rem; line-height: 1.5; color: rgb(var(--t-muted)); }
+.inv-sheet li, .inv-sheet-actions { opacity: 0; transform: translateY(10px); }
+.inv-sheet[data-open="true"] li, .inv-sheet[data-open="true"] .inv-sheet-actions { opacity: 1; transform: none; transition: opacity .45s ease, transform .5s cubic-bezier(.32, .72, 0, 1); transition-delay: calc(var(--i, 0) * 45ms + 80ms); }
+@media (prefers-reduced-motion: reduce) {
+    .inv-sheet, .inv-sheet[data-open="true"], .inv-menu-icon, .inv-menu-icon::before, .inv-sheet li, .inv-sheet-actions { transition: none !important; }
+    .inv-sheet li, .inv-sheet-actions { transform: none; }
+}
