@@ -20,8 +20,8 @@
 .inv-btn:focus-visible { outline: 2px solid rgb(var(--t-gold)); outline-offset: 3px; }
 .inv-btn-primary { background: rgb(var(--t-gold)); color: #0a0c0b; }
 .inv-btn-primary:hover { background: #dcb972; }
-.inv-btn-ghost { border: 1px solid rgba(255, 255, 255, .3); color: rgb(var(--t-text)); background: transparent; }
-.inv-btn-ghost:hover { border-color: rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .09); }
+.inv-btn-ghost { border: 1px solid rgba(255, 255, 255, .55); color: rgb(var(--t-text)); background: transparent; }
+.inv-btn-ghost:hover { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .09); }
 
 /* Hero */
 .inv-hero { position: relative; isolation: isolate; min-height: max(640px, 92svh); display: flex; flex-direction: column; overflow: hidden; background: rgb(var(--t-bg)); }
@@ -46,3 +46,8 @@
 .inv-portrait { position: relative; overflow: hidden; border-radius: 4px; }
 .inv-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(6, 8, 8, .55)); pointer-events: none; }
 .inv-portrait img { filter: saturate(.9) contrast(1.03); }
+
+@media (prefers-reduced-motion: reduce) {
+    .inv-btn, .inv-card, .inv-link { transition: none; }
+    .inv-btn:hover { transform: none; }
+}

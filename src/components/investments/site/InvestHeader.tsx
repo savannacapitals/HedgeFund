@@ -83,9 +83,9 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
             </nav>
         </header>
         {!home && (
-            <div role="note" className="border-b border-terminal-border bg-terminal-surface px-6 py-2 text-center text-xs leading-5 text-terminal-muted">
+            <aside aria-label="Important information" className="border-b border-terminal-border bg-terminal-surface px-6 py-2 text-center text-xs leading-5 text-terminal-muted">
                 {disclosure}
-            </div>
+            </aside>
         )}
         </>
     );

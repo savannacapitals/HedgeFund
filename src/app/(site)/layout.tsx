@@ -51,7 +51,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd()) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd()) }} />
             <SiteHeader />
-            <main className="flex-1 overflow-x-clip">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">{children}</main>
             <SiteFooter />
             <ContactWidget />
         </>

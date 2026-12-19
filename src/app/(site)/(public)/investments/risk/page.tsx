@@ -14,7 +14,7 @@ export default function RiskPage() {
     return (
         <>
             <section className="mx-auto max-w-7xl px-6 pb-12 pt-16 lg:pt-24">
-                <SectionHeader
+                <SectionHeader level={1}
                     eyebrow="Risk"
                     title="The risks of investing"
                     lead="Investing involves risk, including the loss of all capital. The list below describes the principal risks of the proposed fund. It is not exhaustive, and the final documentation would contain the definitive risk disclosures."

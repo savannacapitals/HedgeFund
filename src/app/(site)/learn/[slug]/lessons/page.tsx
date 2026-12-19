@@ -462,7 +462,7 @@ export default function LessonPlayerPage() {
                 </aside>
 
                 {/* Lesson area */}
-                <main className="min-w-0">
+                <div className="min-w-0">
                     {!activeLessonId ? (
                         <p className="text-base text-terminal-muted">Select a lesson to begin.</p>
                     ) : lessonLoading ? (
@@ -646,7 +646,7 @@ export default function LessonPlayerPage() {
                             )}
                         </article>
                     )}
-                </main>
+                </div>
             </div>
         </div>
     );

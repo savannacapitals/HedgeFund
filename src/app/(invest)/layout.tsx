@@ -16,7 +16,7 @@ export default function InvestLayout({ children }: { children: React.ReactNode }
             {/* The investments site is always dark: set before first paint so nothing flashes light. */}
             <script dangerouslySetInnerHTML={{ __html: `(function(){var d=document.documentElement;d.dataset.theme="dark";d.classList.add("dark");d.style.colorScheme="dark";})();` }} />
             <InvestHeader mainUrl={main} disclosure={SHORT_DISCLOSURE} />
-            <main className="flex-1 overflow-x-clip">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">{children}</main>
             <InvestFooter mainUrl={main} />
         </div>
     );
