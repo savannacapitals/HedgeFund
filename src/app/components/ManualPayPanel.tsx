@@ -44,7 +44,7 @@ const copyBtn =
 const primaryBtn =
     "w-full py-3 rounded-md bg-terminal-gold text-terminal-bg font-semibold text-xs font-mono tracking-wider hover:bg-terminal-gold/90 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-terminal-surface";
 const field =
-    "w-full px-3.5 py-2.5 rounded-md bg-terminal-bg border border-terminal-border text-xs font-mono text-terminal-text placeholder:text-terminal-muted/70 focus:outline-none focus:border-terminal-gold focus:ring-1 focus:ring-terminal-gold/40 transition-shadow";
+    "w-full px-3.5 py-2.5 rounded-md bg-terminal-bg border border-terminal-border text-xs font-mono text-terminal-text placeholder:text-terminal-muted focus:outline-none focus:border-terminal-gold focus:ring-1 focus:ring-terminal-gold/40 transition-shadow";
 
 /** Pays an order with Pochi la Biashara or a bank transfer. Reports back through onPaid when the order is confirmed. */
 export default function ManualPayPanel({
@@ -352,7 +352,7 @@ export default function ManualPayPanel({
                     {method === "bank" && (
                         <div>
                             <label className="block font-mono text-[10px] uppercase tracking-wider text-terminal-muted mb-1.5">
-                                Name on sending account <span className="normal-case tracking-normal text-terminal-muted/70">(optional)</span>
+                                Name on sending account <span className="normal-case tracking-normal text-terminal-muted">(optional)</span>
                             </label>
                             <input
                                 className={field}

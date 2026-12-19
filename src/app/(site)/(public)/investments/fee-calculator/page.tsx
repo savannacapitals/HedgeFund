@@ -14,7 +14,7 @@ export default function FeeCalculatorPage() {
     return (
         <>
             <section className="mx-auto max-w-7xl px-6 pb-10 pt-16 lg:pt-24">
-                <SectionHeader
+                <SectionHeader level={1}
                     eyebrow="Fee calculator"
                     title="What fees do to growth"
                     lead="Fees are small each year, but they compound. Enter your own amount, return and fee rates to see the difference they make, year by year."

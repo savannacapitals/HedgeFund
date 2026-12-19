@@ -15,7 +15,7 @@ export default function InvestorRelationsPage() {
     return (
         <>
             <section className="mx-auto max-w-7xl px-6 pb-8 pt-16 lg:pt-24">
-                <SectionHeader
+                <SectionHeader level={1}
                     eyebrow="Investor relations"
                     title="Private enquiries"
                     lead="The Savanna Strategic Opportunities Fund is proposed and is not open for subscription. If you are an eligible private or sophisticated investor and would like to be kept informed, you can register your interest below."

@@ -6,7 +6,7 @@ import { ENQUIRY_NOT_REQUESTED, INTEREST_OPTIONS, INVESTOR_CATEGORIES } from "@/
 type Status = "idle" | "submitting" | "done" | "error";
 
 const field =
-    "mt-2 w-full rounded-md border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none placeholder:text-terminal-muted/60 focus:border-terminal-gold/70 focus-visible:ring-2 focus-visible:ring-terminal-gold/40";
+    "mt-2 w-full rounded-md border border-terminal-border bg-terminal-bg px-4 py-3 text-sm text-terminal-text outline-none placeholder:text-terminal-muted focus:border-terminal-gold/70 focus-visible:ring-2 focus-visible:ring-terminal-gold/40";
 const label = "block text-xs font-semibold text-terminal-muted";
 
 export default function EnquiryForm({

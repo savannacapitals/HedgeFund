@@ -32,12 +32,12 @@ export default function InvestHero() {
                 <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/15 pt-8 lg:grid-cols-4">
                     {facts.map(([k, v]) => (
                         <div key={k} className="inv-fact">
-                            <dt className="text-xs text-terminal-text/55">{k}</dt>
+                            <dt className="text-xs text-terminal-text/75">{k}</dt>
                             <dd className="mt-1.5 text-sm font-medium leading-6 text-terminal-text">{v}</dd>
                         </div>
                     ))}
                 </dl>
-                <p role="note" className="mt-8 max-w-3xl text-xs leading-5 text-terminal-text/50">
+                <p role="note" className="mt-8 max-w-3xl text-xs leading-5 text-terminal-text/70">
                     {SHORT_DISCLOSURE} <Link href="/risk" className="underline underline-offset-2 hover:text-terminal-text">Principal risks</Link>.
                 </p>
             </div>

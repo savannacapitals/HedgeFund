@@ -95,7 +95,7 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                                     }`}
                                 >
                                     {item}
-                                    <span className={`text-xs tabular-nums ${active ? "text-terminal-bg/60" : "text-terminal-muted/70"}`}>{count}</span>
+                                    <span className={`text-xs tabular-nums ${active ? "text-terminal-bg/80" : "text-terminal-muted"}`}>{count}</span>
                                 </button>
                             );
                         })}
@@ -123,7 +123,7 @@ export default function ResearchLibrary({ articles, featuredSlug, initialCategor
                             onChange={(event) => setQuery(event.target.value)}
                             placeholder="Search titles, summaries, categories"
                             autoComplete="off"
-                            className="h-11 w-full rounded-full border border-terminal-border bg-terminal-surface pl-11 pr-10 text-base text-terminal-text placeholder:text-terminal-muted/70 focus:border-terminal-emerald focus:outline-none sm:text-sm"
+                            className="h-11 w-full rounded-full border border-terminal-border bg-terminal-surface pl-11 pr-10 text-base text-terminal-text placeholder:text-terminal-muted focus:border-terminal-emerald focus:outline-none sm:text-sm"
                         />
                         {query && (
                             <button

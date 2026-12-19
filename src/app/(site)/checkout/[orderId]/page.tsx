@@ -395,7 +395,7 @@ export default function CheckoutPage() {
                 </div>
             </header>
 
-            <main className="flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12">
+            <div className="flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12">
                 {/* Page intro */}
                 <div className="mb-8 sm:mb-10">
                     <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-terminal-text">
@@ -732,7 +732,7 @@ export default function CheckoutPage() {
                         )}
                     </section>
                 </div>
-            </main>
+            </div>
 
             <footer className="border-t border-terminal-border/60 mt-auto">
                 <div className="max-w-5xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-terminal-muted">

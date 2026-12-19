@@ -166,9 +166,9 @@ export default function DashboardShell({
                 )}
 
                 {/* Content */}
-                <main className="flex-1">
+                <div className="flex-1">
                     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 sm:py-8">{children}</div>
-                </main>
+                </div>
             </div>
 
             {/* Mobile drawer */}

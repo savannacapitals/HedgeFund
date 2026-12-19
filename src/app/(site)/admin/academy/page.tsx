@@ -618,7 +618,7 @@ export default function AcademyAdminPage() {
                     </aside>
 
                     {/* Editor */}
-                    <main className="min-w-0 space-y-6">
+                    <div className="min-w-0 space-y-6">
                         {!selected && (
                             <p className="text-sm text-terminal-muted">
                                 Choose a course on the left, or create a new one.
@@ -675,7 +675,7 @@ export default function AcademyAdminPage() {
                                 </div>
                             </>
                         )}
-                    </main>
+                    </div>
                 </div>
             </div>
         </div>

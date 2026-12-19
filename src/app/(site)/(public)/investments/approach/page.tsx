@@ -23,7 +23,7 @@ export default function ApproachPage() {
     return (
         <>
             <section className="mx-auto max-w-7xl px-6 pb-12 pt-16 lg:pt-24">
-                <SectionHeader eyebrow="Our approach" title="How we intend to invest" lead={PHILOSOPHY.lead} />
+                <SectionHeader level={1} eyebrow="Our approach" title="How we intend to invest" lead={PHILOSOPHY.lead} />
             </section>
 
             <section className="border-t border-terminal-border" aria-labelledby="features-title">
