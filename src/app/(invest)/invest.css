@@ -89,3 +89,9 @@
     .inv-sheet, .inv-sheet[data-open="true"], .inv-menu-icon, .inv-menu-icon::before, .inv-sheet li, .inv-sheet-actions { transition: none !important; }
     .inv-sheet li, .inv-sheet-actions { transform: none; }
 }
+
+/* The phone menu button and sheet exist only below the 768px breakpoint. Stated here because the rules above set
+   display themselves, which would otherwise win over Tailwind's md:hidden. */
+@media (min-width: 768px) {
+    .inv-menu-btn, .inv-sheet { display: none; }
+}
