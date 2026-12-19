@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getInvestorSession } from "@/lib/investments/investor/server";
+import AdminProfileButton from "@/components/investor/AdminProfileButton";
 import { getStaffAccess } from "@/lib/auth/staff";
 import { VERIFICATION_COPY, type ProfileRow } from "@/lib/investments/investor/state";
 
@@ -16,17 +17,18 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 }
 
 /**
- * Administrators can open the portal without an investor profile and without verification.
- * They see a preview panel only: no investor's records are shown, because an administrator's database access spans
- * every investor and must never be presented as one person's holdings. Investors are managed in the admin area.
+ * Administrators who have no investor profile (or are not verified) are offered their own internal profile instead of the
+ * usual blocks. Nothing is shown from other investors: an administrator's database access spans every investor, so it must
+ * never be presented as one person's holdings. Only once the admin has their own linked, verified profile do the pages load.
  */
 export async function adminPreview(): Promise<React.ReactNode | null> {
     const staff = await getStaffAccess(["administrator"]);
     if (staff.status !== "ok") return null;
     return (
-        <Panel title="Administrator preview">
-            <p>You are signed in as an administrator, so you can open the investor portal without an investor profile or verification.</p>
-            <p>No investor&apos;s records are shown here. Holdings, performance, transactions and statements appear for each investor once they are linked and verified and the fund is operational.</p>
+        <Panel title="Open your own investor portal">
+            <p>You are signed in as an administrator. You can set up your own investor profile for this login without the review and approval steps that apply to investors.</p>
+            <p>It is marked as an internal administrator profile, it is recorded in the audit log, and it holds no investor records. Holdings only appear if units are issued to it through the normal approved process.</p>
+            <div className="flex justify-center pt-2"><AdminProfileButton /></div>
             <p><a className="text-terminal-emerald" href="/admin/investments">Manage investors in the admin area</a></p>
         </Panel>
     );
