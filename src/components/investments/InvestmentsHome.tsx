@@ -42,11 +42,11 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
                             Institutional investment management, built in <span className="text-terminal-emerald">Africa</span>, for the world.
                         </h1>
                         <p className="mt-7 max-w-xl text-base leading-8 text-terminal-muted sm:text-lg">
-                            Savanna Capitals is developing an actively managed, multi-asset approach to African and global opportunities, with research, risk and accounting integrity at its core.
+                            Savanna Capitals offers an actively managed, multi-asset approach to African and global opportunities, with research, risk and accounting integrity at its core.
                         </p>
                         <div className="mt-9 flex flex-wrap gap-3">
                             <a href="#flagship" className="rounded-full bg-terminal-gold px-7 py-3.5 text-sm font-semibold text-terminal-bg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold">
-                                The proposed fund
+                                The fund
                             </a>
                             <a href="#enquiries" className="rounded-full border border-terminal-border px-7 py-3.5 text-sm font-semibold text-terminal-text hover:border-terminal-text/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold">
                                 Private enquiries
@@ -55,7 +55,7 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
                     </div>
                     <aside className="lg:col-span-5" aria-label="Fund status">
                         <div className="rounded-2xl border border-terminal-border bg-terminal-surface p-6">
-                            <ProposedBadge />
+                            <ProposedBadge label="Open to eligible investors" />
                             <p className="mt-4 font-sans font-semibold tracking-[-0.02em] text-2xl leading-snug text-terminal-text">{FUND.name}</p>
                             <p className="mt-3 text-sm leading-6 text-terminal-muted">{FUND.statusNote}</p>
                         </div>
@@ -88,12 +88,12 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
                 <div className={`${wrap} grid gap-12 lg:grid-cols-12`}>
                     <div className="lg:col-span-5">
                         <SectionHeader id="flagship-title" eyebrow="Flagship fund" title={FUND.name} />
-                        <div className="mt-5"><ProposedBadge /></div>
+                        <div className="mt-5"><ProposedBadge label="Open to eligible investors" /></div>
                         <p className="mt-6 text-base leading-8 text-terminal-muted">{FUND.description}</p>
                         <p className="mt-4 text-sm leading-7 text-terminal-muted">{FUND.statusNote}</p>
                     </div>
                     <div className="lg:col-span-7">
-                        <h3 className="mb-4 text-sm font-medium text-terminal-emerald">Proposed key terms</h3>
+                        <h3 className="mb-4 text-sm font-medium text-terminal-emerald">Key terms</h3>
                         <KeyTerms />
                     </div>
                 </div>
@@ -145,7 +145,7 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
                         ))}
                     </dl>
                     <p className="mt-6 text-sm">
-                        <Link href="/investments/risk" className="font-semibold text-terminal-emerald underline-offset-2 hover:underline">Principal risks of the proposed fund →</Link>
+                        <Link href="/investments/risk" className="font-semibold text-terminal-emerald underline-offset-2 hover:underline">Principal risks of the fund →</Link>
                     </p>
                 </div>
             </section>
@@ -168,7 +168,7 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
             {/* 8. Research integration */}
             <section id="research" className={section} aria-labelledby="research-title">
                 <div className={wrap}>
-                    <SectionHeader id="research-title" eyebrow="Research integration" title="Research is the foundation of the process." lead="Our published research is independent analysis of African and global markets. It is general information, not investment advice, and not a recommendation of the proposed fund." />
+                    <SectionHeader id="research-title" eyebrow="Research integration" title="Research is the foundation of the process." lead="Our published research is independent analysis of African and global markets. It is general information, not investment advice, and not a recommendation of the fund." />
                     <div className="mt-12"><ResearchIntegration articles={recent} failed={failed} /></div>
                     <p className="mt-6 text-sm">
                         <Link href="/research" className="font-semibold text-terminal-emerald underline-offset-2 hover:underline">Open the research library →</Link>

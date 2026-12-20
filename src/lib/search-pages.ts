@@ -10,7 +10,7 @@ export const SEARCH_PAGES: SearchPage[] = [
     { title: "Kenya rates and markets", href: "/markets", hint: "Rates desk and chart of the week" },
     { title: "Research library", href: "/research", hint: "Market research and analysis" },
     { title: "Savanna Academy", href: "/academy", hint: "Courses and certificates" },
-    { title: "Investments (proposed)", href: "/investments", hint: "Proposed fund information" },
+    { title: "Investments", href: "/investments", hint: "Fund information" },
     { title: "Our approach", href: "/investments/approach", hint: "Philosophy, process and team" },
     { title: "Proposed strategies", href: "/investments/strategies", hint: "Investments" },
     { title: "Risk", href: "/investments/risk", hint: "Investments" },

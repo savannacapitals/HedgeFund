@@ -23,7 +23,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         items: [
             {
                 q: "What is Savanna Capitals?",
-                a: "Savanna Capitals is an independent investment research and financial education firm based in Nairobi, Kenya. We publish research on African and global markets, teach investing and trading through Savanna Academy, offer free investing tools, and are developing a proposed multi-asset fund.",
+                a: "Savanna Capitals is an independent investment research and financial education firm based in Nairobi, Kenya. We publish research on African and global markets, teach investing and trading through Savanna Academy, offer free investing tools, and run a multi-asset fund authorised in Mauritius.",
                 more: { label: "About us", href: "/about" },
             },
             {
@@ -33,8 +33,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
             },
             {
                 q: "Does Savanna Capitals manage my money or take deposits?",
-                a: "No. We do not take investment deposits, manage client accounts or hold client assets. The Savanna Strategic Opportunities Fund is a proposal only: its fees and terms are not set and it is not an offer to invest.",
-                more: { label: "The proposed fund", href: "/investments" },
+                a: "We do not take deposits through this website. The Savanna Strategic Opportunities Fund is authorised in Mauritius and open to eligible investors by application. Start with an enquiry; fees and terms are given to eligible investors, and nothing here is an offer to the public.",
+                more: { label: "The fund", href: "/investments" },
             },
             {
                 q: "Does Savanna Capitals give investment advice?",

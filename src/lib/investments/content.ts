@@ -1,10 +1,10 @@
 /**
  * Public copy and structure for the /investments section.
  *
- * Everything here is PROPOSED product information. Nothing in this file is verified operational
- * fund data, and nothing may state or imply: AUM, historical or illustrative returns, investor
- * numbers, holdings, approved allocations, regulatory authorisation, minimum subscriptions or
- * fees. `__tests__/content.test.ts` scans this file for those claims.
+ * Public product information. The fund is authorised in Mauritius and open to eligible investors
+ * (confirmed by the founder, 20 Dec 2026). Nothing in this file may state or imply: AUM, historical or
+ * illustrative returns, investor numbers, holdings, approved allocations, a regulator or licence number
+ * that has not been supplied, or minimum subscription or fee figures that have not been supplied. `__tests__/content.test.ts` scans this file for those claims.
  *
  * Pure data, no imports, so it is safe in server and client components.
  */
@@ -12,11 +12,11 @@
 export const FUND = {
     name: "Savanna Strategic Opportunities Fund",
     shortName: "SSOF",
-    status: "Proposed",
+    status: "Open to eligible investors",
     description:
         "An actively managed, multi-asset, closed-ended pooled investment vehicle targeting selected African and global investment opportunities.",
     statusNote:
-        "Proposed product. Not yet authorised, not open for subscription, and not accepting investor funds. All characteristics are subject to final documentation and regulatory approval.",
+        "Authorised in Mauritius and open to eligible investors by application. Investment is made only under the fund's offering documents. Nothing here is an offer to the public.",
 } as const;
 
 /** Where a piece of information sits on the four-level data ladder. Phase 1 only ever shows the first. */
@@ -28,10 +28,12 @@ export const DATA_STATUS = {
 } as const;
 
 export const TBC = "To be confirmed in final documentation";
+/** Terms that exist but whose figures are given to eligible investors, not published here. */
+export const ON_ENQUIRY = "Provided to eligible investors on enquiry";
 
 /** Key characteristics. Anything not yet decided is explicitly marked, never filled in. */
 export const KEY_TERMS: { label: string; value: string; settled: boolean }[] = [
-    { label: "Status", value: "Proposed", settled: true },
+    { label: "Status", value: "Open to eligible investors", settled: true },
     { label: "Structure", value: "Pooled investment vehicle", settled: true },
     { label: "Liquidity", value: "Closed-ended: no ordinary on-demand redemption", settled: true },
     { label: "Management", value: "Actively managed", settled: true },
@@ -39,19 +41,19 @@ export const KEY_TERMS: { label: string; value: string; settled: boolean }[] = [
     { label: "Universe", value: "African and global", settled: true },
     { label: "Accounting", value: "Multi-currency, one functional currency per fund", settled: true },
     { label: "Target investors", value: "Eligible private and sophisticated investors, subject to the applicable legal framework", settled: true },
-    { label: "Legal form and domicile", value: TBC, settled: false },
-    { label: "Regulatory authorisation", value: "Not obtained", settled: false },
-    { label: "Minimum subscription", value: TBC, settled: false },
-    { label: "Fees and expenses", value: TBC, settled: false },
-    { label: "Term and exit arrangements", value: TBC, settled: false },
-    { label: "Fund size and performance", value: "None to report. The fund is not operational.", settled: false },
+    { label: "Domicile", value: "Mauritius", settled: true },
+    { label: "Regulatory authorisation", value: "Authorised in Mauritius", settled: true },
+    { label: "Minimum subscription", value: ON_ENQUIRY, settled: false },
+    { label: "Fees and expenses", value: ON_ENQUIRY, settled: false },
+    { label: "Term and exit arrangements", value: ON_ENQUIRY, settled: false },
+    { label: "Fund size and performance", value: "Not published on this site", settled: false },
 ];
 
 export const PHILOSOPHY = {
     eyebrow: "Investment philosophy",
     title: "Patient capital, disciplined process, local depth.",
     lead:
-        "Savanna Capitals is an emerging African investment management institution. Our proposed approach starts from the view that African and global markets reward careful, research-led decisions and punish unexamined ones.",
+        "Savanna Capitals is an emerging African investment management institution. Our approach starts from the view that African and global markets reward careful, research-led decisions and punish unexamined ones.",
     pillars: [
         {
             title: "Research before conviction",
@@ -220,13 +222,13 @@ export const PRINCIPAL_RISKS = [
     { title: "Emerging and frontier market risk", body: "African markets can have lower liquidity, less disclosure, weaker investor protections and greater political and regulatory uncertainty." },
     { title: "Valuation risk", body: "Some holdings may be hard to value, and valuations may differ from the price at which an asset can be sold." },
     { title: "Credit and counterparty risk", body: "Issuers and counterparties may fail to meet their obligations." },
-    { title: "Regulatory and legal risk", body: "The fund is proposed and not authorised. Its structure, availability and terms may change or it may not proceed." },
+    { title: "Regulatory and legal risk", body: "The fund is authorised in Mauritius, but laws and regulation, in Mauritius and in your own country, can change. The fund's structure, availability or terms may change as a result." },
     { title: "Operational risk", body: "Failures in people, systems or processes, including those of service providers, can cause loss." },
     { title: "Past performance", body: "No performance record exists for this fund. Past performance of any market or manager is not a reliable indicator of future results." },
 ] as const;
 
 export const GOVERNANCE = [
-    { title: "Separation of duties", body: "The proposed operating model separates people who propose, approve, record and report, so that no single user can silently approve and alter their own financial transactions." },
+    { title: "Separation of duties", body: "The operating model separates people who propose, approve, record and report, so that no single user can silently approve and alter their own financial transactions." },
     { title: "Role-based access", body: "Access to investment systems is intended to be granted by specific role and by fund, with investors limited to their own records." },
     { title: "Auditability", body: "Material actions, including verification, approvals, valuations and publication, are designed to leave a permanent record that ordinary users cannot delete." },
     { title: "Immutable financial records", body: "Posted accounting entries and published NAV records are designed to be corrected only by reversal and replacement, never by silent edit." },
@@ -243,7 +245,7 @@ export const INVESTOR_CATEGORIES = [
 
 export const INTEREST_OPTIONS = [
     ...STRATEGIES.map((s) => ({ value: s.slug, label: s.name })),
-    { value: "flagship-fund", label: "Savanna Strategic Opportunities Fund (proposed)" },
+    { value: "flagship-fund", label: "Savanna Strategic Opportunities Fund" },
 ] as const;
 
 export const ENQUIRY_NOT_REQUESTED = [
@@ -256,18 +258,18 @@ export const ENQUIRY_NOT_REQUESTED = [
 export const ENQUIRY_NEXT_STEPS = [
     "We acknowledge and review your enquiry.",
     "If appropriate, we may contact you to discuss your interest and whether you are likely to be eligible.",
-    "Any later step, such as due diligence, would be requested separately, through a secure process, and only if the fund proceeds.",
+    "If you are likely to be eligible, we will explain the next steps. Any application or due diligence is requested separately, through a secure process, never through this form.",
 ] as const;
 
 export const DISCLOSURES = [
-    "The Savanna Strategic Opportunities Fund is proposed. It is not currently authorised or registered with any regulator, and it is not operational.",
-    "Nothing on these pages is an offer, invitation or solicitation to buy or subscribe for any fund interest or other financial product, in any jurisdiction where that would be unlawful. Any investment would be made only under final offering documents and agreements, and only by eligible investors.",
-    "All fund characteristics, including strategies, structure, terms, fees, minimums and eligibility, are proposed and subject to final documentation and regulatory approval. They may change or the fund may not proceed.",
-    "No investment performance, assets under management, holdings or investor numbers are presented, because none exist.",
+    "The Savanna Strategic Opportunities Fund is authorised in Mauritius and open to eligible investors by application.",
+    "Nothing on these pages is an offer, invitation or solicitation to buy or subscribe for any fund interest or other financial product, in any jurisdiction where that would be unlawful. Investment is made only under the fund's offering documents and agreements, and only by eligible investors.",
+    "Strategies, terms, fees, minimums and eligibility are set out in the fund's documents, which take priority over anything on these pages. They may change.",
+    "No investment performance, assets under management, holdings or investor numbers are presented on these pages.",
     "Investing involves risk, including the loss of all capital. A closed-ended fund does not provide ordinary on-demand redemption. Past performance is not a reliable indicator of future results.",
     "This material is general information. It is not investment, legal, tax or accounting advice and does not consider your circumstances. Seek independent professional advice.",
     "The enquiry form is for expressions of interest only. It does not accept investments, deposits or commitments, and sending an enquiry creates no obligation for you or for us.",
 ] as const;
 
 export const SHORT_DISCLOSURE =
-    "Proposed product information only. Not an offer. The fund is not authorised, not operational and not accepting investor funds. Capital is at risk.";
+    "Information only. Not an offer to the public. Open to eligible investors only. Capital is at risk.";

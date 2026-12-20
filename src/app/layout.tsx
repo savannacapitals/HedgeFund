@@ -18,7 +18,7 @@ function siteUrl(): URL {
 
 export const SITE_NAME = "Savanna Capitals";
 export const SITE_DESCRIPTION =
-    "Independent financial intelligence, African and global market research, professional trading education and a proposed multi-asset fund, from Nairobi, Kenya.";
+    "Independent financial intelligence, African and global market research, professional trading education and a multi-asset fund, from Nairobi, Kenya.";
 
 export const metadata: Metadata = {
     metadataBase: siteUrl(),

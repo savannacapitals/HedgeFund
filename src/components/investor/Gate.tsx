@@ -58,7 +58,7 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 export function NotOperational() {
     return (
         <Empty title="Nothing to show yet">
-            <p>{FUND_NAME} is proposed and has not started operating. There are no holdings, transactions or performance figures for your account.</p>
+            <p>{FUND_NAME} is open to eligible investors. There are no holdings, transactions or performance figures on your account yet.</p>
             <p>When the fund is authorised and operational, your verified records will appear here. We never show illustrative or projected figures.</p>
         </Empty>
     );

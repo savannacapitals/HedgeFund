@@ -53,14 +53,14 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             <section id="flagship" className="inv-section inv-band" aria-labelledby="flagship-title">
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-6">
-                        <p className="text-sm text-terminal-gold">The proposed fund</p>
+                        <p className="text-sm text-terminal-gold">The fund</p>
                         <h2 id="flagship-title" className="inv-h2 mt-3 text-terminal-text">{FUND.name}</h2>
-                        <div className="mt-6"><ProposedBadge /></div>
+                        <div className="mt-6"><ProposedBadge label="Open to eligible investors" /></div>
                         <p className="mt-8 max-w-xl text-base leading-8 text-terminal-text/85 sm:text-lg">{FUND.description}</p>
                         <p className="mt-5 max-w-xl text-sm leading-7 text-terminal-muted">{FUND.statusNote}</p>
                     </div>
                     <div className="lg:col-span-6">
-                        <h3 className="text-sm text-terminal-muted">Key terms (proposed)</h3>
+                        <h3 className="text-sm text-terminal-muted">Key terms</h3>
                         <dl className="mt-5 divide-y divide-terminal-border border-y border-terminal-border">
                             {KEY_TERMS.map((t) => (
                                 <div key={t.label} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
@@ -175,7 +175,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Research */}
             <section id="research" className="inv-section inv-band" aria-labelledby="research-title">
                 <div className="inv-wrap">
-                    <Heading id="research-title" eyebrow="Research" title="What we are reading and writing" lead="Our published research covers African and global markets. It is general information, not investment advice, and not a recommendation of the proposed fund." />
+                    <Heading id="research-title" eyebrow="Research" title="What we are reading and writing" lead="Our published research covers African and global markets. It is general information, not investment advice, and not a recommendation of the fund." />
                     <div className="mt-14"><ResearchIntegration articles={articles} failed={failed} /></div>
                     <p className="mt-8 text-sm">
                         <a href={`${siteOrigin()}/research`} className="inv-link">Open the research library</a>

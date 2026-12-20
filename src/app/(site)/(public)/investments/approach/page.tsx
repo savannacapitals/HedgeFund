@@ -8,7 +8,7 @@ import { PHILOSOPHY, PROCESS_STEPS } from "@/lib/investments/content";
 export const metadata: Metadata = {
     alternates: { canonical: "/investments/approach" },
     title: "Our approach",
-    description: "The proposed investment philosophy and process behind the Savanna Strategic Opportunities Fund. Proposed; not an offer.",
+    description: "The investment philosophy and process behind the Savanna Strategic Opportunities Fund. Not an offer to the public.",
 };
 
 const FEATURES = [
@@ -28,7 +28,7 @@ export default function ApproachPage() {
 
             <section className="border-t border-terminal-border" aria-labelledby="features-title">
                 <div className="mx-auto max-w-7xl px-6 py-16">
-                    <h2 id="features-title" className="text-sm font-medium text-terminal-gold">How the proposed fund would be run</h2>
+                    <h2 id="features-title" className="text-sm font-medium text-terminal-gold">How the fund is run</h2>
                     <dl className="mt-8 divide-y divide-terminal-border border-y border-terminal-border">
                         {FEATURES.map((f) => (
                             <div key={f.title} className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
