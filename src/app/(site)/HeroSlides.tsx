@@ -13,7 +13,7 @@ type Slide = {
 
 // Add more pictures here. Keep the first one the strongest, because it is the only one loaded with priority.
 const SLIDES: Slide[] = [
-    { src: "/images/nairobi-hero.webp", posWide: "88% 50%", posNarrow: "92% 50%" },
+    { src: "/images/boardroom.webp", posWide: "72% 50%", posNarrow: "66% 45%" },
     { src: "/images/hero-office.webp", posWide: "58% 28%", posNarrow: "56% 22%" },
 ];
 
