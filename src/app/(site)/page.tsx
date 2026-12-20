@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PromoBanner from "@/components/promotions/PromoBanner";
-import { preload } from "react-dom";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import styles from "./homepage.module.css";
+import HeroSlides from "./HeroSlides";
 import { getPublishedArticles } from "@/lib/research/data";
 import { formatDate } from "@/lib/research/format";
 import { getIndicators } from "@/lib/markets/data";
@@ -55,10 +55,6 @@ const coverage = [
 ];
 
 export default async function Home() {
-    // The hero picture is a CSS background, which the browser finds late. Ask for it up front.
-    preload("/images/nairobi-hero.webp", { as: "image", fetchPriority: "high", media: "(min-width: 821px)" });
-    preload("/images/nairobi-hero-sm.webp", { as: "image", fetchPriority: "high", media: "(max-width: 820px)" });
-
     // Both fall back quietly when there is nothing to show or the database cannot be reached.
     const [{ articles }, allRates, allCourses] = await Promise.all([getPublishedArticles(), getIndicators(), getPublicCourses()]);
     // Free courses first, then the rest in the order the catalogue gives them
@@ -72,6 +68,7 @@ export default async function Home() {
             <PromoBanner />
 
             <section className={styles.hero}>
+                <HeroSlides />
                 <div className={styles.heroTexture} aria-hidden="true" />
                 <div className={styles.heroInner}>
                     <div className={styles.heroCopy}>
