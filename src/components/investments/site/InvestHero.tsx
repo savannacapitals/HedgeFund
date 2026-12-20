@@ -5,7 +5,7 @@ import { SHORT_DISCLOSURE } from "@/lib/investments/content";
 /** Full-screen opening of the investments site: Africa at night, the headline, two actions. The header floats above it. */
 export default function InvestHero() {
     return (
-        <section className="inv-hero" aria-labelledby="hero-title">
+        <section className="inv-hero inv-dark" aria-labelledby="hero-title">
             <Image src="/images/africa-night.webp" alt="" fill priority sizes="100vw" quality={85} className="inv-hero-img" />
             <div className="inv-hero-shade" aria-hidden="true" />
 
