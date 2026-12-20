@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
+import ThemeToggle from "@/components/ThemeToggle";
 import { createClient } from "@/lib/supabase/client";
 
 const LINKS = [
@@ -95,6 +96,7 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
                     ) : (
                         <Link href="/login" className={`whitespace-nowrap rounded-full border border-terminal-border px-4 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface ${minimal ? "hidden" : ""}`}>Sign in</Link>
                     )}
+                    <ThemeToggle />
                     <button
                         ref={menuButton}
                         type="button"

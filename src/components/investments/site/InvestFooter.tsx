@@ -5,7 +5,7 @@ import { SHORT_DISCLOSURE } from "@/lib/investments/content";
 export default function InvestFooter({ mainUrl }: { mainUrl: string }) {
     const m = (path: string) => `${mainUrl}${path}`;
     return (
-        <footer className="inv-dark inv-footer border-t border-terminal-gold/30 bg-terminal-bg">
+        <footer className="border-t border-terminal-gold/30 bg-terminal-bg">
             <div className="mx-auto max-w-7xl px-6 py-14 text-sm">
                 <div className="grid gap-8 sm:grid-cols-3">
                     <div>
