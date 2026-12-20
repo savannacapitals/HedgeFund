@@ -21,7 +21,7 @@ insert into public.investment_permissions (role, resource, action) values
   ('investment_admin','compliance','read'), ('investment_admin','compliance','manage'), ('investment_admin','compliance','sign_off'),
   ('compliance_officer','compliance','read'), ('compliance_officer','compliance','manage'), ('compliance_officer','compliance','sign_off'),
   ('operations_officer','compliance','read'), ('operations_officer','compliance','manage'),
-  ('auditor','compliance','read');NPM 
+  ('auditor','compliance','read');
 
 create table public.compliance_items (
   id uuid primary key default gen_random_uuid(),
