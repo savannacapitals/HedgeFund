@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import EnquiryForm from "@/components/investments/EnquiryForm";
 import { Disclosures } from "@/components/investments/Disclosures";
+import Tiers from "@/components/investments/Tiers";
 import ProposedBadge from "@/components/investments/ProposedBadge";
 import ResearchIntegration from "@/components/investments/ResearchIntegration";
 import RevealOnScroll from "./RevealOnScroll";
@@ -73,6 +74,14 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
                             ))}
                         </dl>
                     </div>
+                </div>
+            </section>
+
+            {/* Tiers */}
+            <section id="tiers" className="inv-section" aria-labelledby="tiers-title">
+                <div className="inv-wrap">
+                    <Heading id="tiers-title" eyebrow="Investment tiers" title="Three ways to invest" lead="Minimums are suggested and fees are set by tier. The fund's offering documents take priority over this page." />
+                    <Tiers headingId="tiers-title" />
                 </div>
             </section>
 

@@ -7,7 +7,7 @@ import SectionHeader from "@/components/investments/SectionHeader";
 export const metadata: Metadata = {
     alternates: { canonical: "/investments/fee-calculator" },
     title: "Investment fee calculator",
-    description: "See how management and performance fees change what an investment grows to, using your own assumptions. An illustration only; Savanna's fees are not set.",
+    description: "See how management and performance fees change what an investment grows to, using your own assumptions. An illustration using your own assumptions; Savanna's actual fees are on the fund page.",
 };
 
 export default function FeeCalculatorPage() {
@@ -21,7 +21,7 @@ export default function FeeCalculatorPage() {
                 />
                 <div role="note" className="mt-8 max-w-3xl border-l-2 border-terminal-gold bg-terminal-surface p-5 text-sm leading-7 text-terminal-muted">
                     <strong className="font-semibold text-terminal-text">This is an illustration, not an offer or a forecast.</strong>{" "}
-                    Savanna&apos;s fees, minimums and terms have not been set and remain subject to final documentation and regulatory approval. Nothing here describes a Savanna fund or its fees, and the return you enter is your own assumption.
+                    The numbers that start in the boxes are placeholders, not Savanna&apos;s fees, and the return you enter is your own assumption. Savanna&apos;s actual fees and minimums are on the fund page and in the offering documents.
                 </div>
             </section>
 
