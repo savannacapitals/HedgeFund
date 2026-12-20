@@ -1,30 +1,46 @@
 /*
  * INVESTMENTS SITE THEME (invest.savannacapitals.co.ke)
- * Always dark and cinematic. Re-declares the Tailwind terminal-* tokens for everything inside .invest-theme,
- * so every existing page picks up the deeper palette without changing its markup.
+ * A soft, cool light theme, set in code (no toggle, never follows the visitor's system setting).
+ * Re-declares the Tailwind terminal-* tokens for everything inside .invest-theme, so every page picks up
+ * the palette without changing its markup. The opening picture, the header floating over it, and the footer
+ * keep the deep dark palette through .inv-dark.
  */
 .invest-theme {
+    --t-bg: 244 246 250;       /* cool mist */
+    --t-surface: 255 255 255;
+    --t-border: 221 227 236;
+    --t-muted: 88 100 120;     /* slate */
+    --t-text: 15 23 38;        /* deep navy ink */
+    --t-gold: 125 91 28;       /* champagne, darkened so small text passes contrast on light */
+    --inv-band: 234 239 246;
+    --inv-btn: 15 23 38; --inv-btn-ink: 255 255 255; --inv-btn-hover: 32 46 72;
+    color-scheme: light;
+    background: rgb(var(--t-bg));
+    color: rgb(var(--t-text));
+}
+.inv-dark {
     --t-bg: 6 8 8;
     --t-surface: 13 17 15;
     --t-border: 36 42 38;
     --t-muted: 151 158 151;
     --t-text: 244 241 234;
     --t-gold: 209 172 100;
+    --inv-band: 13 17 15;
+    --inv-btn: 209 172 100; --inv-btn-ink: 10 12 11; --inv-btn-hover: 220 185 114;
     color-scheme: dark;
-    background: rgb(var(--t-bg));
     color: rgb(var(--t-text));
 }
 
 /* Buttons */
 .inv-btn { display: inline-flex; align-items: center; gap: .6rem; border-radius: 999px; padding: .85rem 1.55rem; font-size: .95rem; font-weight: 600; letter-spacing: -.011em; transition: background-color .2s, border-color .2s, transform .2s; }
 .inv-btn:focus-visible { outline: 2px solid rgb(var(--t-gold)); outline-offset: 3px; }
-.inv-btn-primary { background: rgb(var(--t-gold)); color: #0a0c0b; }
-.inv-btn-primary:hover { background: #dcb972; }
-.inv-btn-ghost { border: 1px solid rgba(255, 255, 255, .55); color: rgb(var(--t-text)); background: transparent; }
-.inv-btn-ghost:hover { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .09); }
+.inv-btn-primary { background: rgb(var(--inv-btn)); color: rgb(var(--inv-btn-ink)); }
+.inv-btn-primary:hover { background: rgb(var(--inv-btn-hover)); }
+.inv-btn-ghost { border: 1px solid rgb(var(--t-text) / .5); color: rgb(var(--t-text)); background: transparent; }
+.inv-btn-ghost:hover { border-color: rgb(var(--t-text) / .85); background: rgb(var(--t-text) / .07); }
 
 /* Hero: Africa at night, untouched (no blur, no filter). The copy sits left of the globe on wide screens and low on phones. */
-.inv-hero { position: relative; isolation: isolate; min-height: max(620px, 100svh); display: flex; flex-direction: column; overflow: hidden; background: #0a0b0c; }
+.inv-hero { border-radius: 0 0 clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px); position: relative; isolation: isolate; min-height: max(620px, 100svh); display: flex; flex-direction: column; overflow: hidden; background: #0a0b0c; }
 .inv-hero-img { object-fit: cover; object-position: 76% 58%; z-index: -3; animation: inv-fade-in 2s ease both; }
 .inv-hero-shade { position: absolute; inset: 0; z-index: -2; background:
     linear-gradient(0deg, rgba(6, 8, 8, .92) 0%, rgba(6, 8, 8, 0) 34%),
@@ -54,13 +70,13 @@
     .inv-hero-img, .inv-hero-copy > *, .inv-nav-in { animation: none; }
     .inv-reveal { opacity: 1; transform: none; transition: none; }
 }
-.inv-fact { border-left: 1px solid rgba(255, 255, 255, .16); padding-left: 1.25rem; }
+.inv-fact { border-left: 1px solid rgb(var(--t-text) / .16); padding-left: 1.25rem; }
 
 
 /* Home page sections */
 .inv-section { border-top: 1px solid rgb(var(--t-border)); padding-block: clamp(4.5rem, 9vw, 8rem); }
 .inv-wrap { margin-inline: auto; max-width: 80rem; padding-inline: 1.5rem; }
-.inv-band { background: rgb(var(--t-surface) / .6); }
+.inv-band { background: rgb(var(--inv-band) / .75); }
 .inv-h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.06; font-size: clamp(2rem, 4.6vw, 3.5rem); max-width: 22ch; }
 .inv-link { font-weight: 600; color: rgb(var(--t-gold)); }
 .inv-link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -130,3 +146,9 @@
     .inv-sheet-body { max-width: 40rem; margin-inline: auto; }
     .inv-sheet-link { font-size: 2.25rem; min-height: 76px; }
 }
+
+/* Depth for the light theme: panels sit softly above the page instead of being drawn with hard lines. */
+.invest-theme .border.bg-terminal-surface { border-radius: 14px; box-shadow: 0 1px 2px rgb(15 23 38 / .04), 0 14px 30px -16px rgb(15 23 38 / .16); }
+.invest-theme .inv-dark .border.bg-terminal-surface, .inv-dark.border.bg-terminal-surface { box-shadow: none; }
+/* The footer is deep navy, matching the ink of the light theme, rather than near-black. */
+.inv-footer { --t-bg: 11 17 29; --t-surface: 18 26 42; --t-border: 38 49 69; }

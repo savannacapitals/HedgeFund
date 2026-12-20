@@ -53,6 +53,7 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
     const solid = !home || scrolled || menuOpen;
     // At the very top of the home page only the logo, name and Menu button float over the picture; the rest appears once scrolled.
     const minimal = home && !scrolled;
+    const dark = minimal && !menuOpen;
 
     useEffect(() => {
         supabase.auth.getUser().then(({ data }) => setSignedIn(!!data.user));
@@ -73,7 +74,7 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
 
     return (
         <>
-        <header className={`${home ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b transition-colors duration-300 ${solid ? "border-terminal-border bg-terminal-bg/80 backdrop-blur-md" : "border-transparent bg-transparent"}`}>
+        <header className={`${dark ? "inv-dark" : ""} ${home ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b transition-colors duration-300 ${solid ? "border-terminal-border bg-terminal-bg/80 backdrop-blur-md" : "border-transparent bg-transparent"}`}>
             <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6 md:h-auto">
                 <Link href="/" className={`flex shrink-0 items-center gap-2.5 ${minimal ? "md:py-5" : "md:py-3"}`} aria-label="Savanna Investments home">
                     <BrandMark variant="tree" height={34} className="md:!h-[52px]" />
