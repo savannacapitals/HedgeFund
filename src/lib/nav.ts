@@ -18,7 +18,7 @@ export const MAIN_NAV: NavItem[] = [
             { label: "Our approach", href: "/investments/approach", description: "How we think about investing, and who is behind it" },
             { label: "Strategies", href: "/investments/strategies", description: "The strategies we are proposing" },
             { label: "Risk", href: "/investments/risk", description: "How we think about and limit risk" },
-            { label: "Fee calculator", href: "/investments/fee-calculator", description: "An illustration only. Fees are to be confirmed" },
+            { label: "Fee calculator", href: "/investments/fee-calculator", description: "An illustration only, using your own assumptions" },
             { label: "Investor relations", href: "/investments/investor-relations", description: "Enquiries from investors" },
         ],
     },
@@ -48,7 +48,7 @@ export const MAIN_NAV: NavItem[] = [
         children: [
             { label: "Real return calculator", href: "/tools/real-return", description: "What a rate earns after tax and inflation" },
             { label: "Position size calculator", href: "/tools/position-size", description: "Size a trade, then log it in the journal" },
-            { label: "Fee calculator", href: "/investments/fee-calculator", description: "An illustration of how fees would work" },
+            { label: "Fee calculator", href: "/investments/fee-calculator", description: "An illustration of how fees work" },
         ],
     },
     { label: "Pricing", href: "/pricing" },

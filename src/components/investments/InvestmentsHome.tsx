@@ -2,6 +2,7 @@ import Link from "next/link";
 import EnquiryForm from "@/components/investments/EnquiryForm";
 import { Disclosures } from "@/components/investments/Disclosures";
 import KeyTerms from "@/components/investments/KeyTerms";
+import Tiers from "@/components/investments/Tiers";
 import ProposedBadge from "@/components/investments/ProposedBadge";
 import ResearchIntegration from "@/components/investments/ResearchIntegration";
 import SectionHeader from "@/components/investments/SectionHeader";
@@ -96,6 +97,14 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
                         <h3 className="mb-4 text-sm font-medium text-terminal-emerald">Key terms</h3>
                         <KeyTerms />
                     </div>
+                </div>
+            </section>
+
+            {/* Tiers */}
+            <section id="tiers" className={section} aria-labelledby="tiers-title">
+                <div className={wrap}>
+                    <SectionHeader id="tiers-title" eyebrow="Investment tiers" title="Three ways to invest" lead="Minimums are suggested and fees are set by tier. The fund's offering documents take priority over this page." />
+                    <Tiers headingId="tiers-title" />
                 </div>
             </section>
 

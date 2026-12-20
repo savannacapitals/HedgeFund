@@ -42,11 +42,21 @@ export const KEY_TERMS: { label: string; value: string; settled: boolean }[] = [
     { label: "Accounting", value: "Multi-currency, one functional currency per fund", settled: true },
     { label: "Target investors", value: "Eligible private and sophisticated investors, subject to the applicable legal framework", settled: true },
     { label: "Domicile", value: "Mauritius", settled: true },
-    { label: "Regulatory authorisation", value: "Authorised in Mauritius", settled: true },
-    { label: "Minimum subscription", value: ON_ENQUIRY, settled: false },
-    { label: "Fees and expenses", value: ON_ENQUIRY, settled: false },
+    { label: "Regulatory authorisation", value: "Authorised in Mauritius by the Financial Services Commission (FSC)", settled: true },
+    { label: "Minimum subscription", value: "Suggested minimums are set by tier. See the tiers below.", settled: true },
+    { label: "Fees and expenses", value: "Management and performance fees are set by tier. See the tiers below.", settled: true },
     { label: "Term and exit arrangements", value: ON_ENQUIRY, settled: false },
     { label: "Fund size and performance", value: "Not published on this site", settled: false },
+];
+
+/**
+ * Investment tiers, exactly as supplied by the founder (20 Dec 2026). Figures are suggested minimums and the
+ * fees for each tier; the fund's offering documents take priority. Do not edit a figure without the founder.
+ */
+export const TIERS: { name: string; minimum: string; fee: string; performance: string; reporting: string; suitable: string }[] = [
+    { name: "Savanna Emerging Investors", minimum: "KES 100,000", fee: "2.0% a year", performance: "None", reporting: "Quarterly", suitable: "Individuals building investment portfolios." },
+    { name: "Savanna Private Wealth", minimum: "KES 1,000,000", fee: "1.5% a year", performance: "15% of eligible profits", reporting: "Monthly", suitable: "High-net-worth individuals and professionals." },
+    { name: "Savanna Institutional", minimum: "KES 10,000,000", fee: "1.0% a year", performance: "Negotiable, typically 10% to 15%", reporting: "Monthly, with customised reporting", suitable: "Family offices, corporates and institutional investors." },
 ];
 
 export const PHILOSOPHY = {
@@ -264,7 +274,7 @@ export const ENQUIRY_NEXT_STEPS = [
 export const DISCLOSURES = [
     "The Savanna Strategic Opportunities Fund is authorised in Mauritius and open to eligible investors by application.",
     "Nothing on these pages is an offer, invitation or solicitation to buy or subscribe for any fund interest or other financial product, in any jurisdiction where that would be unlawful. Investment is made only under the fund's offering documents and agreements, and only by eligible investors.",
-    "Strategies, terms, fees, minimums and eligibility are set out in the fund's documents, which take priority over anything on these pages. They may change.",
+    "Strategies, terms, fees, minimums and eligibility are set out in the fund's offering documents, which take priority over anything on these pages. Suggested minimums and fees may change.",
     "No investment performance, assets under management, holdings or investor numbers are presented on these pages.",
     "Investing involves risk, including the loss of all capital. A closed-ended fund does not provide ordinary on-demand redemption. Past performance is not a reliable indicator of future results.",
     "This material is general information. It is not investment, legal, tax or accounting advice and does not consider your circumstances. Seek independent professional advice.",

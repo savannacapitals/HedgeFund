@@ -1,6 +1,6 @@
 /**
  * Fee illustration. Pure arithmetic on the visitor's OWN assumptions; it is not a forecast and it does not
- * describe any Savanna fund or fee (Savanna's fees are not set). Used by the public fee calculator.
+ * describe any Savanna fund or fee. Used by the public fee calculator.
  *
  * Each year, on the opening value V:
  *   gross gain      = V x return

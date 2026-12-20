@@ -31,7 +31,7 @@ const STANDARDS = [
     },
     {
         title: "What we do not do",
-        body: "We do not take investment deposits or hold client assets. The Savanna Strategic Opportunities Fund is a proposal only: its fees and terms are not set and it is not an offer.",
+        body: "We do not take deposits through this website, and nothing on it is an offer to the public. The Savanna Strategic Opportunities Fund is open to eligible investors by application, under its offering documents.",
     },
 ];
 
