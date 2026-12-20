@@ -7,7 +7,7 @@ import { GOVERNANCE, PRINCIPAL_RISKS, RISK_FRAMEWORK } from "@/lib/investments/c
 export const metadata: Metadata = {
     alternates: { canonical: "/investments/risk" },
     title: "Risk",
-    description: "Principal risks of the proposed Savanna Strategic Opportunities Fund and the risk and governance framework being designed around it.",
+    description: "Principal risks of the Savanna Strategic Opportunities Fund and the risk and governance framework being designed around it.",
 };
 
 export default function RiskPage() {
@@ -17,7 +17,7 @@ export default function RiskPage() {
                 <SectionHeader level={1}
                     eyebrow="Risk"
                     title="The risks of investing"
-                    lead="Investing involves risk, including the loss of all capital. The list below describes the principal risks of the proposed fund. It is not exhaustive, and the final documentation would contain the definitive risk disclosures."
+                    lead="Investing involves risk, including the loss of all capital. The list below describes the principal risks of the fund. It is not exhaustive, and the final documentation would contain the definitive risk disclosures."
                 />
             </section>
 

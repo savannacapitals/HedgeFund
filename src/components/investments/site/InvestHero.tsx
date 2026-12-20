@@ -14,10 +14,10 @@ export default function InvestHero() {
                     Investing in African and global markets.
                 </h1>
                 <p className="mt-7 max-w-xl text-base leading-8 text-terminal-text/80 sm:text-lg">
-                    Savanna Capitals is setting up a multi-asset fund from Nairobi. It is not yet authorised and is not taking investor money. Here is how it is meant to work.
+                    Savanna Capitals, based in Nairobi, manages a multi-asset fund that is authorised in Mauritius and open to eligible investors. Here is how it works.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3">
-                    <a href="#flagship" className="inv-btn inv-btn-primary">About the proposed fund</a>
+                    <a href="#flagship" className="inv-btn inv-btn-primary">About the fund</a>
                     <a href="#enquiries" className="inv-btn inv-btn-ghost">Make an enquiry</a>
                 </div>
             </div>

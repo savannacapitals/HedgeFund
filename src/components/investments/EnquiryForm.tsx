@@ -155,7 +155,7 @@ export default function EnquiryForm({
                 <label className="flex items-start gap-3 text-sm leading-6 text-terminal-muted">
                     <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[rgb(var(--t-gold))]" aria-invalid={!!err("consent")} aria-describedby={describedBy("consent")} />
                     <span>
-                        I understand this is an enquiry only. The Savanna Strategic Opportunities Fund is proposed, is not open for subscription, and nothing here is an offer. I agree that Savanna Capitals may use these details to respond to my enquiry.
+                        I understand this is an enquiry only. The Savanna Strategic Opportunities Fund is open to eligible investors, but nothing here is an offer and no money, documents or applications are accepted through this form. I agree that Savanna Capitals may use these details to respond to my enquiry.
                     </span>
                 </label>
                 {err("consent") && <p id="consent-error" className="mt-1.5 text-xs text-red-400">{err("consent")}</p>}

@@ -7,7 +7,7 @@ import { ENQUIRY_NEXT_STEPS, ENQUIRY_NOT_REQUESTED } from "@/lib/investments/con
 export const metadata: Metadata = {
     alternates: { canonical: "/investments/investor-relations" },
     title: "Investor relations",
-    description: "Register a private enquiry about the proposed Savanna Strategic Opportunities Fund. Enquiries only: no investments or deposits are accepted.",
+    description: "Register a private enquiry about the Savanna Strategic Opportunities Fund. Enquiries only: no investments or deposits are accepted.",
 };
 
 export default function InvestorRelationsPage() {
@@ -18,7 +18,7 @@ export default function InvestorRelationsPage() {
                 <SectionHeader level={1}
                     eyebrow="Investor relations"
                     title="Private enquiries"
-                    lead="The Savanna Strategic Opportunities Fund is proposed and is not open for subscription. If you are an eligible private or sophisticated investor and would like to be kept informed, you can register your interest below."
+                    lead="The Savanna Strategic Opportunities Fund is open to eligible investors. If you are an eligible private or sophisticated investor, register your interest below and we will tell you the next steps. This form takes enquiries only, not subscriptions, deposits or documents."
                 />
             </section>
 

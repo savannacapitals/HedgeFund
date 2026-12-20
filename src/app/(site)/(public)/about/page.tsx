@@ -67,13 +67,13 @@ export default function AboutPage() {
                 </h1>
                 <p className="mt-6 max-w-3xl text-base leading-8 text-terminal-muted">
                     Savanna Capitals is an investment and financial research firm based in Nairobi, Kenya. We publish research on African and global markets, teach
-                    investing and trading through Savanna Academy, and are developing a proposed multi-asset fund. Our aim is simple: help people see markets more
+                    investing and trading through Savanna Academy, and run a multi-asset fund authorised in Mauritius. Our aim is simple: help people see markets more
                     clearly and make their own decisions with better information.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
                     <Link href="/research" className="text-terminal-emerald hover:underline">Read our research</Link>
                     <Link href="/academy" className="text-terminal-emerald hover:underline">Explore the Academy</Link>
-                    <Link href="/investments" className="text-terminal-emerald hover:underline">See the proposed fund</Link>
+                    <Link href="/investments" className="text-terminal-emerald hover:underline">See the fund</Link>
                     <Link href="/faq" className="text-terminal-emerald hover:underline">Read the FAQ</Link>
                 </div>
             </section>
