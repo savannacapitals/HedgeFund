@@ -34,16 +34,12 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
     useEffect(() => {
         if (!menuOpen) return;
         const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeMenu(true); };
-        const wide = window.matchMedia("(min-width: 768px)");
-        const onWide = () => { if (wide.matches) closeMenu(); };
         const previous = document.body.style.overflow;
         document.body.style.overflow = "hidden";
         document.addEventListener("keydown", onKey);
-        wide.addEventListener("change", onWide);
         return () => {
             document.body.style.overflow = previous;
             document.removeEventListener("keydown", onKey);
-            wide.removeEventListener("change", onWide);
         };
     }, [menuOpen, closeMenu]);
 
@@ -55,6 +51,8 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
     const solid = !home || scrolled || menuOpen;
+    // At the very top of the home page only the logo, name and Menu button float over the picture; the rest appears once scrolled.
+    const minimal = home && !scrolled;
 
     useEffect(() => {
         supabase.auth.getUser().then(({ data }) => setSignedIn(!!data.user));
@@ -75,44 +73,46 @@ export default function InvestHeader({ mainUrl, disclosure }: { mainUrl: string;
 
     return (
         <>
-        <header className={`${home ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b transition-colors duration-300 ${solid ? "border-terminal-border bg-terminal-bg/80 backdrop-blur-md" : "border-transparent bg-gradient-to-b from-black/50 to-transparent"}`}>
+        <header className={`${home ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b transition-colors duration-300 ${solid ? "border-terminal-border bg-terminal-bg/80 backdrop-blur-md" : "border-transparent bg-transparent"}`}>
             <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6 md:h-auto">
-                <Link href="/" className="flex shrink-0 items-center gap-2.5 md:py-3" aria-label="Savanna Investments home">
+                <Link href="/" className={`flex shrink-0 items-center gap-2.5 ${minimal ? "md:py-5" : "md:py-3"}`} aria-label="Savanna Investments home">
                     <BrandMark variant="tree" height={34} className="md:!h-[52px]" />
-                    <span className="hidden text-sm font-semibold tracking-tight text-terminal-text sm:inline">Savanna Investments</span>
+                    <span className={`${minimal ? "inline" : "hidden sm:inline"} text-sm font-semibold tracking-tight text-terminal-text`}>Savanna Investments</span>
                 </Link>
-                <nav aria-label="Investments" className="hidden flex-1 items-center gap-1 md:flex">
+                <nav aria-label="Investments" className={`flex-1 items-center gap-1 ${minimal ? "hidden" : "hidden md:flex inv-nav-in"}`}>
                     {LINKS.map((l) => (
                         <Link key={l.href} href={l.href} className={link(active(l.href))} aria-current={active(l.href) ? "page" : undefined}>{l.label}</Link>
                     ))}
                 </nav>
                 <div className="ml-auto flex items-center gap-1.5 text-sm sm:gap-2">
-                    <a href={mainUrl} className="hidden px-2 py-2 text-terminal-muted hover:text-terminal-text lg:block">Savanna Capitals</a>
+                    <a href={mainUrl} className={`px-2 py-2 text-terminal-muted hover:text-terminal-text ${minimal ? "hidden" : "hidden lg:block"}`}>Savanna Capitals</a>
                     {signedIn ? (
                         <>
-                            <Link href="/investor" className="hidden px-2 py-2 text-terminal-muted hover:text-terminal-text md:block">Investor portal</Link>
-                            <button type="button" onClick={signOut} className="hidden whitespace-nowrap rounded-full border border-terminal-border px-4 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface md:block">Sign out</button>
+                            <Link href="/investor" className={`px-2 py-2 text-terminal-muted hover:text-terminal-text ${minimal ? "hidden" : "hidden md:block"}`}>Investor portal</Link>
+                            <button type="button" onClick={signOut} className={`whitespace-nowrap rounded-full border border-terminal-border px-4 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface ${minimal ? "hidden" : "hidden md:block"}`}>Sign out</button>
                         </>
                     ) : (
-                        <Link href="/login" className="whitespace-nowrap rounded-full border border-terminal-border px-4 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface">Sign in</Link>
+                        <Link href="/login" className={`whitespace-nowrap rounded-full border border-terminal-border px-4 py-1.5 font-medium text-terminal-text hover:bg-terminal-surface ${minimal ? "hidden" : ""}`}>Sign in</Link>
                     )}
                     <button
                         ref={menuButton}
                         type="button"
-                        className="inv-menu-btn md:hidden"
+                        className="inv-menu-btn"
+                        data-minimal={minimal}
                         aria-expanded={menuOpen}
                         aria-controls="invest-menu"
                         aria-label={menuOpen ? "Close menu" : "Open menu"}
                         onClick={() => setMenuOpen((v) => !v)}
                     >
-                        <span aria-hidden="true" className="inv-menu-icon" data-open={menuOpen} />
+                        <span className="inv-menu-label" aria-hidden="true">Menu</span>
+                        <span className="inv-menu-ico" aria-hidden="true"><span className="inv-menu-icon" data-open={menuOpen} /></span>
                     </button>
                 </div>
             </div>
         </header>
 
-        {/* Full-screen menu for phones: large tap targets, the sign-in action kept in reach, no sideways scrolling. */}
-        <div id="invest-menu" className="inv-sheet md:hidden" data-open={menuOpen} role="dialog" aria-modal="true" aria-label="Menu" inert={!menuOpen}>
+        {/* Full-screen menu: large tap targets, sign-in in reach, no sideways scrolling. Opened from the Menu button. */}
+        <div id="invest-menu" className="inv-sheet" data-open={menuOpen} role="dialog" aria-modal="true" aria-label="Menu" inert={!menuOpen}>
             <nav aria-label="Investments sections" className="inv-sheet-body">
                 <ul>
                     {LINKS.map((l, i) => (

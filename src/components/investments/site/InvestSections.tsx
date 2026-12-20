@@ -4,6 +4,7 @@ import EnquiryForm from "@/components/investments/EnquiryForm";
 import { Disclosures } from "@/components/investments/Disclosures";
 import ProposedBadge from "@/components/investments/ProposedBadge";
 import ResearchIntegration from "@/components/investments/ResearchIntegration";
+import RevealOnScroll from "./RevealOnScroll";
 import { FUND, GOVERNANCE, KEY_TERMS, PHILOSOPHY, PROCESS_STEPS, RISK_FRAMEWORK, STRATEGIES, STRATEGY_STATUS_LABEL } from "@/lib/investments/content";
 import { TEAM, TEAM_NOTE } from "@/lib/team";
 import { siteOrigin } from "@/lib/seo/site";
@@ -29,6 +30,7 @@ const TextLink = ({ href, children }: { href: string; children: React.ReactNode 
 export default function InvestSections({ articles, failed, contactEmail }: { articles: ResearchSummary[]; failed: boolean; contactEmail: string }) {
     return (
         <>
+            <RevealOnScroll />
             {/* Philosophy */}
             <section id="philosophy" className="inv-section" aria-labelledby="philosophy-title">
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
