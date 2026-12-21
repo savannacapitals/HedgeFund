@@ -11,5 +11,5 @@ export default function FundPicker({ funds, current, base }: { funds: Record<str
 }
 
 export function SimulatedNote() {
-    return <p className="rounded border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-[11px] text-terminal-muted"><span className="font-mono uppercase tracking-wider text-terminal-gold">Simulated · </span>The fund is proposed. Everything recorded here is marked simulated and is never shown to investors.</p>;
+    return <p className="rounded border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-[11px] text-terminal-muted"><span className="font-mono uppercase tracking-wider text-terminal-gold">Simulated · </span>Everything recorded here is marked simulated and is never shown to investors until operational recording is switched on.</p>;
 }

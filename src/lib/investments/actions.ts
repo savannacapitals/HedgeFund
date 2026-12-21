@@ -45,6 +45,8 @@ export const ACTIONS = {
     create_fund: { rpc: "create_fund", permission: ["funds", "create"], label: "Create fund", success: "Fund created (status: proposed).",
         fields: [f("name", "p_name", "text", "Fund name", { max: 120 }), f("slug", "p_slug", "text", "URL slug", { max: 60, help: "lower-case, hyphens" }), opt("description", "p_description", "text", "Description", { max: 1000, multiline: true }),
             opt("functionalCurrency", "p_functional_currency", "text", "Functional currency", { ...CUR, help: "default KES" }), opt("inceptionDate", "p_effective_from", "date", "Inception date")] },
+    activate_fund: { rpc: "activate_fund", permission: ["funds", "activate"], label: "Activate fund", success: "Fund activated.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("effectiveDate", "p_effective_date", "date", "Effective date")] },
     set_fund_fx_max_age: { rpc: "set_fund_fx_max_age", permission: ["funds", "manage"], label: "Set FX rate max age", success: "Saved.",
         fields: [f("fundId", "p_fund", "uuid", "Fund"), f("days", "p_days", "int", "Maximum age (days)", { min: 0, max: 30 })] },
     set_fund_price_max_age: { rpc: "set_fund_price_max_age", permission: ["funds", "manage"], label: "Set price max age", success: "Saved.",

@@ -12,9 +12,9 @@ export interface FormContext { accounts?: Opt[]; instruments?: Opt[]; fxRates?: 
  * `selects` turns an id field into a dropdown. Values are sent as strings so no float ever enters the request.
  */
 export default function ActionForm({
-    action, hidden = {}, selects = {}, defaults = {}, context = {}, submitLabel, className = "",
+    action, hidden = {}, selects = {}, defaults = {}, context = {}, submitLabel, confirm, className = "",
 }: {
-    action: ActionKey; hidden?: Record<string, unknown>; selects?: Record<string, Opt[]>; defaults?: Record<string, string>; context?: FormContext; submitLabel?: string; className?: string;
+    action: ActionKey; hidden?: Record<string, unknown>; selects?: Record<string, Opt[]>; defaults?: Record<string, string>; context?: FormContext; submitLabel?: string; confirm?: string; className?: string;
 }) {
     const spec = ACTIONS[action];
     const a = useAction();
@@ -35,6 +35,7 @@ export default function ActionForm({
             className={`grid gap-3 ${className}`}
             onSubmit={async (e) => {
                 e.preventDefault();
+                if (confirm && !window.confirm(confirm)) return;
                 const body: Record<string, unknown> = { ...hidden };
                 for (const f of fields) body[f.name] = f.kind === "bool" ? values[f.name] === "true" : values[f.name];
                 const ok = await a.run(`/api/admin/investments/fa/${action}`, body, { success: spec.success });

@@ -48,10 +48,19 @@ test("data_status and source references can never be chosen by the client", () =
     assert.equal(args.p_source_type, null);
 });
 
-test("no action can activate a fund", () => {
-    for (const [key, spec] of specs) { assert.ok(!/activate_fund|set_fund_status/.test(key + spec.rpc), key); }
-    assert.ok(!isActionKey("activate_fund"));
-    assert.ok(!/update public\.funds set status/i.test(sql.replace(/--.*$/gm, "")), "no migration function sets a fund's status");
+test("activating a fund is the only way a fund's status changes, and only investment_admin holds it", () => {
+    for (const [key, spec] of specs) { assert.ok(!/set_fund_status/.test(key + spec.rpc), key); if (/activate/.test(key)) assert.equal(key, "activate_fund"); }
+    assert.deepEqual(ACTIONS.activate_fund.permission, ["funds", "activate"]);
+    for (const [role, perms] of Object.entries(PERMISSION_MATRIX)) assert.equal(perms.includes("funds:activate"), role === "investment_admin", role);
+    const files = fs.readdirSync(migDir).filter((f) => f.endsWith(".sql")).sort();
+    for (const f of files) {
+        const body = fs.readFileSync(path.join(migDir, f), "utf8").replace(/--.*$/gm, "");
+        const sets = /update public\.funds set status/i.test(body);
+        assert.equal(sets, f.startsWith("00041_"), `${f}: only 00041 may set a fund's status`);
+    }
+    const fn = fs.readFileSync(path.join(migDir, "00041_activate_fund.sql"), "utf8");
+    assert.match(fn, /v_status <> 'proposed'/, "one-way: only a proposed fund can be activated");
+    assert.doesNotMatch(fn.replace(/--.*$/gm, ""), /set status = 'proposed'/i, "nothing sets a fund back to proposed");
 });
 
 const U = "11111111-1111-4111-8111-111111111111";
