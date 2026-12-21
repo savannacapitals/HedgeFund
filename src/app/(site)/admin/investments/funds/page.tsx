@@ -26,6 +26,7 @@ export default async function FundsPage() {
                     cols={[
                         { h: "Name", render: (r) => <span className="font-semibold">{r.name}</span> },
                         { h: "Status", render: (r) => <Pill tone={r.status === "active" ? "good" : "warn"}>{r.status}</Pill> },
+                        { h: "Records", render: (r) => r.recording_mode === "operational" ? <Pill tone="good">Operational since {r.recording_started_on}</Pill> : <Pill tone="warn">Simulated</Pill> },
                         { h: "Functional currency", render: (r) => func(r.id) },
                         { h: "FX max age", render: (r) => `${r.fx_max_age_days} d` },
                         { h: "Price max age", render: (r) => `${r.price_max_age_days} d` },
@@ -36,13 +37,20 @@ export default async function FundsPage() {
                                     <ActionForm action="activate_fund" hidden={{ fundId: r.id }} submitLabel="Activate fund" confirm={`Activate ${r.name}? This cannot be undone from the app.`} />
                                 </div>
                             </details>) : (r.activated_on ? <span className="text-xs text-terminal-muted">Active since {r.activated_on}</span> : null) }] : []),
+                        ...(can(p.access, "funds" as any, "activate") ? [{ h: "Real records", render: (r: any) => r.status === "active" && r.recording_mode !== "operational" ? (
+                            <details><summary className="cursor-pointer text-terminal-gold">Start</summary>
+                                <div className="mt-2 grid max-w-xs gap-2">
+                                    <p className="text-xs text-terminal-muted">From the effective date, everything recorded for this fund is real and can reach verified investors once approved and published. Earlier simulated records stay hidden and are never converted. This cannot be undone from the app.</p>
+                                    <ActionForm action="start_operational_recording" hidden={{ fundId: r.id }} submitLabel="Start operational recording" confirm={`Start operational recording for ${r.name}? New records will be real. This cannot be undone from the app.`} />
+                                </div>
+                            </details>) : null }] : []),
                         ...(can(p.access, "funds" as any, "manage") ? [{ h: "Limits", render: (r: any) => (
                             <details><summary className="cursor-pointer text-terminal-gold">Edit</summary>
                                 <div className="mt-2 grid gap-2"><ActionForm action="set_fund_fx_max_age" hidden={{ fundId: r.id }} defaults={{ days: String(r.fx_max_age_days) }} submitLabel="Save FX age" />
                                     <ActionForm action="set_fund_price_max_age" hidden={{ fundId: r.id }} defaults={{ days: String(r.price_max_age_days) }} submitLabel="Save price age" /></div>
                             </details>) }] : []),
                     ]} />
-                <p className="mt-3 text-xs text-terminal-muted">A fund is created as <b>proposed</b>. An administrator then activates it once, with an effective date. Activation is recorded in the audit log and cannot be undone from the app.</p>
+                <p className="mt-3 text-xs text-terminal-muted">A fund is created as <b>proposed</b>. An administrator then activates it once, with an effective date, and later starts operational recording. Records stay simulated and hidden from investors until recording is started. Both steps are audited and cannot be undone from the app.</p>
             </Section>
             {can(p.access, "funds" as any, "create") && <Section title="Create a fund"><ActionForm action="create_fund" defaults={{ functionalCurrency: "KES" }} /></Section>}
 

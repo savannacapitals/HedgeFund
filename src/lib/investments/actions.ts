@@ -47,6 +47,8 @@ export const ACTIONS = {
             opt("functionalCurrency", "p_functional_currency", "text", "Functional currency", { ...CUR, help: "default KES" }), opt("inceptionDate", "p_effective_from", "date", "Inception date")] },
     activate_fund: { rpc: "activate_fund", permission: ["funds", "activate"], label: "Activate fund", success: "Fund activated.",
         fields: [f("fundId", "p_fund", "uuid", "Fund"), f("effectiveDate", "p_effective_date", "date", "Effective date")] },
+    start_operational_recording: { rpc: "start_operational_recording", permission: ["funds", "activate"], label: "Start operational recording", success: "Operational recording is on for this fund.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("effectiveDate", "p_effective_date", "date", "Effective date")] },
     set_fund_fx_max_age: { rpc: "set_fund_fx_max_age", permission: ["funds", "manage"], label: "Set FX rate max age", success: "Saved.",
         fields: [f("fundId", "p_fund", "uuid", "Fund"), f("days", "p_days", "int", "Maximum age (days)", { min: 0, max: 30 })] },
     set_fund_price_max_age: { rpc: "set_fund_price_max_age", permission: ["funds", "manage"], label: "Set price max age", success: "Saved.",
