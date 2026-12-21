@@ -56,9 +56,9 @@ test("can() reads the snapshot and defaults to deny", () => {
 
 test("Phase 3 separation of duties is built into the matrix", () => {
     const has = (r: keyof typeof PERMISSION_MATRIX, p: string) => PERMISSION_MATRIX[r].includes(p);
-    // Nobody but the administrator can create funds or manage currencies; no role can activate a fund.
+    // Nobody but the administrator can create or activate funds, or manage currencies.
     for (const r of INVESTMENT_ROLES) assert.equal(has(r, "funds:create"), r === "investment_admin");
-    for (const r of INVESTMENT_ROLES) assert.ok(!PERMISSION_MATRIX[r].some((p) => p === "funds:activate"));
+    for (const r of INVESTMENT_ROLES) assert.equal(has(r, "funds:activate"), r === "investment_admin");
     // Operations prepares; it never approves or posts.
     for (const p of ["commitments:approve", "capital_calls:approve", "subscriptions:approve", "journals:post", "fx_rates:approve", "capital_receipts:confirm"]) assert.ok(!has("operations_officer", p), p);
     // Accountants keep the books but do not approve commitments or subscriptions, and cannot issue units.

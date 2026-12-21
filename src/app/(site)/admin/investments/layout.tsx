@@ -36,8 +36,8 @@ export default async function InvestmentsAdminLayout({ children }: { children: R
         <div className="space-y-2">
             <AdminPageHeader
                 eyebrow="Investment management"
-                title="Savanna Strategic Opportunities Fund (proposed)"
-                description="Internal terminal. The fund is proposed and not operational. Nothing here accepts investor money."
+                title="Savanna Strategic Opportunities Fund"
+                description="Internal terminal. Records entered here are simulated and hidden from investors until operational recording is switched on. Nothing here accepts investor money."
             />
             <InvestmentsAdminNav items={items} />
             {children}

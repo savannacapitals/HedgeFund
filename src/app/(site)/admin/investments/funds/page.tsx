@@ -29,13 +29,20 @@ export default async function FundsPage() {
                         { h: "Functional currency", render: (r) => func(r.id) },
                         { h: "FX max age", render: (r) => `${r.fx_max_age_days} d` },
                         { h: "Price max age", render: (r) => `${r.price_max_age_days} d` },
+                        ...(can(p.access, "funds" as any, "activate") ? [{ h: "Activate", render: (r: any) => r.status === "proposed" ? (
+                            <details><summary className="cursor-pointer text-terminal-gold">Activate</summary>
+                                <div className="mt-2 grid max-w-xs gap-2">
+                                    <p className="text-xs text-terminal-muted">Activating allows operational records for this fund. It cannot be undone from the app. Choose the date the fund became active.</p>
+                                    <ActionForm action="activate_fund" hidden={{ fundId: r.id }} submitLabel="Activate fund" confirm={`Activate ${r.name}? This cannot be undone from the app.`} />
+                                </div>
+                            </details>) : (r.activated_on ? <span className="text-xs text-terminal-muted">Active since {r.activated_on}</span> : null) }] : []),
                         ...(can(p.access, "funds" as any, "manage") ? [{ h: "Limits", render: (r: any) => (
                             <details><summary className="cursor-pointer text-terminal-gold">Edit</summary>
                                 <div className="mt-2 grid gap-2"><ActionForm action="set_fund_fx_max_age" hidden={{ fundId: r.id }} defaults={{ days: String(r.fx_max_age_days) }} submitLabel="Save FX age" />
                                     <ActionForm action="set_fund_price_max_age" hidden={{ fundId: r.id }} defaults={{ days: String(r.price_max_age_days) }} submitLabel="Save price age" /></div>
                             </details>) }] : []),
                     ]} />
-                <p className="mt-3 text-xs text-terminal-muted">A fund can only be created as <b>proposed</b>. There is no control in the app to activate a fund; that is a separate, explicitly approved step.</p>
+                <p className="mt-3 text-xs text-terminal-muted">A fund is created as <b>proposed</b>. An administrator then activates it once, with an effective date. Activation is recorded in the audit log and cannot be undone from the app.</p>
             </Section>
             {can(p.access, "funds" as any, "create") && <Section title="Create a fund"><ActionForm action="create_fund" defaults={{ functionalCurrency: "KES" }} /></Section>}
 
