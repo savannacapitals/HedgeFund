@@ -19,7 +19,7 @@ async function read(table: string, cols: string, opts: { order?: [string, boolea
     return { data: (data as Row[]) || [], error: !!error };
 }
 
-export const listFunds = () => read("funds", "id, name, slug, status, fx_max_age_days, price_max_age_days, created_at", { order: ["created_at", true] });
+export const listFunds = () => read("funds", "id, name, slug, status, recording_mode, recording_started_on, activated_on, fx_max_age_days, price_max_age_days, created_at", { order: ["created_at", true] });
 export const listFundSettings = () => read("fund_currency_settings", "fund_id, functional_currency, effective_from, effective_to", { order: ["effective_from", false] });
 export const listCurrencies = () => read("currencies", "code, name, minor_unit, is_active", { order: ["code", true] });
 export const listFxRates = () => read("fx_rates", "id, base_currency, quote_currency, rate::text, effective_date, source, rate_type, version, data_status, approval_status, created_by, approved_by", { order: ["effective_date", false] });

@@ -63,6 +63,16 @@ test("activating a fund is the only way a fund's status changes, and only invest
     assert.doesNotMatch(fn.replace(/--.*$/gm, ""), /set status = 'proposed'/i, "nothing sets a fund back to proposed");
 });
 
+test("operational recording is a per-fund, one-way, administrator-only switch and the client never picks a status", () => {
+    assert.deepEqual(ACTIONS.start_operational_recording.permission, ["funds", "activate"]);
+    const body = fs.readFileSync(path.join(migDir, "00042_operational_recording.sql"), "utf8").replace(/--.*$/gm, "");
+    assert.match(body, /coalesce\(nullif\(btrim\(p_requested\), ''\), v_mode\)/, "a blank request follows the fund's recording mode");
+    assert.match(body, /v_mode <> 'simulated'/, "one-way: only a simulated fund can be switched");
+    assert.match(body, /check \(recording_mode = 'simulated' or status = 'active'\)/, "operational needs an active fund");
+    assert.doesNotMatch(body, /set recording_mode = 'simulated'/i, "nothing switches a fund back");
+    for (const spec of Object.values(ACTIONS) as ActionSpec[]) assert.ok(!spec.fields.some((f) => /data_?status|recording_?mode/i.test(f.name)));
+});
+
 const U = "11111111-1111-4111-8111-111111111111";
 const L = { accountId: U, side: "debit", amount: "10.00", currency: "KES" };
 
