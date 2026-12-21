@@ -47,7 +47,7 @@ export async function requireInvestor(): Promise<{ profile: ProfileRow; blocked?
         if (preview) return { blocked: preview };
     }
     if (st.kind === "not_linked") return { blocked: <Panel title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation after verification.</p><p><Link className="text-terminal-emerald" href="/investments">About the fund</Link></p></Panel> };
-    if (st.kind === "not_verified") return { blocked: <Panel title="Verification in progress"><p>{VERIFICATION_COPY[st.profile.verification_status] || "Your verification is not complete."}</p><p>Holdings, performance and statements appear here once you are verified and the fund is operational.</p><p><Link className="text-terminal-emerald" href="/investor/verification">Send your verification documents</Link></p></Panel> };
+    if (st.kind === "not_verified") return { blocked: <Panel title="Verification in progress"><p>{VERIFICATION_COPY[st.profile.verification_status] || "Your verification is not complete."}</p><p>Holdings, performance and statements appear here once you are verified and units have been issued to your account.</p><p><Link className="text-terminal-emerald" href="/investor/verification">Send your verification documents</Link></p></Panel> };
     return { profile: st.profile };
 }
 
@@ -58,8 +58,8 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 export function NotOperational() {
     return (
         <Empty title="Nothing to show yet">
-            <p>{FUND_NAME} is open to eligible investors. There are no holdings, transactions or performance figures on your account yet.</p>
-            <p>When the fund is authorised and operational, your verified records will appear here. We never show illustrative or projected figures.</p>
+            <p>There are no holdings, transactions or performance figures on your account yet.</p>
+            <p>They appear here once units in the {FUND_NAME} have been issued to your account and recorded by Savanna. We never show illustrative or projected figures.</p>
         </Empty>
     );
 }
