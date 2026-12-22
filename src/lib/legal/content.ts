@@ -36,7 +36,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
                 paragraphs: [
                     "Savanna Capitals publishes market research and runs Savanna Academy, which teaches trading and investment skills. We also offer private tutoring and a paid online class called The Killzone Journal.",
                     "Everything we publish or teach is education and general information. It is not investment, legal, tax or accounting advice, and it does not take your personal situation into account. See our Disclaimer for more.",
-                    "Any investment fund shown on this website is proposed only. It is not an offer to invest, nothing here is a solicitation, and no fund is available until the necessary approvals and documents are in place.",
+                    "The Savanna Strategic Opportunities Fund is authorised in Mauritius and open to eligible investors by application. Nothing on this website is an offer or a solicitation. Investment is made only under the fund's offering documents.",
                 ],
             },
             {
@@ -332,9 +332,9 @@ export const LEGAL_DOCS: LegalDoc[] = [
                 ],
             },
             {
-                heading: "Proposed fund",
+                heading: "The fund",
                 paragraphs: [
-                    "Any investment fund, strategy or fee shown on this website, including the fee calculator, is proposed or illustrative. It is not an offer, an invitation or a solicitation, and it is not available to anyone until the necessary approvals, documents and checks are complete. Figures in calculators use example values you can change. They are not forecasts.",
+                    "The Savanna Strategic Opportunities Fund is authorised in Mauritius and open to eligible investors by application. Nothing on this website is an offer, an invitation or a solicitation. Investment is made only under the fund's offering documents, by eligible investors, once our checks are complete. Figures in the fee calculator use example values you can change. They are not forecasts.",
                 ],
             },
             {

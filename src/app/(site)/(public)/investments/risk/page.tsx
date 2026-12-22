@@ -37,7 +37,7 @@ export default function RiskPage() {
 
             <section className="border-t border-terminal-border bg-terminal-surface/60" aria-labelledby="framework-title">
                 <div className="mx-auto max-w-7xl px-6 py-16">
-                    <h2 id="framework-title" className="text-sm font-medium text-terminal-gold">Risk management framework (proposed)</h2>
+                    <h2 id="framework-title" className="text-sm font-medium text-terminal-gold">Risk management framework</h2>
                     <ul className="mt-8 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
                         {RISK_FRAMEWORK.map((r) => (
                             <li key={r.title} className="border-t border-terminal-border py-6">
@@ -51,7 +51,7 @@ export default function RiskPage() {
 
             <section className="border-t border-terminal-border" aria-labelledby="gov-title">
                 <div className="mx-auto max-w-7xl px-6 py-16">
-                    <h2 id="gov-title" className="text-sm font-medium text-terminal-gold">Governance and oversight (proposed)</h2>
+                    <h2 id="gov-title" className="text-sm font-medium text-terminal-gold">Governance and oversight</h2>
                     <ul className="mt-8 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
                         {GOVERNANCE.map((g) => (
                             <li key={g.title} className="border-t border-terminal-border py-6">

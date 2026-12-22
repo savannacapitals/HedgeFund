@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const FEATURES = [
     { title: "Actively managed", body: "Positions are chosen deliberately through research and review, rather than by tracking an index." },
-    { title: "Multi-asset", body: "The proposed mandate spans equities, fixed income, currencies, macro and selected alternatives, so the portfolio is not dependent on a single market." },
+    { title: "Multi-asset", body: "The mandate spans equities, fixed income, currencies, macro and selected alternatives, so the portfolio is not dependent on a single market." },
     { title: "African and global universe", body: "African opportunities sit alongside global ones, with each assessed on its own merits and in global context." },
     { title: "Multi-currency by design", body: "Assets, investor contributions and reporting may be in different currencies. The fund has one functional currency at a time, and currency effects are recorded and reported explicitly." },
     { title: "Closed-ended structure", body: "A closed-ended vehicle does not need to sell holdings to meet redemptions, which suits less liquid opportunities. The trade-off is that investors have no ordinary right to withdraw." },
@@ -56,7 +56,7 @@ export default function ApproachPage() {
 
             <section className="border-t border-terminal-border" aria-labelledby="process-title">
                 <div className="mx-auto max-w-7xl px-6 py-16">
-                    <h2 id="process-title" className="text-sm font-medium text-terminal-gold">Investment process (proposed)</h2>
+                    <h2 id="process-title" className="text-sm font-medium text-terminal-gold">Investment process</h2>
                     <ol className="mt-8 grid gap-x-10 gap-y-2 md:grid-cols-2 lg:grid-cols-3">
                         {PROCESS_STEPS.map((s, i) => (
                             <li key={s.title} className="border-t border-terminal-border py-6">

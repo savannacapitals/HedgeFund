@@ -80,7 +80,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Tiers */}
             <section id="tiers" className="inv-section" aria-labelledby="tiers-title">
                 <div className="inv-wrap">
-                    <Heading id="tiers-title" eyebrow="Investment tiers" title="Three ways to invest" lead="Minimums are suggested and fees are set by tier. The fund's offering documents take priority over this page." />
+                    <Heading id="tiers-title" eyebrow="Investment tiers" title="Three ways to invest" lead="Minimums and fees are set by tier. The fund's offering documents take priority over this page." />
                     <Tiers headingId="tiers-title" />
                 </div>
             </section>
@@ -106,7 +106,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             {/* Process */}
             <section id="process" className="inv-section inv-band" aria-labelledby="process-title">
                 <div className="inv-wrap">
-                    <Heading id="process-title" eyebrow="Process" title="How a decision is made" lead="This is how the fund is intended to run once it is authorised." />
+                    <Heading id="process-title" eyebrow="Process" title="How a decision is made" lead="This is how the fund is run." />
                     <ol className="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                         {PROCESS_STEPS.map((s, i) => (
                             <li key={s.title} className="border-t border-terminal-border pt-5">
@@ -122,7 +122,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
             <section id="risk" className="inv-section" aria-labelledby="risk-title">
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-5">
-                        <Heading id="risk-title" eyebrow="Risk" title="How risk is handled" lead="Limits and policies will be set in the fund documents. These are the controls we are designing around." />
+                        <Heading id="risk-title" eyebrow="Risk" title="How risk is handled" lead="Limits and policies are set in the fund documents. These are the controls we work to." />
                         <p className="mt-10 text-sm"><TextLink href="/risk">Read the principal risks</TextLink></p>
                     </div>
                     <dl className="lg:col-span-7">

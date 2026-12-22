@@ -103,7 +103,7 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
             {/* Tiers */}
             <section id="tiers" className={section} aria-labelledby="tiers-title">
                 <div className={wrap}>
-                    <SectionHeader id="tiers-title" eyebrow="Investment tiers" title="Three ways to invest" lead="Minimums are suggested and fees are set by tier. The fund's offering documents take priority over this page." />
+                    <SectionHeader id="tiers-title" eyebrow="Investment tiers" title="Three ways to invest" lead="Minimums and fees are set by tier. The fund's offering documents take priority over this page." />
                     <Tiers headingId="tiers-title" />
                 </div>
             </section>
@@ -128,7 +128,7 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
             {/* 5. Investment process */}
             <section id="process" className={`${section} bg-terminal-surface/40`} aria-labelledby="process-title">
                 <div className={wrap}>
-                    <SectionHeader id="process-title" eyebrow="Investment process" title="From research to reporting, with approvals at each stage." lead="The proposed process below describes how the fund is intended to operate once authorised." />
+                    <SectionHeader id="process-title" eyebrow="Investment process" title="From research to reporting, with approvals at each stage." lead="The process below describes how the fund is run." />
                     <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {PROCESS_STEPS.map((s, i) => (
                             <li key={s.title} className="rounded-2xl border border-terminal-border bg-terminal-bg p-6">

@@ -43,14 +43,14 @@ export const KEY_TERMS: { label: string; value: string; settled: boolean }[] = [
     { label: "Target investors", value: "Eligible private and sophisticated investors, subject to the applicable legal framework", settled: true },
     { label: "Domicile", value: "Mauritius", settled: true },
     { label: "Regulatory authorisation", value: "Authorised in Mauritius by the Financial Services Commission (FSC)", settled: true },
-    { label: "Minimum subscription", value: "Suggested minimums are set by tier. See the tiers below.", settled: true },
+    { label: "Minimum subscription", value: "Set by tier. See the tiers below.", settled: true },
     { label: "Fees and expenses", value: "Management and performance fees are set by tier. See the tiers below.", settled: true },
     { label: "Term and exit arrangements", value: ON_ENQUIRY, settled: false },
     { label: "Fund size and performance", value: "Not published on this site", settled: false },
 ];
 
 /**
- * Investment tiers, exactly as supplied by the founder (20 Dec 2026). Figures are suggested minimums and the
+ * Investment tiers, exactly as supplied by the founder (20 Dec 2026). Figures are the minimums and the
  * fees for each tier; the fund's offering documents take priority. Do not edit a figure without the founder.
  */
 export const TIERS: { name: string; minimum: string; fee: string; performance: string; reporting: string; suitable: string }[] = [
@@ -67,7 +67,7 @@ export const PHILOSOPHY = {
     pillars: [
         {
             title: "Research before conviction",
-            body: "Positions are meant to follow evidence: primary data, stated assumptions and a written thesis that can be tested and revisited. Our research desk and investment function are intended to work from the same body of analysis.",
+            body: "Positions are meant to follow evidence: primary data, stated assumptions and a written thesis that can be tested and revisited. Our research desk and investment function work from the same body of analysis.",
         },
         {
             title: "African depth, global context",
@@ -79,7 +79,7 @@ export const PHILOSOPHY = {
         },
         {
             title: "Transparency in the books",
-            body: "Multi-currency accounting, independent valuation review and traceable approvals are core design requirements for the platform that will support the fund.",
+            body: "Multi-currency accounting, independent valuation review and traceable approvals are core requirements for the platform that supports the fund.",
         },
     ],
 } as const;
@@ -217,11 +217,11 @@ export const PROCESS_STEPS = [
 ] as const;
 
 export const RISK_FRAMEWORK = [
-    { title: "Mandate and limits", body: "Limits on exposure, concentration and instruments are to be defined in the fund's governing documents and monitored against actual positions." },
+    { title: "Mandate and limits", body: "Limits on exposure, concentration and instruments are set out in the fund's governing documents and monitored against actual positions." },
     { title: "Currency management", body: "Currency exposure is recorded and reported separately from asset performance, with one functional currency per fund." },
     { title: "Liquidity awareness", body: "Because the structure is closed-ended, liquidity of the portfolio is assessed against the fund's obligations and term." },
     { title: "Valuation discipline", body: "Valuation methods and price sources are documented, and valuations are reviewed before they feed any published NAV." },
-    { title: "Operational controls", body: "Financial approvals are designed to require a second person (maker-checker), and material actions are recorded in an append-only audit trail." },
+    { title: "Operational controls", body: "Financial approvals require a second person (maker-checker), and material actions are recorded in an append-only audit trail." },
 ] as const;
 
 export const PRINCIPAL_RISKS = [
@@ -239,10 +239,10 @@ export const PRINCIPAL_RISKS = [
 
 export const GOVERNANCE = [
     { title: "Separation of duties", body: "The operating model separates people who propose, approve, record and report, so that no single user can silently approve and alter their own financial transactions." },
-    { title: "Role-based access", body: "Access to investment systems is intended to be granted by specific role and by fund, with investors limited to their own records." },
-    { title: "Auditability", body: "Material actions, including verification, approvals, valuations and publication, are designed to leave a permanent record that ordinary users cannot delete." },
-    { title: "Immutable financial records", body: "Posted accounting entries and published NAV records are designed to be corrected only by reversal and replacement, never by silent edit." },
-    { title: "Independent oversight", body: "The extent of independent administration, custody, audit and committee oversight is to be set in the fund's final documentation." },
+    { title: "Role-based access", body: "Access to investment systems is granted by specific role and by fund, with investors limited to their own records." },
+    { title: "Auditability", body: "Material actions, including verification, approvals, valuations and publication, leave a permanent record that ordinary users cannot delete." },
+    { title: "Immutable financial records", body: "Posted accounting entries and published NAV records are corrected only by reversal and replacement, never by silent edit." },
+    { title: "Independent oversight", body: "The extent of independent administration, custody, audit and committee oversight is set out in the fund's offering documents." },
 ] as const;
 
 export const INVESTOR_CATEGORIES = [
@@ -274,7 +274,7 @@ export const ENQUIRY_NEXT_STEPS = [
 export const DISCLOSURES = [
     "The Savanna Strategic Opportunities Fund is authorised in Mauritius and open to eligible investors by application.",
     "Nothing on these pages is an offer, invitation or solicitation to buy or subscribe for any fund interest or other financial product, in any jurisdiction where that would be unlawful. Investment is made only under the fund's offering documents and agreements, and only by eligible investors.",
-    "Strategies, terms, fees, minimums and eligibility are set out in the fund's offering documents, which take priority over anything on these pages. Suggested minimums and fees may change.",
+    "Strategies, terms, fees, minimums and eligibility are set out in the fund's offering documents, which take priority over anything on these pages. Minimums and fees may change.",
     "No investment performance, assets under management, holdings or investor numbers are presented on these pages.",
     "Investing involves risk, including the loss of all capital. A closed-ended fund does not provide ordinary on-demand redemption. Past performance is not a reliable indicator of future results.",
     "This material is general information. It is not investment, legal, tax or accounting advice and does not consider your circumstances. Seek independent professional advice.",
