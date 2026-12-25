@@ -99,6 +99,8 @@ export const ACTIONS = {
         fixed: { p_data_status: null } },
     confirm_capital_receipt: { rpc: "confirm_capital_receipt", permission: ["capital_receipts", "confirm"], label: "Confirm receipt", success: "Receipt confirmed.",
         fields: [f("id", "p_id", "uuid", "Receipt"), opt("journalId", "p_journal", "uuid", "Posted journal (optional)")] },
+    link_receipt_journal: { rpc: "link_receipt_journal", permission: ["journals", "post"], label: "Link journal to receipt", success: "Journal linked. The receipt is now in the books.",
+        fields: [f("receiptId", "p_receipt", "uuid", "Confirmed receipt"), f("journalId", "p_journal", "uuid", "Posted journal")] },
     create_subscription_request: { rpc: "create_subscription_request", permission: ["subscriptions", "create"], label: "Prepare subscription", success: "Subscription prepared; awaiting approval.",
         fields: [f("receiptId", "p_receipt", "uuid", "Confirmed receipt"), f("amount", "p_amount", "amount", "Amount"), f("unitPrice", "p_unit_price", "amount", "Unit price"), f("pricingBasis", "p_pricing_basis", "text", "Pricing basis", { max: 500, multiline: true })] },
     decide_subscription_request: { rpc: "decide_subscription_request", permission: ["subscriptions", "approve"], label: "Decide subscription", success: "Decision recorded.",
