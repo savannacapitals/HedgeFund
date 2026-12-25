@@ -6,7 +6,7 @@ import ActionForm from "@/components/investments/admin/fa/ActionForm";
 import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
-import { investorNames, listCalls, listCommitments, listFunds, listReceipts, listRegister, listSubscriptions, pageAccess, pickFund } from "@/lib/investments/services/reportService";
+import { investorNames, listCalls, listCommitments, listFunds, listJournals, listReceipts, listRegister, listSubscriptions, pageAccess, pickFund } from "@/lib/investments/services/reportService";
 import { fmtDecimal, short } from "@/lib/investments/format";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +20,7 @@ export default async function CapitalPage({ searchParams }: { searchParams: Prom
     const funds = await listFunds();
     const fund = pickFund(funds.data, sp.fund);
     if (!fund) return <p className="text-xs text-terminal-muted">No fund exists yet.</p>;
-    const [commitments, calls, receipts, subs, register, names] = await Promise.all([listCommitments(fund.id), listCalls(fund.id), listReceipts(fund.id), listSubscriptions(fund.id), listRegister(fund.id), investorNames()]);
+    const [commitments, calls, receipts, subs, register, names, journals] = await Promise.all([listCommitments(fund.id), listCalls(fund.id), listReceipts(fund.id), listSubscriptions(fund.id), listRegister(fund.id), investorNames(), can(p.access, "journals" as any, "read") ? listJournals(fund.id) : Promise.resolve({ data: [] as any[] })]);
     const who = (id: string) => names[id] || short(id);
     const A = (r: any) => `${fmtDecimal(r.amount, 2)} ${r.currency}`;
     const investorOpts = Object.entries(names).map(([value, label]) => ({ value, label }));
@@ -46,7 +46,17 @@ export default async function CapitalPage({ searchParams }: { searchParams: Prom
             <Section title="Receipts">
                 <Table keyOf={(r) => r.id} rows={receipts.data} empty="No receipts."
                     cols={[{ h: "Investor", render: (r) => who(r.investor_profile_id) }, { h: "Amount", align: "right", render: A }, { h: "Received", render: (r) => r.received_date }, { h: "Reference", render: (r) => r.bank_reference || "—" }, { h: "Status", render: (r) => <Pill tone={tone(r.status)}>{r.status}</Pill> },
+                        { h: "In the books", render: (r) => r.status !== "confirmed" ? "—" : r.journal_entry_id ? <Pill tone="good">journal linked</Pill> : <Pill tone="warn">journal needed</Pill> },
                         { h: "", render: (r) => c("capital_receipts", "confirm") && notSelf(r.recorded_by) && r.status === "recorded" ? <ActionButton action="confirm_capital_receipt" body={{ id: r.id }} label="Confirm receipt" tone="primary" confirm="Confirm that this money is in the bank?" /> : null }]} />
+                {c("journals", "post") && receipts.data.some((x) => x.status === "confirmed" && !x.journal_entry_id) && journals.data.some((j: any) => j.status === "posted") && (
+                    <div className="mt-4">
+                        <p className="mb-2 text-xs text-terminal-muted">Money received must be in the books before a NAV can be computed. Post the journal for the receipt, then link it here.</p>
+                        <ActionForm action="link_receipt_journal" selects={{
+                            receiptId: receipts.data.filter((x) => x.status === "confirmed" && !x.journal_entry_id).map((x) => ({ value: x.id, label: `${who(x.investor_profile_id)} · ${A(x)} · ${x.received_date}` })),
+                            journalId: journals.data.filter((j: any) => j.status === "posted").map((j: any) => ({ value: j.id, label: `${j.transaction_reference} · ${j.posting_date}` })),
+                        }} />
+                    </div>
+                )}
                 {c("capital_receipts", "record") && investorOpts.length > 0 && <div className="mt-4"><ActionForm action="record_capital_receipt" hidden={{ fundId: fund.id }} selects={{ investorId: investorOpts, callId: calls.data.map((x) => ({ value: x.id, label: `${A(x)} due ${x.due_date}` })) }} /></div>}
             </Section>
             <Section title="Subscription requests">
