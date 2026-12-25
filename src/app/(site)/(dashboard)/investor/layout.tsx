@@ -4,7 +4,7 @@ import Link from "next/link";
 // Member area: kept out of search results.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-const TABS = [["Overview", "/investor"], ["Holdings", "/investor/holdings"], ["Performance", "/investor/performance"], ["Transactions", "/investor/transactions"], ["Statements", "/investor/statements"], ["Documents", "/investor/documents"], ["Verification", "/investor/verification"]];
+const TABS = [["Overview", "/investor"], ["Holdings", "/investor/holdings"], ["Performance", "/investor/performance"], ["Transactions", "/investor/transactions"], ["Statements", "/investor/statements"], ["Documents", "/investor/documents"], ["Verification", "/investor/verification"], ["Android app", "/investor/app"]];
 
 export default function InvestorLayout({ children }: { children: React.ReactNode }) {
     return (
