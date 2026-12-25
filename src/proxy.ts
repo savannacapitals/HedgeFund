@@ -6,7 +6,7 @@ import { INVEST_PREFIX, SITE_COOKIE, investOrigin, investRedirectsEnabled, inves
 import { siteOrigin } from "@/lib/seo/site";
 
 // Pages the investments site serves itself. Everything else on that address belongs to the main site.
-const INVEST_PAGES = /^\/(approach|risk|fee-calculator|investor-relations|strategies(\/[^/]+)?|login|register|reset-password(\/update)?|investor(\/[^/]+)?)\/?$/;
+const INVEST_PAGES = /^\/(approach|risk|fee-calculator|investor-relations|email-confirmed|strategies(\/[^/]+)?|login|register|reset-password(\/update)?|investor(\/[^/]+)?)\/?$/;
 const SHARED_FILES = /^\/(sitemap\.xml|robots\.txt|manifest\.webmanifest|icon|apple-icon|opengraph-image|twitter-image)/;
 
 type SiteDecision = { redirect: URL } | { rewrite: URL } | { notFound: true } | null;
