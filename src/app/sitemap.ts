@@ -57,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })),
         ...courses.map((c) => ({ url: `${origin}/academy/courses/${c.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
         ...(moved ? [] : STRATEGIES).map((st) => ({ url: `${origin}/investments/strategies/${st.slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
-        ...GUIDES.map((g) => ({ url: `${origin}/guides/${g.slug}`, lastModified: new Date(g.published), changeFrequency: "monthly" as const, priority: 0.8 })),
+        ...GUIDES.map((g) => ({ url: `${origin}/guides/${g.slug}`, lastModified: new Date(g.updated ?? g.published), changeFrequency: "monthly" as const, priority: 0.8 })),
         ...articles.map((a) => ({
             url: `${origin}/research/${a.slug}`,
             lastModified: a.publishedAt ? new Date(a.publishedAt) : undefined,

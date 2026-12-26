@@ -22,6 +22,8 @@ export interface Guide {
     topic: string;
     /** ISO date this version was written. */
     published: string;
+    /** ISO date of the last real change to the text. Leave out until the guide is edited. */
+    updated?: string;
     /** Each is one short sentence. */
     inShort: string[];
     sections: GuideSection[];

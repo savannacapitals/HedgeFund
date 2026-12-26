@@ -62,7 +62,7 @@ export default async function ResearchArticlePage({ params }: { params: Promise<
         mainEntityOfPage: `${siteOrigin()}/research/${article.slug}`,
         author: { "@type": "Organization", name: article.author, url: `${siteOrigin()}/about` },
         publisher: { "@type": "Organization", "@id": `${siteOrigin()}/#organization`, name: "Savanna Capitals", logo: { "@type": "ImageObject", url: `${siteOrigin()}/brand/savanna-logo.png` } },
-        image: `${siteOrigin()}/research/${article.slug}/opengraph-image`,
+        image: `${siteOrigin()}/research/${article.slug}/social-card`,
     };
 
     return (
