@@ -14,12 +14,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const g = getGuide(slug);
     if (!g) return { title: "Guides" };
+    const image = { url: `/guides/${g.slug}/social-card`, width: 1200, height: 630, alt: g.title };
     return {
         title: g.title,
         description: g.description,
         alternates: { canonical: `/guides/${g.slug}` },
         authors: [{ name: "Savanna Research", url: "/about" }],
-        openGraph: { url: `/guides/${g.slug}`, title: g.title, description: g.description, type: "article", publishedTime: g.published },
+        openGraph: { url: `/guides/${g.slug}`, title: g.title, description: g.description, type: "article", publishedTime: g.published, modifiedTime: g.updated ?? g.published, images: [image] },
+        twitter: { card: "summary_large_image", images: [image] },
     };
 }
 
@@ -37,11 +39,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         headline: g.title,
         description: g.description,
         datePublished: g.published,
+        dateModified: g.updated ?? g.published,
         url,
         mainEntityOfPage: url,
         author: { "@type": "Organization", name: "Savanna Research", url: absoluteUrl("/about") },
         publisher: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "Savanna Capitals", logo: { "@type": "ImageObject", url: absoluteUrl("/brand/savanna-logo.png") } },
-        image: absoluteUrl("/brand/og-image.png"),
+        image: absoluteUrl(`/guides/${g.slug}/social-card`),
     };
     // Numbered steps become HowTo-style reading only for people; no HowTo markup, because Google no longer shows it.
 
@@ -57,6 +60,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h1 className="mt-3 text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.03em] text-terminal-text sm:text-5xl">{g.title}</h1>
             <p className="mt-5 text-sm text-terminal-muted">
                 By <Link href="/about#standards" className="underline-offset-4 hover:underline">Savanna Research</Link> · Written {fmt(g.published)}
+                {g.updated && <> · Updated {fmt(g.updated)}</>}
             </p>
 
             <aside className="mt-10 rounded-2xl border border-terminal-border bg-terminal-surface p-6" aria-labelledby="in-short">
