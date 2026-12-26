@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedArticles } from "@/lib/research/data";
 import { getPublicCourses } from "@/lib/academy/public";
 import { STRATEGIES } from "@/lib/investments/content";
+import { TEAM } from "@/lib/team";
 import { GUIDES } from "@/lib/guides/content";
 import { headers } from "next/headers";
 import { siteOrigin } from "@/lib/seo/site";
@@ -57,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })),
         ...courses.map((c) => ({ url: `${origin}/academy/courses/${c.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
         ...(moved ? [] : STRATEGIES).map((st) => ({ url: `${origin}/investments/strategies/${st.slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
+        ...TEAM.map((m) => ({ url: `${origin}/team/${m.slug}`, changeFrequency: "monthly" as const, priority: 0.5 })),
         ...GUIDES.map((g) => ({ url: `${origin}/guides/${g.slug}`, lastModified: new Date(g.updated ?? g.published), changeFrequency: "monthly" as const, priority: 0.8 })),
         ...articles.map((a) => ({
             url: `${origin}/research/${a.slug}`,
