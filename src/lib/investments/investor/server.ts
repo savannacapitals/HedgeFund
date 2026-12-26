@@ -36,6 +36,16 @@ export async function myHoldingValue(investorId: string, fundId: string, asOf = 
     if (error) return null;
     return ((data as Row[]) || [])[0] || null;
 }
+/** Net-of-fee account history from published fee runs. `active` is true once the fund publishes fees; then only net values are shown. */
+export async function myAccount(investorId: string, fundId: string): Promise<{ active: boolean; periods: Row[]; latest: Row | null }> {
+    const supabase = await createClient();
+    const [a, p] = await Promise.all([
+        supabase.rpc("fund_fees_active", { p_fund: fundId, p_data_status: "operational" }),
+        supabase.rpc("investor_account_periods", { p_investor: investorId, p_fund: fundId, p_data_status: "operational" }),
+    ]);
+    const periods = (p.error ? [] : ((p.data as Row[]) || []));
+    return { active: !a.error && a.data === true, periods, latest: periods.length ? periods[periods.length - 1] : null };
+}
 export async function myNavSeries(fundId: string): Promise<Row[]> {
     const supabase = await createClient();
     const { data } = await supabase.rpc("fund_nav_series", { p_fund: fundId, p_from: "2000-01-01", p_to: today(), p_data_status: "operational" });
