@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import ShareBar from "@/components/ShareBar";
 import { GUIDES, getGuide } from "@/lib/guides/content";
+import { TEAM } from "@/lib/team";
 import { absoluteUrl, breadcrumbLd, jsonLd } from "@/lib/seo/site";
 
 export function generateStaticParams() {
@@ -19,11 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: g.title,
         description: g.description,
         alternates: { canonical: `/guides/${g.slug}` },
-        authors: [{ name: "Savanna Research", url: "/about" }],
+        authors: [{ name: AUTHOR.name, url: AUTHOR_PATH }],
         openGraph: { url: `/guides/${g.slug}`, title: g.title, description: g.description, type: "article", publishedTime: g.published, modifiedTime: g.updated ?? g.published, images: [image] },
         twitter: { card: "summary_large_image", images: [image] },
     };
 }
+
+// The named author of every guide.
+const AUTHOR = TEAM[0];
+const AUTHOR_PATH = `/team/${AUTHOR.slug}`;
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -42,7 +47,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         dateModified: g.updated ?? g.published,
         url,
         mainEntityOfPage: url,
-        author: { "@type": "Organization", name: "Savanna Research", url: absoluteUrl("/about") },
+        author: { "@type": "Person", name: AUTHOR.name, jobTitle: AUTHOR.role, url: absoluteUrl(AUTHOR_PATH) },
         publisher: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "Savanna Capitals", logo: { "@type": "ImageObject", url: absoluteUrl("/brand/savanna-logo.png") } },
         image: absoluteUrl(`/guides/${g.slug}/social-card`),
     };
@@ -59,7 +64,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <p className="mt-6 text-sm font-medium text-terminal-emerald">{g.topic}</p>
             <h1 className="mt-3 text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.03em] text-terminal-text sm:text-5xl">{g.title}</h1>
             <p className="mt-5 text-sm text-terminal-muted">
-                By <Link href="/about#standards" className="underline-offset-4 hover:underline">Savanna Research</Link> · Written {fmt(g.published)}
+                By <Link href={AUTHOR_PATH} className="underline-offset-4 hover:underline">{AUTHOR.name}</Link> · Written {fmt(g.published)}
                 {g.updated && <> · Updated {fmt(g.updated)}</>}
             </p>
 

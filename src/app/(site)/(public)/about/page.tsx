@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const STANDARDS = [
     {
         title: "Who writes it",
-        body: "Research is published under the Savanna Research byline, which means the firm stands behind it. Named authors will be shown on a piece once they have agreed to be credited.",
+        body: "Guides carry a named author. Research is published under the Savanna Research byline, which means the firm stands behind it, unless a named author has agreed to be credited.",
     },
     {
         title: "Sources and dates",

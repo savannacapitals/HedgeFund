@@ -1,5 +1,6 @@
 /** Public leadership list. Add a person here only once they have agreed to be listed. */
 export interface TeamMember {
+    slug: string;
     name: string;
     role: string;
     /** Path under /public. Leave out to show initials instead. */
@@ -10,6 +11,7 @@ export interface TeamMember {
 
 export const TEAM: TeamMember[] = [
     {
+        slug: "brian-angwenyi",
         name: "Brian Angwenyi",
         role: "Founder and Chief Investment Officer",
         photo: "/team/brian-angwenyi.webp",

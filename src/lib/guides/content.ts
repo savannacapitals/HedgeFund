@@ -4,6 +4,8 @@
  * and anything that changes (minimum amounts, rates, rules) points back to the official page.
  * Edit the text here; the pages, sitemap and search entries pick it up automatically.
  */
+import { MORE_GUIDES } from "./more";
+
 export interface GuideSection {
     id: string;
     heading: string;
@@ -544,6 +546,7 @@ export const GUIDES: Guide[] = [
             { label: "Savanna Academy courses", href: "/academy" },
         ],
     },
+    ...MORE_GUIDES,
 ];
 
 export function getGuide(slug: string): Guide | undefined {
