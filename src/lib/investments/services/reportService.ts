@@ -92,4 +92,7 @@ export function pickFund(funds: Row[], requested?: string | string[]): Row | nul
     const id = Array.isArray(requested) ? requested[0] : requested;
     return funds.find((f) => f.id === id) || funds[0] || null;
 }
+export const listFeeTerms = (fund: string) => read("investor_fee_terms", "id, investor_profile_id, tier, management_rate::text, performance_rate::text, effective_from, created_by", { eq: { fund_id: fund }, order: ["effective_from", false] });
+export const listFeeRuns = (fund: string) => read("investor_fee_runs", "id, nav_record_id, valuation_date, data_status, status, calculated_by, published_by, published_at", { eq: { fund_id: fund }, order: ["valuation_date", false], limit: 50 });
+export const listFeeCharges = (run: string) => read("investor_fee_charges", "id, investor_profile_id, register_entry_id, tier, units::text, currency, gross_nav_per_unit::text, days, hwm_before::text, management_fee::text, performance_fee::text, net_per_unit_after::text", { eq: { run_id: run }, order: ["investor_profile_id", true], limit: 500 });
 export const todayUtc = () => new Date().toISOString().slice(0, 10);
