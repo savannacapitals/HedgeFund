@@ -16,6 +16,7 @@ const PAGES = [
     "/research",
     "/markets",
     "/guides",
+    "/start",
     "/academy",
     "/pricing",
     "/about",
