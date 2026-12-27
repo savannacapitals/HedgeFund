@@ -192,6 +192,7 @@ export default async function InvestmentsHome({ variant = "main" }: { variant?: 
                         <SectionHeader id="enquiries-title" eyebrow="Private investor enquiries" title="Register your interest." lead="For eligible private and sophisticated investors, subject to the applicable legal framework. This is an enquiry, not a subscription." />
                         <p className="mt-6 text-sm">
                             <Link href="/investments/investor-relations" className="font-semibold text-terminal-emerald underline-offset-2 hover:underline">How enquiries are handled →</Link>
+                            {" · "}<Link href="/investments/investor-relations#library" className="font-semibold text-terminal-emerald underline-offset-2 hover:underline">Investor documents →</Link>
                         </p>
                     </div>
                     <div className="lg:col-span-8">

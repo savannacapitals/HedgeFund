@@ -37,7 +37,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-5">
                         <Heading id="philosophy-title" eyebrow="Approach" title="How we intend to invest" lead={PHILOSOPHY.lead} />
-                        <p className="mt-10 text-sm"><TextLink href="/approach">Read the full approach</TextLink></p>
+                        <p className="mt-10 text-sm"><TextLink href="/approach">Read the full approach</TextLink> · <TextLink href="/investor-relations/investment-thesis">Why African markets</TextLink></p>
                     </div>
                     <ul className="lg:col-span-7">
                         {PHILOSOPHY.pillars.map((p) => (
@@ -123,7 +123,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-5">
                         <Heading id="risk-title" eyebrow="Risk" title="How risk is handled" lead="Limits and policies are set in the fund documents. These are the controls we work to." />
-                        <p className="mt-10 text-sm"><TextLink href="/risk">Read the principal risks</TextLink></p>
+                        <p className="mt-10 text-sm"><TextLink href="/risk">Read the principal risks</TextLink> · <TextLink href="/investor-relations/risk-management-policy">Risk management policy</TextLink> · <TextLink href="/investor-relations/governance-framework">Governance framework</TextLink></p>
                     </div>
                     <dl className="lg:col-span-7">
                         {RISK_FRAMEWORK.map((r) => (
@@ -197,7 +197,7 @@ export default function InvestSections({ articles, failed, contactEmail }: { art
                 <div className="inv-wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
                     <div className="lg:col-span-4">
                         <Heading id="enquiries-title" eyebrow="Enquiries" title="Get in touch" lead="For eligible private and sophisticated investors, subject to the applicable legal framework. An enquiry is not a subscription." />
-                        <p className="mt-10 text-sm"><TextLink href="/investor-relations">How we handle enquiries</TextLink></p>
+                        <p className="mt-10 text-sm"><TextLink href="/investor-relations">How we handle enquiries</TextLink> · <TextLink href="/investor-relations#library">Investor documents</TextLink></p>
                     </div>
                     <div className="lg:col-span-8">
                         <EnquiryForm source="investments_page" contactEmail={contactEmail} />

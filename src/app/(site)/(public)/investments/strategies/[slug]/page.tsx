@@ -49,7 +49,7 @@ export default async function StrategyPage({ params }: { params: Promise<{ slug:
                     </Block>
                     <Block title="Principal risks">
                         <ul className="list-disc space-y-1 pl-5">{s.principalRisks.map((r) => <li key={r}>{r}</li>)}</ul>
-                        <p className="mt-3">See also <Link href="/investments/risk" className="text-terminal-gold underline-offset-2 hover:underline">risks of the fund</Link>.</p>
+                        <p className="mt-3">See also <Link href="/investments/risk" className="text-terminal-gold underline-offset-2 hover:underline">risks of the fund</Link> and the <Link href="/investments/investor-relations/investment-thesis" className="text-terminal-gold underline-offset-2 hover:underline">investment thesis</Link> for African markets.</p>
                     </Block>
                     <Block title="Terms">
                         <dl className="grid gap-3 sm:grid-cols-[12rem_1fr]">

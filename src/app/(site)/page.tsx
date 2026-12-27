@@ -273,6 +273,9 @@ export default async function Home() {
                         <Link href="/investments/investor-relations" className={styles.primaryButton}>
                             Investor relations <span aria-hidden="true">→</span>
                         </Link>
+                        <Link href="/investments/investor-relations/corporate-profile" className={styles.ctaTextLink}>
+                            Corporate profile
+                        </Link>
                         <Link href="/contact" className={styles.ctaTextLink}>
                             Contact Savanna
                         </Link>

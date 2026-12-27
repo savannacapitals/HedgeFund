@@ -62,6 +62,8 @@ export default function RiskPage() {
                     </ul>
                     <p className="mt-8 text-sm">
                         <Link href="/investments/investor-relations" className="font-semibold text-terminal-gold underline-offset-2 hover:underline">Private investor enquiries</Link>
+                        {" · "}<Link href="/investments/investor-relations/risk-management-policy" className="font-semibold text-terminal-gold underline-offset-2 hover:underline">Risk management policy</Link>
+                        {" · "}<Link href="/investments/investor-relations/governance-framework" className="font-semibold text-terminal-gold underline-offset-2 hover:underline">Governance framework</Link>
                     </p>
                 </div>
             </section>
