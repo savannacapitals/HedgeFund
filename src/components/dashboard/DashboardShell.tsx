@@ -4,12 +4,16 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
+import { Icon, type IconName } from "@/components/investments/admin/icons";
 
 export type ShellNavItem = {
     label: string;
     href: string;
     section?: string;
     badge?: string | number;
+    /** Optional icon and group heading. Items with the same group are shown together under its heading. */
+    icon?: IconName;
+    group?: string;
 };
 
 type DashboardShellProps = {
@@ -44,43 +48,55 @@ export default function DashboardShell({
     const isActive = (href: string) =>
         pathname === href || pathname.startsWith(href + "/");
 
-    const NavList = ({ onNavigate }: { onNavigate?: () => void }) => (
-        <nav className="flex flex-col gap-0.5 px-2">
-            {navItems.map((item) => {
-                const active = isActive(item.href);
-                return (
-                    <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={onNavigate}
-                        className={`
-                            group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium
-                            transition-colors
-                            ${
-                                active
-                                    ? "bg-terminal-text/[0.08] text-terminal-text border border-transparent"
-                                    : "text-terminal-muted hover:text-terminal-text hover:bg-terminal-surface border border-transparent"
-                            }
-                        `}
-                    >
-                        <span className="truncate">{item.label}</span>
-                        {item.badge != null && (
-                            <span className="ml-auto text-xs tabular-nums opacity-80">
-                                {item.badge}
-                            </span>
-                        )}
-                    </Link>
-                );
-            })}
-        </nav>
-    );
+    const NavList = ({ onNavigate, compact = false }: { onNavigate?: () => void; compact?: boolean }) => {
+        const groups: { name: string | undefined; items: ShellNavItem[] }[] = [];
+        for (const it of navItems) {
+            const last = groups[groups.length - 1];
+            if (last && last.name === it.group) last.items.push(it);
+            else groups.push({ name: it.group, items: [it] });
+        }
+        return (
+            <nav className="flex flex-col gap-4 px-3">
+                {groups.map((g, gi) => (
+                    <div key={`${g.name ?? "_"}-${gi}`}>
+                        {g.name && !compact && <p className="mb-1.5 px-3 text-xs font-medium text-terminal-muted/80">{g.name}</p>}
+                        {g.name && compact && gi > 0 && <div className="mx-3 mb-2 border-t border-terminal-border" />}
+                        <div className="flex flex-col gap-0.5">
+                            {g.items.map((item) => {
+                                const active = isActive(item.href);
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        href={item.href}
+                                        onClick={onNavigate}
+                                        title={compact ? item.label : undefined}
+                                        aria-current={active ? "page" : undefined}
+                                        className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-gold ${compact ? "justify-center" : ""} ${
+                                            active ? "bg-terminal-gold/[0.12] text-terminal-text" : "text-terminal-muted hover:bg-terminal-surface hover:text-terminal-text"
+                                        }`}
+                                    >
+                                        {active && <span aria-hidden className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-terminal-gold" />}
+                                        {item.icon && <span className={active ? "text-terminal-gold" : "text-terminal-muted group-hover:text-terminal-text"}><Icon name={item.icon} className="h-[18px] w-[18px]" /></span>}
+                                        {!compact && <span className="truncate">{item.label}</span>}
+                                        {!compact && item.badge != null && (
+                                            <span className="ml-auto rounded-full bg-terminal-gold/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-terminal-gold">{item.badge}</span>
+                                        )}
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </div>
+                ))}
+            </nav>
+        );
+    };
 
     return (
         <div className="min-h-screen bg-terminal-bg text-terminal-text flex antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
             {/* Desktop sidebar */}
             <aside
                 className={`
-                    hidden lg:flex flex-col border-r border-terminal-border bg-terminal-surface/40
+                    hidden lg:flex flex-col border-r border-terminal-border bg-gradient-to-b from-terminal-surface/70 to-terminal-bg
                     transition-[width] duration-200 ease-out
                     ${collapsed ? "w-[72px]" : "w-[240px]"}
                 `}
@@ -92,12 +108,7 @@ export default function DashboardShell({
                 </div>
 
                 <div className="flex-1 overflow-y-auto py-4">
-                    {!collapsed && (
-                        <p className="px-5 mb-3 text-xs text-terminal-muted">
-                            Workspace
-                        </p>
-                    )}
-                    <NavList />
+                    <NavList compact={collapsed} />
                 </div>
 
                 <div className="p-3 border-t border-terminal-border">
@@ -116,7 +127,7 @@ export default function DashboardShell({
             {/* Main column */}
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Top bar */}
-                <header className="h-14 shrink-0 border-b border-terminal-border bg-terminal-bg/90 backdrop-blur-sm sticky top-0 z-30">
+                <header className="h-14 shrink-0 border-b border-terminal-border bg-terminal-bg/90 backdrop-blur-sm sticky top-0 z-30 shadow-sm shadow-black/5">
                     <div className="h-full max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-4">
                         {/* Mobile menu trigger */}
                         <button
@@ -147,7 +158,7 @@ export default function DashboardShell({
 
                         <div className="flex items-center gap-3 shrink-0">
                             {roleLabel && (
-                                <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-terminal-text/[0.06] text-xs font-medium capitalize text-terminal-text">
+                                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terminal-gold/15 text-xs font-medium capitalize text-terminal-gold">
                                     {roleLabel}
                                 </span>
                             )}

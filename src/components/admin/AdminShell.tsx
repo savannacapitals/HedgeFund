@@ -4,20 +4,21 @@ import { type ReactNode } from "react";
 import Link from "next/link";
 import DashboardShell, { type ShellNavItem } from "@/components/dashboard/DashboardShell";
 import { canAccess, type SectionKey } from "@/lib/auth/roles";
+import type { IconName } from "@/components/investments/admin/icons";
 import MessageBell from "@/components/admin/MessageBell";
 
-const ALL_ITEMS: { section: SectionKey; label: string; href: string }[] = [
-    { section: "overview", label: "Overview", href: "/admin/dashboard" },
-    { section: "content", label: "Research & Content", href: "/admin/content" },
-    { section: "markets", label: "Markets", href: "/admin/markets" },
-    { section: "academy", label: "Academy", href: "/admin/academy" },
-    { section: "users", label: "Users & Roles", href: "/admin/users" },
-    { section: "orders", label: "Orders & Payments", href: "/admin/orders" },
-    { section: "promotions", label: "Promotions", href: "/admin/promotions" },
-    { section: "messages", label: "Messages", href: "/admin/messages" },
-    { section: "subscribers", label: "Subscribers", href: "/admin/subscribers" },
-    { section: "strategy", label: "Strategy advisor", href: "/admin/strategy" },
-    { section: "kpis", label: "My KPIs", href: "/admin/my-kpis" },
+const ALL_ITEMS: { section: SectionKey; label: string; href: string; icon: IconName; group: string }[] = [
+    { section: "overview", label: "Overview", href: "/admin/dashboard", icon: "gauge", group: "Workspace" },
+    { section: "messages", label: "Messages", href: "/admin/messages", icon: "mail", group: "Workspace" },
+    { section: "kpis", label: "My KPIs", href: "/admin/my-kpis", icon: "target", group: "Workspace" },
+    { section: "content", label: "Research and content", href: "/admin/content", icon: "pen", group: "Publishing" },
+    { section: "markets", label: "Markets", href: "/admin/markets", icon: "trend", group: "Publishing" },
+    { section: "strategy", label: "Strategy advisor", href: "/admin/strategy", icon: "bulb", group: "Publishing" },
+    { section: "academy", label: "Academy", href: "/admin/academy", icon: "cap", group: "Learning and people" },
+    { section: "users", label: "Users and roles", href: "/admin/users", icon: "users", group: "Learning and people" },
+    { section: "subscribers", label: "Subscribers", href: "/admin/subscribers", icon: "inbox", group: "Learning and people" },
+    { section: "orders", label: "Orders and payments", href: "/admin/orders", icon: "receipt", group: "Revenue" },
+    { section: "promotions", label: "Promotions", href: "/admin/promotions", icon: "tag", group: "Revenue" },
 ];
 
 type AdminShellProps = {
@@ -35,13 +36,15 @@ export default function AdminShell({ role, showInvestments, children, title, sub
         label: i.label,
         href: i.href,
         section: i.section,
+        icon: i.icon,
+        group: i.group,
     }));
 
-    if (showInvestments) navItems.push({ label: "Investments", href: "/admin/investments" });
+    if (showInvestments) navItems.push({ label: "Investments", href: "/admin/investments", icon: "bank", group: "Investments" });
 
     // Always offer a way back to the member experience and the public site.
-    navItems.push({ label: "Member Dashboard", href: "/dashboard" });
-    navItems.push({ label: "View Site", href: "/" });
+    navItems.push({ label: "Member dashboard", href: "/dashboard", icon: "user", group: "Quick links" });
+    navItems.push({ label: "View site", href: "/", icon: "external", group: "Quick links" });
 
     return (
         <DashboardShell

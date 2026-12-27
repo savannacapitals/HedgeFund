@@ -25,6 +25,17 @@ const P: Record<string, ReactNode> = {
     check: <path d="M5 12.500l4.5 4.500L19 7.5" />,
     plus: <path d="M12 5v14M5 12h14" />,
     flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+    pen: <path d="M4 20l1-4L16.500 4.5a2.1 2.1 0 013 3L8 19l-4 1zM14 7l3 3" />,
+    trend: <path d="M3 17l6-6 4 4 8-9M15 6h6v6" />,
+    cap: <path d="M2 9l10-5 10 5-10 5L2 9zM6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.5M22 9v6" />,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
+    tag: <path d="M3 12V4h8l10 10-8 8L3 12zM7.500 8v.1" />,
+    receipt: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6" />,
+    bulb: <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z" />,
+    gauge: <path d="M4 18a9 9 0 1116 0M12 18l4-6M7 12h.1M12 8h.1M17 12h.1" />,
+    external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" />,
+    grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
+    user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" /></>,
 };
 
 export type IconName = keyof typeof P;
