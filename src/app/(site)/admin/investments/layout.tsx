@@ -1,8 +1,9 @@
 import { redirect } from "next/navigation";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
-import InvestmentsAdminNav, { type InvNavItem } from "@/components/investments/admin/AdminNav";
+import InvestmentsAdminNav, { type InvNavGroup, type InvNavLink } from "@/components/investments/admin/AdminNav";
 import { Unavailable } from "@/components/investments/admin/NoAccess";
 import { getInvestmentAccess } from "@/lib/investments/permissions/server";
+import { ADMIN_MODULES, type AdminModule } from "@/lib/investments/adminModules";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 
 export const dynamic = "force-dynamic";
@@ -24,22 +25,26 @@ export default async function InvestmentsAdminLayout({ children }: { children: R
         );
     }
 
-    const items: InvNavItem[] = [{ label: "Overview", href: "/admin/investments", exact: true }];
-    if (can(a.access, "funds", "read")) items.push({ label: "Dashboard", href: "/admin/investments/dashboard" });
-    if (can(a.access, "enquiries", "read") || can(a.access, "investor_profiles", "read")) items.push({ label: "Investors", href: "/admin/investments/investors" });
-    const mods: [string, string, string][] = [["Funds & FX", "funds", "funds"], ["Accounting", "accounting", "journals"], ["Capital", "capital", "commitments"], ["Portfolio", "portfolio", "portfolio"], ["Valuation & NAV", "valuation", "valuations"], ["Fees", "fees", "nav"], ["Strategies", "strategies", "strategies"], ["Compliance", "compliance", "compliance"], ["Risk", "risk", "risk"]];
-    for (const [label, path, res] of mods) if (can(a.access, res as any, "read")) items.push({ label, href: `/admin/investments/${path}` });
-    if (can(a.access, "audit_log", "read")) items.push({ label: "Audit", href: "/admin/investments/audit" });
-    if (can(a.access, "access", "read")) items.push({ label: "Access", href: "/admin/investments/access" });
+    const mods = ADMIN_MODULES.filter((m) => can(a.access, m.resource as any, "read"));
+    const sub = (g: AdminModule["group"]): InvNavGroup[] => {
+        const links: InvNavLink[] = mods.filter((m) => m.group === g).map((m) => ({ label: m.label, href: `/admin/investments/${m.path}`, icon: m.icon, hint: m.hint }));
+        return links.length ? [{ label: g, icon: g === "Money" ? "wallet" : g === "Fund" ? "bank" : "shield", links }] : [];
+    };
+    const groups: InvNavGroup[] = [
+        { label: "Overview", icon: "home", href: "/admin/investments", exact: true },
+        ...(can(a.access, "funds", "read") ? [{ label: "Dashboard", icon: "chart", href: "/admin/investments/dashboard" } as InvNavGroup] : []),
+        ...(can(a.access, "enquiries", "read") || can(a.access, "investor_profiles", "read") ? [{ label: "Investors", icon: "users", href: "/admin/investments/investors" } as InvNavGroup] : []),
+        ...sub("Money"), ...sub("Fund"), ...sub("Oversight"),
+    ];
 
     return (
         <div className="space-y-2">
             <AdminPageHeader
                 eyebrow="Investment management"
                 title="Savanna Strategic Opportunities Fund"
-                description="Internal terminal. Records entered here are simulated and hidden from investors until operational recording is switched on. Nothing here accepts investor money."
+                description="Records here are simulated and hidden from investors until operational recording is switched on."
             />
-            <InvestmentsAdminNav items={items} />
+            <InvestmentsAdminNav groups={groups} />
             {children}
         </div>
     );

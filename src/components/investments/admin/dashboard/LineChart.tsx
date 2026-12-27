@@ -33,7 +33,7 @@ export default function LineChart({ points, title, unit }: { points: ChartPoint[
     return (
         <figure className="text-terminal-gold">
             <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-                <figcaption className="text-[10px] font-mono uppercase tracking-[.16em] text-terminal-muted">{title}</figcaption>
+                <figcaption className="text-xs font-medium text-terminal-muted">{title}</figcaption>
                 <div className="text-right" aria-live="polite">
                     <span className="font-mono text-lg tabular-nums text-terminal-text">{p.label}{unit ? <span className="ml-1 text-[11px] text-terminal-muted">{unit}</span> : null}</span>
                     <span className="block text-[10px] font-mono text-terminal-muted">{p.date}{p.sub ? ` · ${p.sub}` : ""}</span>

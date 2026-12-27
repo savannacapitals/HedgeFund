@@ -40,7 +40,7 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
     return (
         <div className="space-y-6">
             <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted">
-                <span className="uppercase text-terminal-gold">Internal register · </span>
+                <span className="font-medium text-terminal-gold">Internal register · </span>
                 This tracks the firm&apos;s own compliance tasks: who owns each, when it is due, the evidence, and an independent sign-off. Every entry is typed in by staff. Nothing here is legal advice or certifies that anything is compliant.
             </p>
             {error && <p className="text-xs text-red-400">The register could not be loaded. Has migration 00031 been applied?</p>}

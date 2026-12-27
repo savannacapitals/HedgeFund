@@ -21,7 +21,7 @@ export default async function StrategiesPage() {
     return (
         <div className="space-y-6">
             <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted">
-                <span className="uppercase text-terminal-gold">Internal registry · </span>
+                <span className="font-medium text-terminal-gold">Internal registry · </span>
                 Every strategy here is proposed. Nothing in this registry marks a strategy as authorised, approved by a regulator, active or allocated, and it does not change the public Investments pages.
             </p>
             {error && <p className="text-xs text-red-400">The registry could not be loaded.</p>}

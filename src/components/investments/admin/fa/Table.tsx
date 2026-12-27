@@ -9,12 +9,12 @@ export default function Table<T>({ cols, rows, empty = "Nothing here yet.", keyO
         <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-xs">
                 <thead>
-                    <tr>{cols.map((c) => <th key={c.h} scope="col" className={`border-b border-terminal-border px-2 py-2 font-mono text-[10px] uppercase tracking-[.12em] text-terminal-muted ${c.align === "right" ? "text-right" : "text-left"}`}>{c.h}</th>)}</tr>
+                    <tr>{cols.map((c) => <th key={c.h} scope="col" className={`border-b border-terminal-border px-3 py-2.5 text-xs font-medium text-terminal-muted ${c.align === "right" ? "text-right" : "text-left"}`}>{c.h}</th>)}</tr>
                 </thead>
                 <tbody>
                     {rows.map((r) => (
-                        <tr key={keyOf(r)} className="border-b border-terminal-border/50 align-top">
-                            {cols.map((c) => <td key={c.h} className={`px-2 py-2 text-terminal-text ${c.align === "right" ? "text-right font-mono tabular-nums" : ""}`}>{c.render(r)}</td>)}
+                        <tr key={keyOf(r)} className="border-b border-terminal-border/50 align-top transition-colors hover:bg-terminal-bg/40">
+                            {cols.map((c) => <td key={c.h} className={`px-3 py-2.5 text-terminal-text ${c.align === "right" ? "text-right font-mono tabular-nums" : ""}`}>{c.render(r)}</td>)}
                         </tr>
                     ))}
                 </tbody>
