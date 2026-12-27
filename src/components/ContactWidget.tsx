@@ -73,7 +73,7 @@ export default function ContactWidget() {
     }
 
     return (
-        <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
+        <div className="fixed bottom-4 right-4 z-40 print:hidden sm:bottom-6 sm:right-6" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
             {open && (
                 <div role="dialog" aria-label="Contact us" className="absolute bottom-14 right-0 w-[min(340px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-terminal-border border-t-2 border-t-terminal-gold bg-terminal-surface p-5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)]">
                     <div className="flex items-start justify-between gap-3">

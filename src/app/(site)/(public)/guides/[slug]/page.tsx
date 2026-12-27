@@ -131,6 +131,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 This guide is for information and education. It is not personal investment advice and not a recommendation to buy or sell anything. Rules, rates and minimums change, so check the official sources above before you act. Read our <Link href="/legal/disclaimer" className="underline">disclaimer</Link>.
             </p>
 
+            <p className="mt-8 text-sm text-terminal-muted">
+                Saving or investing now? <Link href="/start" className="font-medium text-terminal-emerald hover:underline">Get the free money checklist</Link>.
+            </p>
+
             <ShareBar url={url} title={g.title} className="mt-10" />
             <NewsletterSignup className="mt-8" />
         </article>

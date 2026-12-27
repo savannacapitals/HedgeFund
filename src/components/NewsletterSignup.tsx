@@ -1,11 +1,28 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /** Email signup for research updates. */
-export default function NewsletterSignup({ className = "" }: { className?: string }) {
+interface Props {
+    className?: string;
+    title?: string;
+    intro?: string;
+    button?: string;
+    consent?: string;
+    /** Shown after signing up, in place of the plain thank-you. */
+    done?: ReactNode;
+}
+
+export default function NewsletterSignup({
+    className = "",
+    title = "Get our research by email",
+    intro = "New reports on African and global markets, and news from Savanna Academy.",
+    button = "Sign up",
+    consent = "By signing up you agree to receive these emails.",
+    done,
+}: Props) {
     const pathname = usePathname();
     const [email, setEmail] = useState("");
     const [website, setWebsite] = useState("");
@@ -32,13 +49,13 @@ export default function NewsletterSignup({ className = "" }: { className?: strin
     }
 
     return (
-        <section aria-label="Research updates by email" className={`rounded-3xl border border-terminal-border bg-terminal-surface p-7 text-left sm:p-10 ${className}`}>
-            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-terminal-text">Get our research by email</h2>
+        <section aria-label={title} className={`rounded-3xl border border-terminal-border bg-terminal-surface p-7 text-left sm:p-10 ${className}`}>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-terminal-text">{title}</h2>
             {state === "done" ? (
-                <p role="status" className="mt-3 text-base text-terminal-muted">Thank you. You are on the list.</p>
+                <div role="status" className="mt-3 text-base text-terminal-muted">{done ?? "Thank you. You are on the list."}</div>
             ) : (
                 <>
-                    <p className="mt-3 max-w-xl text-[15px] leading-7 text-terminal-muted">New reports on African and global markets, and news from Savanna Academy.</p>
+                    <p className="mt-3 max-w-xl text-[15px] leading-7 text-terminal-muted">{intro}</p>
                     <form onSubmit={submit} className="mt-6 flex max-w-xl flex-col gap-3 sm:flex-row">
                         <input
                             type="email"
@@ -53,12 +70,12 @@ export default function NewsletterSignup({ className = "" }: { className?: strin
                         />
                         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} className="hidden" />
                         <button type="submit" disabled={state === "sending"} className="h-12 rounded-full bg-terminal-gold px-7 text-[15px] font-semibold text-terminal-bg transition hover:opacity-90 disabled:opacity-50">
-                            {state === "sending" ? "Signing up" : "Sign up"}
+                            {state === "sending" ? "Signing up" : button}
                         </button>
                     </form>
                     {error && <p role="alert" className="mt-3 text-sm text-red-400">{error}</p>}
                     <p className="mt-4 text-[13px] leading-6 text-terminal-muted">
-                        By signing up you agree to receive these emails. You can ask to be removed at any time. See our{" "}
+                        {consent} You can ask to be removed at any time. See our{" "}
                         <Link href="/legal/privacy" className="underline underline-offset-2">privacy policy</Link>.
                     </p>
                 </>
