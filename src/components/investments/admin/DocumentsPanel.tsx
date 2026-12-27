@@ -108,7 +108,7 @@ export default function DocumentsPanel({
 
             {canUpload && (
                 <form onSubmit={upload} className="mt-5 grid gap-3 border-t border-terminal-border pt-4">
-                    <h4 className="text-[11px] font-mono uppercase tracking-[.14em] text-terminal-muted">Upload a document</h4>
+                    <h4 className="text-xs font-medium text-terminal-muted">Upload a document</h4>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <div>
                             <label htmlFor="doc-title" className={label}>Title</label>

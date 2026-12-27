@@ -7,6 +7,8 @@ import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/Fun
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { investorNames, listCalls, listCommitments, listFunds, listJournals, listReceipts, listRegister, listSubscriptions, pageAccess, pickFund } from "@/lib/investments/services/reportService";
+import StatCard from "@/components/investments/admin/StatCard";
+import { sumByCurrency } from "@/lib/investments/dashboard";
 import { fmtDecimal, short } from "@/lib/investments/format";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +35,19 @@ export default async function CapitalPage({ searchParams }: { searchParams: Prom
         <div className="space-y-6">
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/capital" />
             <SimulatedNote />
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {(() => {
+                    const money = (rows: any[]) => sumByCurrency(rows).map((t) => `${fmtDecimal(t.total, 2)} ${t.currency}`);
+                    const rec = receipts.data.filter((r: any) => r.status === "confirmed"), wait = receipts.data.filter((r: any) => r.status === "recorded");
+                    const com = commitments.data.filter((x: any) => x.status === "approved"), cal = calls.data.filter((x: any) => x.status === "approved");
+                    return (<>
+                        <StatCard size="lg" tone="emerald" icon="cash" label="Money received" lines={money(rec)} sub={`${rec.length} confirmed`} />
+                        <StatCard size="lg" tone="amber" icon="clock" label="Awaiting confirmation" lines={money(wait)} sub={`${wait.length} recorded`} />
+                        <StatCard size="lg" tone="sky" icon="coins" label="Committed" lines={money(com)} sub={`${com.length} approved`} />
+                        <StatCard size="lg" tone="violet" icon="inbox" label="Called" lines={money(cal)} sub={`${cal.length} approved`} />
+                    </>);
+                })()}
+            </div>
             <Section title="Commitments">
                 <Table keyOf={(r) => r.id} rows={commitments.data} empty="No commitments."
                     cols={[{ h: "Investor", render: (r) => who(r.investor_profile_id) }, { h: "Amount", align: "right", render: A }, { h: "Status", render: (r) => <Pill tone={tone(r.status)}>{r.status}</Pill> }, { h: "Data", render: (r) => r.data_status }, { h: "By", render: (r) => short(r.created_by) }, { h: "", render: (r) => decide("decide_investor_commitment", r, r.created_by, "commitments") }]} />

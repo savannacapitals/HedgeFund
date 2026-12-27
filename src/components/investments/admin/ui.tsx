@@ -11,7 +11,7 @@ export const btnPrimary =
     "rounded bg-terminal-gold px-3 py-1.5 text-xs font-bold text-terminal-bg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-gold";
 export const btnDanger =
     "rounded border border-red-400/50 px-3 py-1.5 text-xs text-red-400 hover:bg-red-400/10 disabled:cursor-not-allowed disabled:opacity-40";
-export const label = "block text-[10px] font-mono uppercase tracking-[.14em] text-terminal-muted mb-1";
+export const label = "block text-xs text-terminal-muted mb-1";
 
 /** Posts JSON, shows the server's message on failure, refreshes the server-rendered page on success. */
 export function useAction() {
@@ -59,9 +59,9 @@ export function Feedback({ error, notice }: { error: string | null; notice: stri
 
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
     return (
-        <section className="rounded-lg border border-terminal-border bg-terminal-surface p-5">
-            <div className="mb-3 flex items-start justify-between gap-3">
-                <h3 className="text-[11px] font-mono font-semibold uppercase tracking-[.16em] text-terminal-gold">{title}</h3>
+        <section className="rounded-xl border border-terminal-border bg-terminal-surface p-5 shadow-sm shadow-black/10">
+            <div className="mb-4 flex items-start justify-between gap-3 border-b border-terminal-border pb-3">
+                <h3 className="text-sm font-semibold text-terminal-text">{title}</h3>
                 {aside}
             </div>
             {children}
@@ -70,11 +70,11 @@ export function Section({ title, children, aside }: { title: string; children: R
 }
 
 const TONES: Record<string, string> = {
-    good: "border-terminal-emerald/60 text-terminal-text",
-    warn: "border-terminal-gold/60 text-terminal-gold",
-    bad: "border-red-400/50 text-red-400",
+    good: "border-transparent bg-terminal-emerald/15 text-terminal-emerald",
+    warn: "border-transparent bg-terminal-gold/15 text-terminal-gold",
+    bad: "border-transparent bg-red-500/15 text-red-400",
     neutral: "border-terminal-border text-terminal-muted",
 };
 export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: keyof typeof TONES }) {
-    return <span className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[.1em] ${TONES[tone]}`}>{children}</span>;
+    return <span className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${TONES[tone]}`}>{children}</span>;
 }

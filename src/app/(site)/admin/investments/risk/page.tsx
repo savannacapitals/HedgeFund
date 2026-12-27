@@ -38,7 +38,7 @@ export default async function RiskPage({ searchParams }: { searchParams: Promise
     return (
         <div className="space-y-6">
             <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted">
-                <span className="uppercase text-terminal-gold">Internal register · </span>
+                <span className="font-medium text-terminal-gold">Internal register · </span>
                 A register of risks identified by staff. Likelihood and impact are 1 to 5 judgements and the score is only their product. This is not a risk model: it calculates no exposure, VaR or limit, and sets no thresholds.
             </p>
             {error && <p className="text-xs text-red-400">The register could not be loaded. Has migration 00032 been applied?</p>}

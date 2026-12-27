@@ -10,7 +10,7 @@ export default function Kpi({ label, value, unit, sub, delta, spark, href, accen
     const body = (
         <div className="group relative h-full overflow-hidden rounded-xl border border-terminal-border bg-gradient-to-br from-terminal-surface to-terminal-bg p-4 transition hover:border-terminal-gold/50">
             <span className={`absolute inset-x-0 top-0 h-0.5 bg-current opacity-70 ${color}`} aria-hidden />
-            <span className="block text-[10px] font-mono uppercase tracking-[.16em] text-terminal-muted">{label}</span>
+            <span className="block text-xs font-medium text-terminal-muted">{label}</span>
             <div className="mt-2">
                 <div className="min-w-0">
                     <span className="block whitespace-nowrap font-mono text-xl leading-tight tabular-nums text-terminal-text">{value}{unit ? <span className="ml-1 text-[11px] text-terminal-muted">{unit}</span> : null}</span>

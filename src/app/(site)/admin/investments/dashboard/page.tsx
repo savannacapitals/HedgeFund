@@ -129,8 +129,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             </div>
 
             {mode === "simulated"
-                ? <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted"><span className="uppercase text-terminal-gold">Simulated · </span>This view shows rehearsal data entered by staff. It is not real performance and is never shown to investors.</p>
-                : <p className="tabular-nums rounded-xl border border-terminal-border px-3 py-2 text-xs text-terminal-muted"><span className="uppercase text-terminal-text">Operational · </span>Real records only.{publishedOperational === 0 ? " None have been published yet, so figures below are empty. Nothing is estimated." : ""}</p>}
+                ? <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted"><span className="font-medium text-terminal-gold">Simulated · </span>This view shows rehearsal data entered by staff. It is not real performance and is never shown to investors.</p>
+                : <p className="tabular-nums rounded-xl border border-terminal-border px-3 py-2 text-xs text-terminal-muted"><span className="font-medium text-terminal-text">Operational · </span>Real records only.{publishedOperational === 0 ? " None have been published yet, so figures below are empty. Nothing is estimated." : ""}</p>}
 
             {attention.length > 0 && (
                 <Panel title="Needs attention" aside={<span className="tabular-nums text-xs text-terminal-muted">{attention.reduce((a, b) => a + b.count, 0)} items</span>}>
