@@ -1,0 +1,25 @@
+body { background: #fff !important; }
+.ir-doc { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; color: #1a2233; font-size: 10.5pt; line-height: 1.55; max-width: 100%; }
+.ir-cover { border-bottom: 2px solid #b8924a; padding: 0 0 14pt; margin-bottom: 12pt; }
+.ir-brand { color: #b8924a; font-weight: 600; font-size: 11pt; margin: 0 0 18pt; }
+.ir-title { color: #0f1d3a; font-size: 26pt; line-height: 1.1; font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+.ir-sub { font-size: 13pt; margin: 8pt 0 0; color: #44506a; }
+.ir-meta { font-size: 9pt; color: #6b7690; margin: 6pt 0 0; }
+.ir-h2 { color: #0f1d3a; font-size: 14pt; font-weight: 600; margin: 18pt 0 4pt; break-after: avoid; }
+.ir-h3 { color: #0f1d3a; font-size: 11.5pt; font-weight: 600; margin: 12pt 0 3pt; break-after: avoid; }
+.ir-p { margin: 6pt 0; }
+.ir-li { margin: 2pt 0; }
+.ir-doc ul, .ir-doc ol { margin: 6pt 0; padding-left: 16pt; }
+.ir-doc ul { list-style: disc; } .ir-doc ol { list-style: decimal; }
+.ir-callout { border-left: 3px solid #b8924a; background: #f6f1e7; padding: 8pt 10pt; margin: 10pt 0; break-inside: avoid; }
+.ir-table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 9.5pt; }
+.ir-th { text-align: left; font-weight: 600; color: #0f1d3a; border-bottom: 1px solid #c9d0de; padding: 4pt 6pt; vertical-align: top; }
+.ir-td { border-bottom: 1px solid #e3e7ef; padding: 4pt 6pt; vertical-align: top; }
+.ir-table tr { break-inside: avoid; }
+.ir-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 10pt 0; }
+.ir-stat { border: 1px solid #d8dde8; padding: 8pt; break-inside: avoid; }
+.ir-stat-v { font-size: 17pt; font-weight: 600; color: #b8924a; margin: 0; }
+.ir-stat-l { font-size: 8.5pt; color: #44506a; margin: 3pt 0 0; }
+.ir-src { font-size: 8.5pt; color: #44506a; }
+.ir-src a { color: #44506a; text-decoration: none; word-break: break-all; }
+.ir-disclosure { margin-top: 20pt; padding-top: 8pt; border-top: 1px solid #c9d0de; font-size: 8.5pt; color: #6b7690; }

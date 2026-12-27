@@ -12,9 +12,11 @@ const label = "block text-xs font-semibold text-terminal-muted";
 export default function EnquiryForm({
     source,
     contactEmail,
+    defaultMessage,
 }: {
     source: "investments_page" | "investor_relations_page";
     contactEmail?: string;
+    defaultMessage?: string;
 }) {
     const [status, setStatus] = useState<Status>("idle");
     const [message, setMessage] = useState("");
@@ -139,7 +141,7 @@ export default function EnquiryForm({
 
             <div>
                 <label htmlFor={`${source}-message`} className={label}>Message (optional)</label>
-                <textarea id={`${source}-message`} name="message" rows={5} maxLength={2000} className={field} aria-invalid={!!err("message")} aria-describedby={describedBy("message")} />
+                <textarea id={`${source}-message`} name="message" rows={5} defaultValue={defaultMessage} maxLength={2000} className={field} aria-invalid={!!err("message")} aria-describedby={describedBy("message")} />
                 {err("message") && <p id="message-error" className="mt-1.5 text-xs text-red-400">{err("message")}</p>}
             </div>
 

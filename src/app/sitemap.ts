@@ -1,3 +1,4 @@
+import { IR_PUBLIC } from "@/lib/investments/ir/documents";
 import type { MetadataRoute } from "next";
 import { getPublishedArticles } from "@/lib/research/data";
 import { getPublicCourses } from "@/lib/academy/public";
@@ -35,6 +36,7 @@ const PAGES = [
     "/legal/refunds",
     "/legal/disclaimer",
     "/investments/investor-relations",
+    ...IR_PUBLIC.map((d) => `/investments/investor-relations/${d.slug}`),
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
