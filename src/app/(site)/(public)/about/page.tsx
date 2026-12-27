@@ -74,6 +74,7 @@ export default function AboutPage() {
                     <Link href="/research" className="text-terminal-emerald hover:underline">Read our research</Link>
                     <Link href="/academy" className="text-terminal-emerald hover:underline">Explore the Academy</Link>
                     <Link href="/investments" className="text-terminal-emerald hover:underline">See the fund</Link>
+                    <Link href="/investments/investor-relations/corporate-profile" className="text-terminal-emerald hover:underline">Corporate profile</Link>
                     <Link href="/faq" className="text-terminal-emerald hover:underline">Read the FAQ</Link>
                 </div>
             </section>

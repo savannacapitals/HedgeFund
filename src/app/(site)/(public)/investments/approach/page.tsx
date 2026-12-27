@@ -67,6 +67,8 @@ export default function ApproachPage() {
                     </ol>
                     <p className="mt-8 text-sm">
                         <Link href="/investments/strategies" className="font-semibold text-terminal-gold underline-offset-2 hover:underline">See the proposed strategies</Link>
+                        {" · "}<Link href="/investments/investor-relations/investment-thesis" className="font-semibold text-terminal-gold underline-offset-2 hover:underline">Why African markets</Link>
+                        {" · "}<Link href="/investments/investor-relations/risk-management-policy" className="font-semibold text-terminal-gold underline-offset-2 hover:underline">Risk management policy</Link>
                     </p>
                 </div>
             </section>

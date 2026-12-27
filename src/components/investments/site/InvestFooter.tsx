@@ -19,7 +19,11 @@ export default function InvestFooter({ mainUrl }: { mainUrl: string }) {
                             <li><Link href="/approach" className="hover:text-terminal-text">Approach</Link></li>
                             <li><Link href="/strategies" className="hover:text-terminal-text">Strategies</Link></li>
                             <li><Link href="/risk" className="hover:text-terminal-text">Risk</Link></li>
-                            <li><Link href="/investor-relations" className="hover:text-terminal-text">Investor enquiries</Link></li>
+                            <li><Link href="/investor-relations" className="hover:text-terminal-text">Investor relations</Link></li>
+                            <li><Link href="/investor-relations/investment-thesis" className="hover:text-terminal-text">Investment thesis</Link></li>
+                            <li><Link href="/investor-relations/governance-framework" className="hover:text-terminal-text">Governance framework</Link></li>
+                            <li><Link href="/investor-relations/risk-management-policy" className="hover:text-terminal-text">Risk management policy</Link></li>
+                            <li><Link href="/investor-relations/due-diligence-checklist" className="hover:text-terminal-text">Due diligence checklist</Link></li>
                         </ul>
                     </div>
                     <div>

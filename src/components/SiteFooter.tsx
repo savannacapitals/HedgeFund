@@ -7,7 +7,9 @@ const columns = [
         links: [
             { href: "/#platform", label: "How it works" },
             { href: "/investments", label: "Investments" },
-            { href: "/investments/investor-relations", label: "Investor enquiries" },
+            { href: "/investments/investor-relations", label: "Investor relations" },
+            { href: "/investments/investor-relations/governance-framework", label: "Governance framework" },
+            { href: "/investments/investor-relations/risk-management-policy", label: "Risk management policy" },
             { href: "/research", label: "Research library" },
             { href: "/guides", label: "Guides" },
             { href: "/markets", label: "Kenya rates and markets" },

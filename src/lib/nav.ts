@@ -19,7 +19,7 @@ export const MAIN_NAV: NavItem[] = [
             { label: "Strategies", href: "/investments/strategies", description: "The strategies we are proposing" },
             { label: "Risk", href: "/investments/risk", description: "How we think about and limit risk" },
             { label: "Fee calculator", href: "/investments/fee-calculator", description: "An illustration only, using your own assumptions" },
-            { label: "Investor relations", href: "/investments/investor-relations", description: "Enquiries from investors" },
+            { label: "Investor relations", href: "/investments/investor-relations", description: "Investor documents, due diligence and enquiries" },
         ],
     },
     {

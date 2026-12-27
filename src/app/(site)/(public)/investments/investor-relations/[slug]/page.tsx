@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShortDisclosure } from "@/components/investments/Disclosures";
 import IrBlocks from "@/components/investments/IrBlocks";
-import { IR_PUBLIC, IR_VERSION, getIrDoc, irPdfPath } from "@/lib/investments/ir/documents";
+import { IR_PUBLIC, IR_RELATED, IR_VERSION, getIrDoc, irPdfPath } from "@/lib/investments/ir/documents";
 
 export const dynamicParams = false;
 
@@ -33,6 +33,27 @@ export default async function IrDocPage({ params }: { params: Promise<{ slug: st
                     <a href={irPdfPath(d.slug)} download className="text-terminal-gold hover:underline">Download PDF</a>
                 </p>
                 <div className="mt-8 border-t border-terminal-border"><IrBlocks blocks={d.blocks} /></div>
+                <nav aria-label="Related documents" className="mt-12 border-t border-terminal-border pt-8">
+                    <h2 className="text-base font-medium text-terminal-text">Related documents</h2>
+                    <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+                        {(IR_RELATED[d.slug] ?? []).map((rs) => {
+                            const r = getIrDoc(rs);
+                            if (!r) return null;
+                            const href = r.access === "public" ? `/investments/investor-relations/${r.slug}` : `/investments/investor-relations?request=${r.slug}#enquiry`;
+                            return (
+                                <li key={r.slug} className="rounded-md border border-terminal-border bg-terminal-surface p-4">
+                                    <Link href={href} className="text-sm font-medium text-terminal-text hover:text-terminal-gold">{r.title}</Link>
+                                    <p className="mt-1 text-xs leading-5 text-terminal-muted">{r.purpose}{r.access === "request" ? " · On request" : ""}</p>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                    <p className="mt-4 text-xs text-terminal-muted">
+                        <Link href="/investments/investor-relations#library" className="text-terminal-gold hover:underline">All investor documents</Link>
+                        {" · "}<Link href="/investments/risk" className="text-terminal-gold hover:underline">Risk</Link>
+                        {" · "}<Link href="/investments/approach" className="text-terminal-gold hover:underline">Our approach</Link>
+                    </p>
+                </nav>
                 <p className="mt-12 border-t border-terminal-border pt-6 text-sm text-terminal-muted">
                     Want to go further? <Link href="/investments/investor-relations#enquiry" className="text-terminal-gold hover:underline">Contact investor relations</Link> to ask for documents under the due diligence checklist.
                 </p>

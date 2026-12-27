@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { TEAM, TEAM_NOTE } from "@/lib/team";
 
 function initials(name: string) {
@@ -33,7 +34,7 @@ export default function Leadership() {
                         </li>
                     ))}
                 </ul>
-                <p className="mt-12 border-t border-terminal-border pt-6 text-sm text-terminal-muted">{TEAM_NOTE}</p>
+                <p className="mt-12 border-t border-terminal-border pt-6 text-sm text-terminal-muted">{TEAM_NOTE} <Link href="/investments/investor-relations/management-biographies" className="text-terminal-gold underline underline-offset-2 hover:text-terminal-text">Management biographies</Link> are part of our investor documents.</p>
             </div>
         </section>
     );
