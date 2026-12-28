@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { founderVerdict, tokenAal } from "../founderAccess";
+import { moneySummary, parseBalance, parseEntry, positionSummary, type EntryRow } from "../founderBooks";
 import { feeSummary, fromMinor, fundSummary, lastTwelveMonths, salesSummary, toMinor } from "../founderFinance";
 
 const founder = { founderEmail: " Boss@Example.com ", email: "boss@example.com", emailConfirmed: true, role: "administrator", aal: "aal2" };
@@ -72,4 +73,44 @@ test("funds show the latest value and the period's unit prices", () => {
     assert.equal(f.nav, "1100.00");
     assert.equal(f.date, "2026-12-01");
     assert.deepEqual(f.history.map((h) => h.date), ["2026-03-01", "2026-12-01"]);
+});
+
+const form = { date: "2026-12-10", direction: "out", category: "Salaries", unit: "general", amount: "1,500.50", currency: "KES", note: " " };
+
+test("a book entry is checked before it is saved", () => {
+    const good = parseEntry(form, "2026-12-28");
+    assert.ok(good.value);
+    assert.equal(good.value.amount, "1500.50");
+    assert.equal(good.value.note, null);
+    for (const bad of [{ date: "2026-12-29" }, { date: "2026-02-30" }, { amount: "0" }, { amount: "-5" }, { amount: "1.234" }, { currency: "EUR" }, { unit: "x" }, { category: "Interest" }, { direction: "" }]) {
+        assert.equal(parseEntry({ ...form, ...bad }, "2026-12-28").value, null, JSON.stringify(bad));
+    }
+    assert.ok(parseBalance({ ...form, kind: "we_owe", amount: "0" }, "2026-12-28").value);
+});
+
+test("surplus is only known for months with costs recorded", () => {
+    const sales = salesSummary([
+        { total_amount: "1000.00", currency: "KES", kind: "course", updated_at: "2026-12-02T10:00:00Z" },
+        { total_amount: "400.00", currency: "KES", kind: "course", updated_at: "2026-11-02T10:00:00Z" },
+    ], months);
+    const e: EntryRow = { entry_date: "2026-12-05", direction: "out", category: "Salaries", unit: "general", amount: "1200.00", currency: "KES" };
+    const [m] = moneySummary([e, { ...e, direction: "in", category: "Interest", amount: "50.00" }], sales, months);
+    assert.equal(m.surplus.thisMonth, "-150.00");
+    assert.equal(m.surplus.lastMonth, null);
+    assert.equal(m.out.lastMonth, null);
+    assert.equal(m.out.last12, "1200.00");
+    assert.equal(m.monthsRecorded, 1);
+    assert.deepEqual(m.costs, [{ label: "Salaries", last12: "1200.00" }]);
+    assert.equal(moneySummary([e], null, months)[0].surplus.thisMonth, null);
+    assert.equal(moneySummary([], sales, months)[0].out.last12, null);
+});
+
+test("position adds the latest balance of each part and shows the oldest date used", () => {
+    const b = { kind: "cash" as const, unit: "general" as const, currency: "KES" };
+    assert.deepEqual(positionSummary([
+        { ...b, as_of: "2026-10-31", amount: "10.00" },
+        { ...b, as_of: "2026-11-30", amount: "20.00" },
+        { ...b, unit: "investment", as_of: "2026-09-30", amount: "5.00" },
+    ]), [{ currency: "KES", kind: "cash", amount: "25.00", date: "2026-09-30" }]);
+    assert.deepEqual(positionSummary([]), []);
 });

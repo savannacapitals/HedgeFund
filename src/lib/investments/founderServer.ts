@@ -2,13 +2,14 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { InvestmentsApiError } from "@/lib/investments/api";
 import { founderVerdict, tokenAal, type FounderVerdict } from "./founderAccess";
+import { moneySummary, positionSummary, type BalanceRow, type EntryRow } from "./founderBooks";
 import { feeSummary, fundSummary, lastTwelveMonths, salesSummary, type FeeRow, type NavRow, type OrderRow } from "./founderFinance";
 
-/** SERVER ONLY. */
-export async function founderAccess(): Promise<Exclude<FounderVerdict, "no">> {
+/** SERVER ONLY. Who is asking, and whether they may see company figures. Null when nobody is signed in. */
+export async function founderCheck(): Promise<{ userId: string; verdict: FounderVerdict } | null> {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser(); // verified with Supabase
-    if (!user) throw new InvestmentsApiError("Please sign in.", 401);
+    if (!user) return null;
     const { data: { session } } = await supabase.auth.getSession(); // the same token getUser just verified
     const { data: profile } = await createAdminClient().from("profiles").select("role").eq("id", user.id).maybeSingle();
     const verdict = founderVerdict({
@@ -18,8 +19,14 @@ export async function founderAccess(): Promise<Exclude<FounderVerdict, "no">> {
         role: profile?.role,
         aal: tokenAal(session?.access_token),
     });
-    if (verdict === "no") throw new InvestmentsApiError("Not available.", 403);
-    return verdict;
+    return { userId: user.id, verdict };
+}
+
+export async function founderAccess(): Promise<Exclude<FounderVerdict, "no">> {
+    const found = await founderCheck();
+    if (!found) throw new InvestmentsApiError("Please sign in.", 401);
+    if (found.verdict === "no") throw new InvestmentsApiError("Not available.", 403);
+    return found.verdict;
 }
 
 const PAGE = 1000; // Supabase returns at most this many rows at a time
@@ -72,5 +79,22 @@ export async function founderFinance(now = new Date()) {
         }),
     ]);
 
-    return { asOf: now.toISOString(), months, sales, fees, funds };
+    const books = await part("books", async () => {
+        const [entries, balances] = await Promise.all([
+            all<EntryRow>((a, b) => db.from("company_entries").select("entry_date, direction, category, unit, amount::text, currency")
+                .is("voided_at", null).gte("entry_date", `${months[0]}-01`).order("id").range(a, b)),
+            all<BalanceRow>((a, b) => db.from("company_balances").select("as_of, kind, unit, amount::text, currency")
+                .is("voided_at", null).order("id").range(a, b)),
+        ]);
+        const wing = entries.filter((e) => e.unit === "investment");
+        return {
+            savanna: moneySummary(entries, sales, months),
+            // Website sales belong to the rest of Savanna, so the wing's income is only what is recorded for it.
+            wing: moneySummary(wing, [], months),
+            savannaPosition: positionSummary(balances),
+            wingPosition: positionSummary(balances.filter((x) => x.unit === "investment")),
+        };
+    });
+
+    return { asOf: now.toISOString(), months, sales, fees, funds, books };
 }

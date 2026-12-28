@@ -27,7 +27,7 @@ export function fromMinor(value: bigint): string {
     return `${value < 0n && cents > 0n ? "-" : ""}${cents / 100n}.${String(cents % 100n).padStart(2, "0")}`;
 }
 
-const nairobiMonth = (iso: string) => new Date(new Date(iso).getTime() + 3 * 3600_000).toISOString().slice(0, 7);
+export const nairobiMonth = (iso: string) => new Date(new Date(iso).getTime() + 3 * 3600_000).toISOString().slice(0, 7);
 
 /** The twelve months ending with the current one, oldest first, as YYYY-MM. */
 export function lastTwelveMonths(now: Date): string[] {
