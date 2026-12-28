@@ -92,11 +92,12 @@ export default function DashboardShell({
     };
 
     return (
-        <div className="min-h-screen bg-terminal-bg text-terminal-text flex antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
+        <div className="min-h-screen bg-[radial-gradient(1200px_600px_at_20%_-10%,rgb(var(--t-gold)/0.14),transparent),linear-gradient(180deg,rgb(var(--t-surface)),rgb(var(--t-bg)))] lg:p-4 text-terminal-text antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif' }}>
+            <div className="flex min-h-screen bg-terminal-bg lg:min-h-[calc(100vh-2rem)] lg:overflow-clip lg:rounded-[28px] lg:border lg:border-terminal-border lg:shadow-2xl lg:shadow-black/20">
             {/* Desktop sidebar */}
             <aside
                 className={`
-                    hidden lg:flex flex-col border-r border-terminal-border bg-gradient-to-b from-terminal-surface/70 to-terminal-bg
+                    hidden lg:flex flex-col border-r border-terminal-border bg-terminal-surface/60
                     transition-[width] duration-200 ease-out
                     ${collapsed ? "w-[72px]" : "w-[240px]"}
                 `}
@@ -182,6 +183,7 @@ export default function DashboardShell({
                 </div>
             </div>
 
+            </div>
             {/* Mobile drawer */}
             {mobileOpen && (
                 <>
