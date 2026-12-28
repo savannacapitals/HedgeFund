@@ -49,6 +49,9 @@ export interface AdminMetrics {
         scanErrors: number;
     };
     audit: { rows: AuditRow[]; ok: boolean };
+    /** Confirmed revenue for the last 12 weeks (weeks start Monday, UTC), one series per currency. */
+    trend: { weeks: { start: string; cents: Record<string, number> }[]; ok: boolean };
+    recentOrders: { id: string; who: string; amount: number; currency: string; status: string; createdAt: string }[];
 }
 
 
@@ -83,7 +86,7 @@ export async function getAdminMetrics(scope: MetricScope = { money: true, audit:
         return c ?? 0;
     };
 
-    const [users, enrolments, revenue, articles, payments, audit] = await Promise.all([
+    const [users, enrolments, revenue, articles, payments, audit, trend, recentOrders] = await Promise.all([
         safe(
             "users",
             async () => {
@@ -240,9 +243,44 @@ export async function getAdminMetrics(scope: MetricScope = { money: true, audit:
             },
             { rows: [], ok: false }
         ),
+
+        safe(
+            "trend",
+            async () => {
+                if (!scope.money) return { weeks: [], ok: false };
+                const day = (now.getUTCDay() + 6) % 7; // Monday = 0
+                const thisWeek = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - day);
+                const first = thisWeek - 11 * 7 * 86400000;
+                const { data, error } = await admin.from("orders").select("total_amount, currency, updated_at").eq("status", "confirmed").gte("updated_at", new Date(first).toISOString());
+                if (error) throw error;
+                const weeks = Array.from({ length: 12 }, (_, i) => ({ start: new Date(first + i * 7 * 86400000).toISOString().slice(0, 10), cents: {} as Record<string, number> }));
+                for (const o of data ?? []) {
+                    const idx = Math.floor((new Date(o.updated_at as string).getTime() - first) / (7 * 86400000));
+                    if (idx < 0 || idx > 11) continue;
+                    const cur = ((o.currency as string) || "USD").toUpperCase();
+                    weeks[idx].cents[cur] = (weeks[idx].cents[cur] ?? 0) + Math.round(Number(o.total_amount) * 100);
+                }
+                return { weeks, ok: true };
+            },
+            { weeks: [], ok: false }
+        ),
+
+        safe(
+            "recentOrders",
+            async () => {
+                if (!scope.money) return [];
+                const { data, error } = await admin.from("orders").select("id, user_id, total_amount, currency, status, created_at").order("created_at", { ascending: false }).limit(6);
+                if (error) throw error;
+                const ids = [...new Set((data ?? []).map((o) => o.user_id as string))];
+                const { data: profs } = ids.length ? await admin.from("profiles").select("id, email, full_name").in("id", ids) : { data: [] as any[] };
+                const who = new Map((profs ?? []).map((p: any) => [p.id, (p.full_name as string) || (p.email as string) || "Unknown"]));
+                return (data ?? []).map((o) => ({ id: o.id as string, who: who.get(o.user_id as string) ?? "Unknown", amount: Number(o.total_amount), currency: ((o.currency as string) || "USD").toUpperCase(), status: String(o.status), createdAt: o.created_at as string }));
+            },
+            [] as AdminMetrics["recentOrders"]
+        ),
     ]);
 
-    return { generatedAt: now.toISOString(), users, enrolments, revenue, articles, payments, audit };
+    return { generatedAt: now.toISOString(), users, enrolments, revenue, articles, payments, audit, trend, recentOrders };
 }
 
 /** "+12%" / "-4%" / "New" / null. Compares sign-ups this month with last month. */
