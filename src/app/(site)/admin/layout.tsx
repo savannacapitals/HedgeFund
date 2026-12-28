@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getStaffAccess } from "@/lib/auth/staff";
 import { ADMIN_AREA_ROLES } from "@/lib/auth/roles";
 import AdminShell from "@/components/admin/AdminShell";
+import { founderCheck } from "@/lib/investments/founderServer";
 import { hasAnyInvestmentRole } from "@/lib/investments/permissions/server";
 
 export const metadata: Metadata = {
@@ -33,7 +34,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         );
     }
 
-    return <AdminShell role={access.role} showInvestments={investmentStaff}>
+    const founder = await founderCheck();
+
+    return <AdminShell role={access.role} showInvestments={investmentStaff} showBooks={!!founder && founder.verdict !== "no"}>
             {children}
         </AdminShell>;
 }

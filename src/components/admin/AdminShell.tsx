@@ -25,13 +25,15 @@ type AdminShellProps = {
     role?: string;
     /** True when the person holds an investment role (separate from profiles.role). */
     showInvestments?: boolean;
+    /** True only for the founder (see founderCheck). */
+    showBooks?: boolean;
     children: ReactNode;
     title?: string;
     subtitle?: string;
     actions?: ReactNode;
 };
 
-export default function AdminShell({ role, showInvestments, children, title, subtitle, actions }: AdminShellProps) {
+export default function AdminShell({ role, showInvestments, showBooks, children, title, subtitle, actions }: AdminShellProps) {
     const navItems: ShellNavItem[] = ALL_ITEMS.filter((i) => canAccess(role, i.section)).map((i) => ({
         label: i.label,
         href: i.href,
@@ -40,6 +42,7 @@ export default function AdminShell({ role, showInvestments, children, title, sub
         group: i.group,
     }));
 
+    if (showBooks) navItems.push({ label: "Company books", href: "/admin/books", icon: "receipt", group: "Revenue" });
     if (showInvestments) navItems.push({ label: "Investments", href: "/admin/investments", icon: "bank", group: "Investments" });
 
     // Always offer a way back to the member experience and the public site.
