@@ -60,7 +60,9 @@ export type Resource =
     // Phase 9 - compliance workflows
     | "compliance"
     // Phase 10 - risk register
-    | "risk";
+    | "risk"
+    // Scheduled redemptions
+    | "redemptions";
 
 export interface PermissionKey {
     resource: Resource;
@@ -70,6 +72,8 @@ export interface PermissionKey {
 /** role -> "resource:action" */
 export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
     investment_admin: [
+        // Scheduled redemptions
+        "redemptions:read", "redemptions:manage", "redemptions:review", "redemptions:approve", "redemptions:pay",
         "enquiries:read", "enquiries:update",
         "investor_profiles:read", "investor_profiles:create", "investor_profiles:link",
         "investor_verification:review", "investor_verification:approve",
@@ -87,6 +91,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "risk:read", "risk:manage", "risk:approve",
     ],
     compliance_officer: [
+        // Scheduled redemptions
+        "redemptions:read",
         "enquiries:read", "enquiries:update",
         "investor_profiles:read",
         "investor_verification:review", "investor_verification:approve",
@@ -120,6 +126,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "risk:read", "risk:manage",
     ],
     auditor: [
+        // Scheduled redemptions
+        "redemptions:read",
         "enquiries:read", "investor_profiles:read", "investor_documents:read", "audit_log:read", "access:read",
         // Phase 3 (read-only)
         "funds:read", "currencies:read", "fx_rates:read", "accounting_periods:read", "chart_of_accounts:read", "journals:read", "commitments:read", "capital_calls:read", "capital_receipts:read", "subscriptions:read", "unit_register:read",
@@ -135,6 +143,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
     portfolio_manager: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "portfolio:manage", "portfolio:record", "valuations:read", "valuations:create", "nav:read", "strategies:read", "strategies:create", "risk:read", "risk:manage"],
     investment_analyst: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "valuations:read", "nav:read", "strategies:read", "strategies:create", "risk:read"],
     fund_accountant: [
+        // Scheduled redemptions
+        "redemptions:read", "redemptions:pay",
         "funds:read", "currencies:read", "fx_rates:read", "fx_rates:create", "fx_rates:approve", "accounting_periods:read", "accounting_periods:manage", "chart_of_accounts:read", "chart_of_accounts:manage", "journals:read", "journals:create", "journals:post", "commitments:read", "capital_calls:read", "capital_calls:create", "capital_receipts:read", "capital_receipts:confirm", "subscriptions:read", "unit_register:read",
         // Phase 4
         "portfolio:read", "valuations:read", "valuations:review", "nav:read", "nav:create",

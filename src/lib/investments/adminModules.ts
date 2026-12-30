@@ -6,6 +6,7 @@ export interface AdminModule { group: "Money" | "Fund" | "Oversight"; label: str
 export const ADMIN_MODULES: AdminModule[] = [
     { group: "Money", label: "Capital", path: "capital", icon: "coins", hint: "Commitments, calls, receipts and subscriptions", resource: "commitments" },
     { group: "Money", label: "Accounting", path: "accounting", icon: "book", hint: "Journals and the ledger", resource: "journals" },
+    { group: "Money", label: "Redemptions", path: "redemptions", icon: "coins", hint: "Terms, dealing dates and investor requests", resource: "redemptions" },
     { group: "Money", label: "Fees", path: "fees", icon: "percent", hint: "Tier terms, fee runs and charges", resource: "nav" },
     { group: "Fund", label: "Funds and FX", path: "funds", icon: "bank", hint: "Fund set-up, currencies and rates", resource: "funds" },
     { group: "Fund", label: "Portfolio", path: "portfolio", icon: "layers", hint: "Instruments and holdings", resource: "portfolio" },

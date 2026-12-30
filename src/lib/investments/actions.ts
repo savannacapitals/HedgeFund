@@ -116,6 +116,22 @@ export const ACTIONS = {
         fields: [f("id", "p_id", "uuid", "Subscription"), f("approve", "p_approve", "bool", "Approve"), opt("note", "p_note", "text", "Note (required to reject)", { max: 500 })] },
     issue_units: { rpc: "issue_units", permission: ["subscriptions", "issue"], label: "Issue units", success: "Units issued.", fields: [f("requestId", "p_request", "uuid", "Approved subscription")] },
 
+    // ---- scheduled redemptions (00048)
+    set_redemption_terms: { rpc: "set_redemption_terms", permission: ["redemptions", "manage"], label: "Set redemption terms", success: "Terms saved.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("lockupMonths", "p_lockup_months", "int", "Holding period (months)", { min: 0, max: 120 }), f("noticeDays", "p_notice_days", "int", "Notice period (days)", { min: 0, max: 365 })] },
+    schedule_dealing_date: { rpc: "schedule_dealing_date", permission: ["redemptions", "manage"], label: "Schedule dealing date", success: "Dealing date scheduled. Investors past the holding period can now ask to redeem before its notice deadline.",
+        fields: [f("fundId", "p_fund", "uuid", "Fund"), f("date", "p_date", "date", "Dealing date")] },
+    cancel_dealing_date: { rpc: "cancel_dealing_date", permission: ["redemptions", "manage"], label: "Cancel dealing date", success: "Dealing date cancelled.",
+        fields: [f("id", "p_id", "uuid", "Dealing date"), f("note", "p_note", "text", "Reason", { max: 500 })] },
+    review_redemption_request: { rpc: "review_redemption_request", permission: ["redemptions", "review"], label: "Review request", success: "Review recorded.",
+        fields: [f("id", "p_id", "uuid", "Request"), f("decision", "p_action", "enum", "Recommendation", { options: ["recommend", "reject", "defer"] }),
+            opt("units", "p_units", "amount", "Units to approve", { help: "Blank approves the units requested. Enter fewer to reduce, for example for liquidity." }), opt("note", "p_note", "text", "Reason (required to reject or defer)", { max: 500, help: "The investor sees this note." })] },
+    decide_redemption_request: { rpc: "decide_redemption_request", permission: ["redemptions", "approve"], label: "Decide request", success: "Decision recorded.",
+        fields: [f("id", "p_id", "uuid", "Reviewed request"), f("approve", "p_approve", "bool", "Approve"), opt("note", "p_note", "text", "Reason (required to reject)", { max: 500, help: "The investor sees this note." })] },
+    record_redemption_payment: { rpc: "record_redemption_payment", permission: ["redemptions", "pay"], label: "Record payment", success: "Payment recorded.",
+        fields: [f("id", "p_id", "uuid", "Approved request"), f("amount", "p_amount", "amount", "Amount paid", { help: "As worked out under the fund documents. This system does not calculate it." }), f("currency", "p_currency", "text", "Currency", CUR),
+            f("paidOn", "p_paid_on", "date", "Paid on"), f("reference", "p_reference", "text", "Payment reference", { max: 120 })] },
+
     // ---- portfolio, valuation, NAV (00026)
     create_portfolio_instrument: { rpc: "create_portfolio_instrument", permission: ["portfolio", "manage"], label: "Add instrument", success: "Instrument added.",
         fields: [f("fundId", "p_fund", "uuid", "Fund"), f("name", "p_name", "text", "Name", { max: 120 }), f("type", "p_type", "enum", "Type", { options: INSTRUMENT_TYPES }), f("currency", "p_currency", "text", "Currency", CUR), opt("identifier", "p_identifier", "text", "Identifier", { max: 40 })] },
