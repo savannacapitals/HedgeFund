@@ -60,10 +60,10 @@ ok("investors who hold the fund see the terms and dates; others do not", (await 
 ok("a person with no holding sees nothing", (await as("nobody", () => q("select 1 from public.dealing_dates"))).length === 0);
 
 // ---- eligibility by lock-up
-const avail = async (who, p, dd) => Number((await as(who, () => q("select public.investor_redeemable_units($1,$2) u", [p, dd])))[0].u);
+const avail = async (who, p, dd) => Number((await as(who, () => q("select units u from public.investor_redeemable_units($1,$2)", [p, dd])))[0].u);
 ok("only the older lot is past 12 months by the first date", (await avail("inv", P1, dd120)) === 1000);
 ok("both lots are past 12 months by the later date", (await avail("inv", P1, dd300)) === 1500);
-ok("an investor cannot read another's eligibility", await refused(() => as("inv", () => q("select public.investor_redeemable_units($1,$2)", [P2, dd120])), /Not permitted/));
+ok("an investor cannot read another's eligibility", await refused(() => as("inv", () => q("select * from public.investor_redeemable_units($1,$2)", [P2, dd120])), /Not permitted/));
 
 // ---- requests
 const req = (who, p, dd, units, all = false, note = null) => as(who, () => q("select public.request_redemption($1,$2,$3,$4,$5) id", [p, dd, units, all, note]));

@@ -139,13 +139,13 @@ revoke all on function public.redeemable_units_on(uuid, uuid, date) from public,
 
 -- What an investor may see: the units they could ask for on a scheduled date.
 create or replace function public.investor_redeemable_units(p_investor uuid, p_dealing uuid)
-returns numeric language plpgsql stable security definer set search_path = '' as $$
+returns table (units text) language plpgsql stable security definer set search_path = '' as $$
 declare d public.dealing_dates%rowtype;
 begin
   if auth.uid() is null or p_investor not in (select public.investment_my_investor_ids()) then raise exception 'Not permitted.' using errcode = '42501'; end if;
   select * into d from public.dealing_dates where id = p_dealing and status = 'scheduled';
-  if not found then return 0; end if;
-  return public.redeemable_units_on(p_investor, d.fund_id, d.dealing_date);
+  if not found then return query select '0'::text; return; end if;
+  return query select public.redeemable_units_on(p_investor, d.fund_id, d.dealing_date)::text;
 end;
 $$;
 
