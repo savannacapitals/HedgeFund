@@ -1,5 +1,6 @@
 import { investmentContext, readJsonBody, callRpc } from "@/lib/investments/adminApi";
 import { InvestmentsApiError, handleError, json } from "@/lib/investments/api";
+import { notifyInvestorOfReply } from "@/lib/investments/investorMessagesServer";
 import { ACTIONS, ActionInputError, buildArgs, isActionKey } from "@/lib/investments/actions";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +22,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
         let args: Record<string, unknown>;
         try { args = buildArgs(spec, body); } catch (e) { if (e instanceof ActionInputError) throw new InvestmentsApiError(e.message, 422); throw e; }
         const result = await callRpc<unknown>(ctx, spec.rpc, args);
+        // The reply is already saved. Telling the investor's phone is best effort and never changes the outcome.
+        if (action === "reply_to_thread" && typeof args.p_thread === "string") await notifyInvestorOfReply(args.p_thread);
         return json({ ok: true, message: spec.success, result });
     } catch (err) {
         return handleError(err);

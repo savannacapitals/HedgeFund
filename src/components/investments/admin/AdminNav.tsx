@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "./icons";
 
-export interface InvNavLink { label: string; href: string; icon: IconName; hint?: string }
+export interface InvNavLink { label: string; href: string; icon: IconName; hint?: string; badge?: number }
 export interface InvNavGroup { label: string; icon: IconName; href?: string; exact?: boolean; links?: InvNavLink[] }
 
 const isActive = (pathname: string, href: string, exact?: boolean) => (exact ? pathname === href : pathname === href || pathname.startsWith(href + "/"));
@@ -48,6 +48,7 @@ export default function InvestmentsAdminNav({ groups }: { groups: InvNavGroup[] 
                         <li key={g.label} className="relative">
                             <button type="button" aria-expanded={isOpen} aria-haspopup="menu" onClick={() => setOpen(isOpen ? null : g.label)} className={`${base} ${active ? on : off}`}>
                                 <Icon name={g.icon} />{g.label}
+                                {!isOpen && g.links.some((l) => l.badge) && <span className="rounded-full bg-terminal-gold px-1.5 text-[11px] font-bold leading-5 text-terminal-bg" aria-label="Items waiting">{g.links.reduce((n, l) => n + (l.badge || 0), 0)}</span>}
                                 <Icon name="chevron" className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                             </button>
                             {isOpen && (
@@ -59,7 +60,7 @@ export default function InvestmentsAdminNav({ groups }: { groups: InvNavGroup[] 
                                                 <Link role="menuitem" href={l.href} aria-current={a ? "page" : undefined} className={`flex items-start gap-3 rounded-lg px-3 py-2.5 ${a ? "bg-terminal-gold/10" : "hover:bg-terminal-surface"}`}>
                                                     <span className={`mt-0.5 ${a ? "text-terminal-gold" : "text-terminal-muted"}`}><Icon name={l.icon} /></span>
                                                     <span>
-                                                        <span className={`block text-sm font-medium ${a ? "text-terminal-gold" : "text-terminal-text"}`}>{l.label}</span>
+                                                        <span className={`block text-sm font-medium ${a ? "text-terminal-gold" : "text-terminal-text"}`}>{l.label}{!!l.badge && <span className="ml-2 rounded-full bg-terminal-gold px-1.5 text-[11px] font-bold leading-5 text-terminal-bg">{l.badge}</span>}</span>
                                                         {l.hint && <span className="block text-xs leading-5 text-terminal-muted">{l.hint}</span>}
                                                     </span>
                                                 </Link>

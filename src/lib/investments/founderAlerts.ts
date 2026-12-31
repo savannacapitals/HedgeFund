@@ -1,7 +1,7 @@
 /** Pure (unit-tested): what each alert is called, and the messages sent to Firebase Cloud Messaging. */
 import { createSign, timingSafeEqual } from "crypto";
 
-export const TOPICS = { orders: "Orders and payments", requests: "Requests", signups: "Sign-ups", newsletter: "Newsletter subscribers" } as const;
+export const TOPICS = { orders: "Orders and payments", requests: "Requests", signups: "Sign-ups", newsletter: "Newsletter subscribers", messages: "Investor messages" } as const;
 export type Topic = keyof typeof TOPICS;
 export type Settings = Record<Topic, boolean>;
 
@@ -16,6 +16,7 @@ export const TITLES: Record<string, string> = {
     new_account: "New account",
     enrolment: "New course enrolment",
     subscriber: "New newsletter subscriber",
+    investor_message: "New investor message",
 };
 export const titleFor = (kind: string) => TITLES[kind] || "New activity";
 
@@ -54,7 +55,9 @@ export function assertion(account: ServiceAccount, nowSeconds: number): string {
 export interface PushResult { sent: number; gone: string[]; failed: number }
 
 /** Sends one notification to each phone. `gone` lists phones Firebase says no longer exist. */
-export async function push(account: ServiceAccount, tokens: string[], title: string, send: typeof fetch = fetch): Promise<PushResult> {
+export interface PushOptions { body?: string; screen?: string; channel?: string }
+
+export async function push(account: ServiceAccount, tokens: string[], title: string, send: typeof fetch = fetch, options: PushOptions = {}): Promise<PushResult> {
     const result: PushResult = { sent: 0, gone: [], failed: 0 };
     if (!tokens.length) return result;
     const auth = await send("https://oauth2.googleapis.com/token", {
@@ -72,9 +75,9 @@ export async function push(account: ServiceAccount, tokens: string[], title: str
             body: JSON.stringify({
                 message: {
                     token,
-                    notification: { title, body: "Open the app to see the details." },
-                    data: { screen: "alerts" },
-                    android: { priority: "HIGH", notification: { channel_id: "alerts", visibility: "PRIVATE" } },
+                    notification: { title, body: options.body ?? "Open the app to see the details." },
+                    data: { screen: options.screen ?? "alerts" },
+                    android: { priority: "HIGH", notification: { channel_id: options.channel ?? "alerts", visibility: "PRIVATE" } },
                 },
             }),
         });

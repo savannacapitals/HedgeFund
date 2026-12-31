@@ -62,7 +62,11 @@ export type Resource =
     // Phase 10 - risk register
     | "risk"
     // Scheduled redemptions
-    | "redemptions";
+    | "redemptions"
+    // Investor messages, one resource per office
+    | "messages_investor_relations"
+    | "messages_accounts"
+    | "messages_compliance";
 
 export interface PermissionKey {
     resource: Resource;
@@ -72,6 +76,8 @@ export interface PermissionKey {
 /** role -> "resource:action" */
 export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
     investment_admin: [
+        // Investor messages
+        "messages_investor_relations:read", "messages_investor_relations:reply", "messages_accounts:read", "messages_accounts:reply", "messages_compliance:read", "messages_compliance:reply",
         // Scheduled redemptions
         "redemptions:read", "redemptions:manage", "redemptions:review", "redemptions:approve", "redemptions:pay",
         "enquiries:read", "enquiries:update",
@@ -91,6 +97,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
         "risk:read", "risk:manage", "risk:approve",
     ],
     compliance_officer: [
+        // Investor messages
+        "messages_compliance:read", "messages_compliance:reply",
         // Scheduled redemptions
         "redemptions:read",
         "enquiries:read", "enquiries:update",
@@ -143,6 +151,8 @@ export const PERMISSION_MATRIX: Record<InvestmentRole, readonly string[]> = {
     portfolio_manager: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "portfolio:manage", "portfolio:record", "valuations:read", "valuations:create", "nav:read", "strategies:read", "strategies:create", "risk:read", "risk:manage"],
     investment_analyst: ["funds:read", "currencies:read", "fx_rates:read", "portfolio:read", "valuations:read", "nav:read", "strategies:read", "strategies:create", "risk:read"],
     fund_accountant: [
+        // Investor messages
+        "messages_accounts:read", "messages_accounts:reply",
         // Scheduled redemptions
         "redemptions:read", "redemptions:pay",
         "funds:read", "currencies:read", "fx_rates:read", "fx_rates:create", "fx_rates:approve", "accounting_periods:read", "accounting_periods:manage", "chart_of_accounts:read", "chart_of_accounts:manage", "journals:read", "journals:create", "journals:post", "commitments:read", "capital_calls:read", "capital_calls:create", "capital_receipts:read", "capital_receipts:confirm", "subscriptions:read", "unit_register:read",
