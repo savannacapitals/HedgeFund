@@ -60,8 +60,8 @@ export function dbFail(error: { code?: string; message?: string } | null | undef
 }
 
 /** Calls a SECURITY DEFINER function as the signed-in user, so the database makes the permission decision. */
-export async function callRpc<T = unknown>(ctx: InvestmentContext, fn: string, args: Record<string, unknown>): Promise<T> {
-    const { data, error } = await ctx.supabase.rpc(fn, { ...args, p_correlation: ctx.correlation });
+export async function callRpc<T = unknown>(ctx: InvestmentContext, fn: string, args: Record<string, unknown>, opts: { noCorrelation?: boolean } = {}): Promise<T> {
+    const { data, error } = await ctx.supabase.rpc(fn, opts.noCorrelation ? args : { ...args, p_correlation: ctx.correlation });
     if (error) dbFail(error);
     return data as T;
 }
