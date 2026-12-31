@@ -132,6 +132,12 @@ export const ACTIONS = {
         fields: [f("id", "p_id", "uuid", "Approved request"), f("amount", "p_amount", "amount", "Amount paid", { help: "As worked out under the fund documents. This system does not calculate it." }), f("currency", "p_currency", "text", "Currency", CUR),
             f("paidOn", "p_paid_on", "date", "Paid on"), f("reference", "p_reference", "text", "Payment reference", { max: 120 })] },
 
+    // ---- investor messages (00049). The database checks the office; the permission here only shows or hides the form.
+    reply_to_thread: { rpc: "reply_to_thread", permission: ["messages_investor_relations", "reply"], label: "Send reply", success: "Reply sent.",
+        fields: [f("threadId", "p_thread", "uuid", "Conversation"), f("body", "p_body", "text", "Your reply", { max: 2000, multiline: true })] },
+    set_thread_status: { rpc: "set_thread_status", permission: ["messages_investor_relations", "reply"], label: "Change status", success: "Saved.",
+        fields: [f("threadId", "p_thread", "uuid", "Conversation"), f("status", "p_status", "enum", "Status", { options: ["open", "closed"] as const })] },
+
     // ---- portfolio, valuation, NAV (00026)
     create_portfolio_instrument: { rpc: "create_portfolio_instrument", permission: ["portfolio", "manage"], label: "Add instrument", success: "Instrument added.",
         fields: [f("fundId", "p_fund", "uuid", "Fund"), f("name", "p_name", "text", "Name", { max: 120 }), f("type", "p_type", "enum", "Type", { options: INSTRUMENT_TYPES }), f("currency", "p_currency", "text", "Currency", CUR), opt("identifier", "p_identifier", "text", "Identifier", { max: 40 })] },

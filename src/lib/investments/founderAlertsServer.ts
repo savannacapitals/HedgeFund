@@ -6,9 +6,9 @@ type Db = ReturnType<typeof createAdminClient>;
 type Row = Record<string, any>;
 
 export async function readSettings(db: Db): Promise<Settings> {
-    const { data, error } = await db.from("founder_alert_settings").select("orders, requests, signups, newsletter").maybeSingle();
+    const { data, error } = await db.from("founder_alert_settings").select("orders, requests, signups, newsletter, messages").maybeSingle();
     if (error) throw new Error(error.message);
-    return data || { orders: true, requests: true, signups: true, newsletter: false };
+    return data || { orders: true, requests: true, signups: true, newsletter: false, messages: true };
 }
 
 /** Which columns describe each kind of record, and how to say them. */
@@ -21,6 +21,7 @@ const DETAILS: Record<string, { columns: string; lines: (r: Row, who: string, co
     profiles: { columns: "id, full_name, email", lines: (r) => [r.full_name, r.email] },
     course_enrolments: { columns: "id, user_id, course_id", lines: (_r, who, course) => [who, course] },
     newsletter_subscribers: { columns: "id, email", lines: (r) => [r.email] },
+    thread_messages: { columns: "id, body", lines: (r) => [String(r.body ?? "").slice(0, 300)] },
 };
 
 export async function recentAlerts(db: Db) {

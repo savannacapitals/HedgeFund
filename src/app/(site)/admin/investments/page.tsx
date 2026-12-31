@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/investments/admin/icons";
 import StatCard from "@/components/investments/admin/StatCard";
 import { Pill } from "@/components/investments/admin/ui";
-import { ADMIN_MODULES } from "@/lib/investments/adminModules";
+import { ADMIN_MODULES, moduleVisible } from "@/lib/investments/adminModules";
 import { attentionItems, chooseMode, sumByCurrency } from "@/lib/investments/dashboard";
 import { dueState } from "@/lib/investments/compliance";
 import { fmtDecimal } from "@/lib/investments/format";
@@ -72,7 +72,7 @@ export default async function InvestmentsOverview({ searchParams }: { searchPara
         riskOverdue: c(has("risk"), risks.data.filter((r: any) => reviewState(r, today) === "overdue").length),
     });
     const total = attention.reduce((x, y) => x + y.count, 0);
-    const mods = ADMIN_MODULES.filter((m) => has(m.resource));
+    const mods = ADMIN_MODULES.filter((m) => moduleVisible(m, has));
     const modeLink = (m: string) => `/admin/investments?mode=${m}`;
 
     return (

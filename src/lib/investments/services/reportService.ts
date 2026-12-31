@@ -99,3 +99,12 @@ export const todayUtc = () => new Date().toISOString().slice(0, 10);
 export const listRedemptionTerms = (fund: string) => read("fund_redemption_terms", "fund_id, lockup_months, notice_days, updated_at", { eq: { fund_id: fund }, limit: 1 });
 export const listDealingDates = (fund: string) => read("dealing_dates", "id, dealing_date, notice_deadline, status, created_at", { eq: { fund_id: fund }, order: ["dealing_date", false], limit: 40 });
 export const listRedemptionRequests = (fund: string) => read("redemption_requests", "id, investor_profile_id, dealing_date_id, units_requested::text, units_approved::text, all_units, investor_note, status, decision_note, reviewed_by, approved_by, paid_amount::text, paid_currency, paid_on, payment_reference, paid_by, created_at", { eq: { fund_id: fund }, order: ["created_at", false], limit: 200 });
+
+// Investor messages (00049). Row-level security limits the rows to the offices this person covers.
+export const listMessageThreads = () => read("message_threads", "id, investor_profile_id, office, subject, status, last_sender, last_message_at, created_at", { order: ["last_message_at", false], limit: 100 });
+export const listThreadMessages = (thread: string) => read("thread_messages", "id, sender_kind, body, created_at", { eq: { thread_id: thread }, order: ["id", true], limit: 300 });
+export async function threadInvestorNames(): Promise<Record<string, string>> {
+    const supabase = await createClient();
+    const { data } = await supabase.rpc("message_thread_investors");
+    return Object.fromEntries(((data as Row[]) || []).map((r) => [r.investor_profile_id, r.full_name]));
+}
