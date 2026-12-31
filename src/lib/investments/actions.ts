@@ -30,6 +30,8 @@ export interface ActionSpec {
     success: string;
     fields: readonly Field[];
     fixed?: Readonly<Record<string, null>>;
+    /** The database function takes no correlation id (messages), so none is sent. */
+    noCorrelation?: boolean;
 }
 
 const f = (name: string, param: string, kind: FieldKind, label: string, extra: Partial<Field> = {}): Field => ({ name, param, kind, label, required: true, ...extra });
@@ -133,9 +135,9 @@ export const ACTIONS = {
             f("paidOn", "p_paid_on", "date", "Paid on"), f("reference", "p_reference", "text", "Payment reference", { max: 120 })] },
 
     // ---- investor messages (00049). The database checks the office; the permission here only shows or hides the form.
-    reply_to_thread: { rpc: "reply_to_thread", permission: ["messages_investor_relations", "reply"], label: "Send reply", success: "Reply sent.",
+    reply_to_thread: { rpc: "reply_to_thread", permission: ["messages_investor_relations", "reply"], label: "Send reply", success: "Reply sent.", noCorrelation: true,
         fields: [f("threadId", "p_thread", "uuid", "Conversation"), f("body", "p_body", "text", "Your reply", { max: 2000, multiline: true })] },
-    set_thread_status: { rpc: "set_thread_status", permission: ["messages_investor_relations", "reply"], label: "Change status", success: "Saved.",
+    set_thread_status: { rpc: "set_thread_status", permission: ["messages_investor_relations", "reply"], label: "Change status", success: "Saved.", noCorrelation: true,
         fields: [f("threadId", "p_thread", "uuid", "Conversation"), f("status", "p_status", "enum", "Status", { options: ["open", "closed"] as const })] },
 
     // ---- portfolio, valuation, NAV (00026)
