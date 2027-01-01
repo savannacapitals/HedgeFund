@@ -4,6 +4,7 @@
  * and anything that changes (minimum amounts, rates, rules) points back to the official page.
  * Edit the text here; the pages, sitemap and search entries pick it up automatically.
  */
+import { FIXED_INCOME_GUIDES } from "./fixed-income";
 import { MORE_GUIDES } from "./more";
 
 export interface GuideSection {
@@ -411,11 +412,12 @@ export const GUIDES: Guide[] = [
     },
     {
         slug: "money-market-funds-explained",
-        title: "Money market funds and unit trusts explained",
+        title: "Money market fund vs unit trust: the difference explained",
         description:
-            "How a unit trust or money market fund works in Kenya: pooled money, units priced daily, the risks, the fees, and what to check in the prospectus before you invest.",
+            "A money market fund is one type of unit trust. How the two differ in Kenya, how the interest is taxed, and what to check before you invest.",
         topic: "Funds",
         published: "2026-12-16",
+        updated: "2027-01-01",
         inShort: [
             "A unit trust pools money from many investors and a professional manager invests it for them.",
             "You buy and sell units at a price that is worked out daily. A money market fund is one type of unit trust.",
@@ -436,6 +438,24 @@ export const GUIDES: Guide[] = [
                 heading: "Where money market funds fit",
                 paragraphs: [
                     "Money market funds are one of the fund types offered in Kenya. In general they hold short-term instruments such as Treasury bills and bank deposits, which is why people often use them for savings they may need soon. The mix differs between funds, so read each fund's own documents instead of assuming.",
+                ],
+            },
+            {
+                id: "difference",
+                heading: "Money market fund or other unit trust?",
+                paragraphs: ["A unit trust is the structure: many people pool money and a professional manager invests it. A money market fund is the version that holds short-term investments."],
+                bullets: [
+                    "Money market fund: mainly Treasury bills, deposits and short-term debt; price movements are usually small; often used for emergency savings and short-term goals.",
+                    "Equity and balanced funds: shares, bonds or a mix; price movements can be large; usually for goals several years away.",
+                    "Neither is guaranteed.",
+                ],
+            },
+            {
+                id: "tax",
+                heading: "Tax on money market funds",
+                paragraphs: [
+                    "Money market fund interest has 15% withholding tax, which the fund deducts for you. Quoted yields are usually before this tax. Tax law changes, so confirm the current rate with KRA or a tax adviser.",
+                    "For example, a quoted 10% leaves about 8.5% after tax. With inflation at 7.6% (November 2026), that is a real return of under 1%. The 10% here is an illustration, not a current fund rate.",
                 ],
             },
             {
@@ -475,6 +495,7 @@ export const GUIDES: Guide[] = [
                 note: "Read on 16 December 2026. A general guide, not investment advice.",
             },
             { label: "Capital Markets Authority, Kenya", url: "https://cma.or.ke/" },
+            { label: "PayBill Kenya: tax on money market funds", url: "https://paybillke.com/money-market-funds/tax", note: "Read on 1 January 2027." },
         ],
         related: [
             { label: "Fee calculator", href: "/investments/fee-calculator" },
@@ -547,6 +568,7 @@ export const GUIDES: Guide[] = [
         ],
     },
     ...MORE_GUIDES,
+    ...FIXED_INCOME_GUIDES,
 ];
 
 export function getGuide(slug: string): Guide | undefined {

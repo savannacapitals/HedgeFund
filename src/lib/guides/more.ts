@@ -68,8 +68,8 @@ export const MORE_GUIDES: Guide[] = [
     },
     {
         "slug": "infrastructure-bonds-in-kenya",
-        "title": "Infrastructure bonds in Kenya explained",
-        "description": "How infrastructure bonds in Kenya work, how their tax treatment differs from other Treasury bonds, and the risks to weigh before you bid.",
+        "title": "Infrastructure bonds in Kenya: how they work and how to buy",
+        "description": "How Kenyan infrastructure bonds work: the tax treatment, a worked example, early repayment terms, the risks, and how to bid through DhowCSD.",
         "topic": "Government securities",
         "published": "2026-12-26",
         "inShort": [
@@ -94,6 +94,14 @@ export const MORE_GUIDES: Guide[] = [
                 ]
             },
             {
+                "id": "example",
+                "heading": "A worked example",
+                "paragraphs": [
+                    "Say you hold KSh 100,000 of a bond with a 12.5% coupon, the rate on IFB1/2018/015, which was reopened in August 2025. It pays KSh 12,500 a year, or KSh 6,250 every six months, with nothing withheld.",
+                    "That bond also shows why the terms matter. Under the August 2025 prospectus, holdings of up to KSh 1 million per account are repaid in full at the first repayment date, in January 2028. A small investor would stop earning that coupon then, not at final maturity in 2033."
+                ]
+            },
+            {
                 "id": "risks",
                 "heading": "Risks to weigh",
                 "bullets": [
@@ -104,9 +112,15 @@ export const MORE_GUIDES: Guide[] = [
             },
             {
                 "id": "apply",
-                "heading": "Before you bid",
+                "heading": "How to buy",
                 "paragraphs": [
-                    "Read the current prospectus for the minimum amount, closing date and repayment schedule. Minimums differ between issues."
+                    "Minimums differ between issues. In the August 2025 reopening, the minimum non-competitive bid was KSh 50,000. Check the current prospectus for the minimum, closing date and repayment schedule."
+                ],
+                "steps": [
+                    "Open a CDS account on the Central Bank of Kenya's DhowCSD app or portal.",
+                    "Read the prospectus for the bond on offer.",
+                    "Submit your bid before the closing date.",
+                    "Pay the exact amount shown by the settlement date."
                 ]
             }
         ],
@@ -119,9 +133,18 @@ export const MORE_GUIDES: Guide[] = [
             {
                 "label": "Central Bank of Kenya: Treasury bonds",
                 "url": "https://www.centralbank.go.ke/bills-bonds/treasury-bonds/"
+            },
+            {
+                "label": "Central Bank of Kenya: prospectus for reopened infrastructure bonds, August 2025",
+                "url": "https://www.centralbank.go.ke/uploads/treasury_bonds_prospectuses/654434758_AUGUST%202025%20IFB1-2018-15%20AND%20IFB1-2022-019%20DATED%20%2018-08-2025.pdf",
+                "note": "Minimum, coupon, tax and repayment terms. Read on 1 January 2027."
             }
         ],
         "related": [
+            {
+                "label": "Infrastructure bonds vs Treasury bonds",
+                "href": "/guides/infrastructure-bonds-vs-treasury-bonds"
+            },
             {
                 "label": "How to buy Treasury bonds",
                 "href": "/guides/how-to-buy-treasury-bonds-in-kenya"
@@ -134,7 +157,8 @@ export const MORE_GUIDES: Guide[] = [
                 "label": "Kenya rates and markets",
                 "href": "/markets"
             }
-        ]
+        ],
+        "updated": "2027-01-01"
     },
     {
         "slug": "tax-on-investment-income-in-kenya",
