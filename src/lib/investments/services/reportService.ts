@@ -108,3 +108,4 @@ export async function threadInvestorNames(): Promise<Record<string, string>> {
     const { data } = await supabase.rpc("message_thread_investors");
     return Object.fromEntries(((data as Row[]) || []).map((r) => [r.investor_profile_id, r.full_name]));
 }
+export const listFeeAutoAttempts = () => read("investor_fee_auto_attempts", "nav_record_id, status, message, created_at", { eq: { status: "skipped" }, order: ["created_at", false], limit: 20 });

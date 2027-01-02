@@ -21,6 +21,7 @@ const DETAILS: Record<string, { columns: string; lines: (r: Row, who: string, co
     profiles: { columns: "id, full_name, email", lines: (r) => [r.full_name, r.email] },
     course_enrolments: { columns: "id, user_id, course_id", lines: (_r, who, course) => [who, course] },
     newsletter_subscribers: { columns: "id, email", lines: (r) => [r.email] },
+    investor_fee_runs: { columns: "id, valuation_date", lines: (r) => [`Valuation date ${r.valuation_date}`] },
     thread_messages: { columns: "id, body", lines: (r) => [String(r.body ?? "").slice(0, 300)] },
 };
 
