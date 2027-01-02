@@ -17,6 +17,7 @@ export const TITLES: Record<string, string> = {
     enrolment: "New course enrolment",
     subscriber: "New newsletter subscriber",
     investor_message: "New investor message",
+    fee_draft: "Fee draft ready to publish",
 };
 export const titleFor = (kind: string) => TITLES[kind] || "New activity";
 

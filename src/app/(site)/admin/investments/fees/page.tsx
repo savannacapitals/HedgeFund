@@ -6,7 +6,7 @@ import ActionForm from "@/components/investments/admin/fa/ActionForm";
 import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
-import { investorNames, listFeeCharges, listFeeRuns, listFeeTerms, listFunds, listNav, pageAccess, pickFund } from "@/lib/investments/services/reportService";
+import { investorNames, listFeeAutoAttempts, listFeeCharges, listFeeRuns, listFeeTerms, listFunds, listNav, pageAccess, pickFund } from "@/lib/investments/services/reportService";
 import { TIER_LABELS } from "@/lib/investments/investor/accountView";
 import { fmtDecimal, short } from "@/lib/investments/format";
 
@@ -22,7 +22,7 @@ export default async function FeesPage({ searchParams }: { searchParams: Promise
     const funds = await listFunds();
     const fund = pickFund(funds.data, sp.fund);
     if (!fund) return <p className="text-xs text-terminal-muted">No fund exists yet.</p>;
-    const [terms, runs, navs, names] = await Promise.all([listFeeTerms(fund.id), listFeeRuns(fund.id), listNav(fund.id), investorNames()]);
+    const [terms, runs, navs, names, attempts] = await Promise.all([listFeeTerms(fund.id), listFeeRuns(fund.id), listNav(fund.id), investorNames(), listFeeAutoAttempts()]);
     const draft = runs.data.find((r) => r.status === "draft") || null;
     const charges = draft ? await listFeeCharges(draft.id) : { data: [] as any[], error: false };
     const c = (res: string, act: string) => can(p.access, res as any, act);
@@ -30,6 +30,8 @@ export default async function FeesPage({ searchParams }: { searchParams: Promise
     const notSelf = (by: string) => by !== p.userId;
     const live = new Set(runs.data.filter((r) => r.status !== "discarded").map((r) => r.nav_record_id));
     const calcOpts = navs.data.filter((n) => n.status === "published" && n.nav_per_unit != null && !live.has(n.id)).map((n) => ({ value: n.id, label: `${n.valuation_date} · NAV per unit ${fmtDecimal(String(n.nav_per_unit), 6)}` }));
+    // A NAV whose automatic draft could not be prepared, and still has no fee run, with the reason.
+    const stuck = attempts.data.filter((a: any) => !live.has(a.nav_record_id)).map((a: any) => ({ ...a, date: navs.data.find((n: any) => n.id === a.nav_record_id)?.valuation_date })).filter((a) => a.date);
     const investorOpts = Object.entries(names).map(([value, label]) => ({ value, label }));
     const latestTerms = new Map<string, any>();
     for (const t of terms.data) if (!latestTerms.has(t.investor_profile_id)) latestTerms.set(t.investor_profile_id, t);
@@ -37,7 +39,14 @@ export default async function FeesPage({ searchParams }: { searchParams: Promise
         <div className="space-y-6">
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/fees" />
             <SimulatedNote />
-            <p className="text-xs text-terminal-muted">Each investor has a tier. After a NAV is published, calculate fees (management fee by days held, performance fee above her high-water mark, no hurdle), then a different person publishes. Investors then see their value after fees. Fees are the amount owed to the manager: the accountant books them as fee income by journal.</p>
+            {stuck.length > 0 && (
+                <div role="status" className="rounded border border-amber-500/40 bg-amber-500/5 p-3 text-xs text-terminal-text">
+                    <p className="font-medium">A fee draft could not be prepared automatically</p>
+                    <ul className="mt-1 list-disc pl-4 text-terminal-muted">{stuck.map((a: any) => <li key={a.nav_record_id}>{a.date}: {a.message}</li>)}</ul>
+                    <p className="mt-1 text-terminal-muted">Fix the reason (usually an investor with no tier yet), then calculate the fees below.</p>
+                </div>
+            )}
+            <p className="text-xs text-terminal-muted">Each investor has a tier. After a NAV is published, a draft fee run is prepared automatically (or calculate it below): (management fee by days held, performance fee above her high-water mark, no hurdle), then a different person publishes. Investors then see their value after fees. Fees are the amount owed to the manager: the accountant books them as fee income by journal.</p>
 
             <Section title="Fee terms by investor">
                 <Table keyOf={(r) => r.id} rows={[...latestTerms.values()]} empty="No investor has a tier yet. Every investor with units needs one before fees can be calculated."
