@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import RequiredChecklist from "@/components/investor/RequiredChecklist";
 import DocumentsPanel, { type DocView } from "@/components/investments/admin/DocumentsPanel";
 import InvitePanel from "@/components/investments/admin/InvitePanel";
 import LinkAccountPanel from "@/components/investments/admin/LinkAccountPanel";
@@ -82,6 +83,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                     )}
                 </Section>
 
+                <RequiredChecklist audience="staff" category={profile.investor_category} documents={docViews} />
                 <div id="documents"><DocumentsPanel
                     profileId={profile.id}
                     documents={docViews}
