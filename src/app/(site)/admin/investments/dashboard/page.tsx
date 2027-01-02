@@ -34,7 +34,7 @@ function Panel({ title, aside, children, className = "" }: { title: string; asid
     );
 }
 
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ fund?: string | string[]; mode?: string | string[] }> }) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ fund?: string | string[] }> }) {
     const p = await pageAccess("funds");
     if (!p) return notFound();
     if (!p.allowed) return <NoAccess what="the fund dashboard" />;
@@ -60,7 +60,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     ]);
 
     const publishedOperational = navs.data.filter((n) => n.status === "published" && n.data_status === "operational").length;
-    const mode = chooseMode(first(sp.mode), publishedOperational);
+    const mode = chooseMode(fund.recording_mode);
     const inMode = (r: any) => r.data_status === mode;
     const published = navs.data.filter((n) => n.status === "published" && inMode(n));
     const pts = navPoints(published);
@@ -106,7 +106,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     });
     const topRisks = risks.data.filter((r) => r.status !== "closed").slice(0, 5);
     const nextCompliance = compliance.data.filter((i) => i.status === "open" || i.status === "submitted").sort((a, b) => (a.due_on < b.due_on ? -1 : 1)).slice(0, 5);
-    const modeLink = (m: string) => `/admin/investments/dashboard?fund=${fund.id}&mode=${m}`;
     const noData = pts.length === 0;
 
     return (
@@ -120,17 +119,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                    {funds.data.length > 1 && funds.data.map((f) => <Link key={f.id} href={`/admin/investments/dashboard?fund=${f.id}&mode=${mode}`} className={`rounded-full border px-3 py-1 ${f.id === fund.id ? "border-terminal-gold text-terminal-gold" : "border-terminal-border text-terminal-muted"}`}>{f.name}</Link>)}
-                    <span className="inline-flex overflow-hidden rounded-full border border-terminal-border">
-                        <Link href={modeLink("simulated")} className={`px-3 py-1 ${mode === "simulated" ? "bg-terminal-gold/15 text-terminal-gold" : "text-terminal-muted"}`}>Simulated</Link>
-                        <Link href={modeLink("operational")} className={`px-3 py-1 ${mode === "operational" ? "bg-terminal-gold/15 text-terminal-gold" : "text-terminal-muted"}`}>Operational</Link>
-                    </span>
+                    {funds.data.length > 1 && funds.data.map((f) => <Link key={f.id} href={`/admin/investments/dashboard?fund=${f.id}`} className={`rounded-full border px-3 py-1 ${f.id === fund.id ? "border-terminal-gold text-terminal-gold" : "border-terminal-border text-terminal-muted"}`}>{f.name}</Link>)}
                 </div>
             </div>
 
             {mode === "simulated"
-                ? <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted"><span className="font-medium text-terminal-gold">Simulated · </span>This view shows rehearsal data entered by staff. It is not real performance and is never shown to investors.</p>
-                : <p className="tabular-nums rounded-xl border border-terminal-border px-3 py-2 text-xs text-terminal-muted"><span className="font-medium text-terminal-text">Operational · </span>Real records only.{publishedOperational === 0 ? " None have been published yet, so figures below are empty. Nothing is estimated." : ""}</p>}
+                ? <p className="rounded-xl border border-terminal-gold/40 bg-terminal-gold/5 px-3 py-2 text-xs text-terminal-muted"><span className="font-medium text-terminal-gold">Not operational yet · </span>This fund is not recording real data, so these are rehearsal records. Switch the fund to operational recording under Funds &amp; FX.</p>
+                : publishedOperational === 0 ? <p className="tabular-nums rounded-xl border border-terminal-border px-3 py-2 text-xs text-terminal-muted">No NAV has been published yet, so the figures below are empty. Nothing is estimated.</p> : null}
 
             {attention.length > 0 && (
                 <Panel title="Needs attention" aside={<span className="tabular-nums text-xs text-terminal-muted">{attention.reduce((a, b) => a + b.count, 0)} items</span>}>

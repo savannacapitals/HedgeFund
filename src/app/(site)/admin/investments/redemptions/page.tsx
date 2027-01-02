@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { NoAccess } from "@/components/investments/admin/NoAccess";
 import { Pill, Section } from "@/components/investments/admin/ui";
 import ActionForm from "@/components/investments/admin/fa/ActionForm";
-import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
+import FundPicker, { FundModeNote } from "@/components/investments/admin/fa/FundPicker";
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { investorNames, listDealingDates, listFunds, listRedemptionRequests, listRedemptionTerms, pageAccess, pickFund } from "@/lib/investments/services/reportService";
@@ -34,7 +34,7 @@ export default async function RedemptionsPage({ searchParams }: { searchParams: 
     return (
         <div className="space-y-6">
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/redemptions" />
-            <SimulatedNote />
+            <FundModeNote />
             <p className="text-xs text-terminal-muted">The fund is closed-ended. Investors can only ask to redeem units that have passed the holding period, for a dealing date you schedule, before its notice deadline. A request is not a right to be paid: one person reviews (and may reduce, defer or reject), a different person approves, and a third records the payment once the administrator has paid. Recording a payment does not move money, and does not yet reduce the investor&apos;s units: that comes with the fee basis for exits.</p>
 
             <Section title="Redemption terms">

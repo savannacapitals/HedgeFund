@@ -36,10 +36,10 @@ test("nav points are sorted and unreadable rows dropped", () => {
     assert.equal(p[0].navPerUnit, null);
 });
 test("mode: operational when any exists, otherwise simulated; an explicit request wins", () => {
-    assert.equal(chooseMode(undefined, 0), "simulated");
-    assert.equal(chooseMode(undefined, 2), "operational");
-    assert.equal(chooseMode("simulated", 2), "simulated");
-    assert.equal(chooseMode("nonsense", 0), "simulated");
+    assert.equal(chooseMode("operational"), "operational");
+    assert.equal(chooseMode("simulated"), "simulated");
+    assert.equal(chooseMode(undefined), "simulated");
+    assert.equal(chooseMode(null), "simulated");
 });
 test("allocation groups by instrument type, sorted, with truncated percentages", () => {
     const a = allocationByType([{ instrument_id: "a", value_functional: "600.0000" }, { instrument_id: "b", value_functional: "300.0000" }, { instrument_id: "c", value_functional: "100.0000" }, { instrument_id: "z", value_functional: "x" }], { a: "equity", b: "fixed_income", c: "equity" });

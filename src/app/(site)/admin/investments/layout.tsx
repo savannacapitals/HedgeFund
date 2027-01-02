@@ -49,7 +49,7 @@ export default async function InvestmentsAdminLayout({ children }: { children: R
             <AdminPageHeader
                 eyebrow="Investment management"
                 title="Savanna Strategic Opportunities Fund"
-                description="Records here are simulated and hidden from investors until operational recording is switched on."
+                description="Live fund records. Approved and published figures reach verified investors."
             />
             <InvestmentsAdminNav groups={groups} />
             {children}

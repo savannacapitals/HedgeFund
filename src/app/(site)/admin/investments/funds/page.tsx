@@ -4,7 +4,7 @@ import { Pill, Section } from "@/components/investments/admin/ui";
 import ActionButton from "@/components/investments/admin/fa/ActionButton";
 import ActionForm from "@/components/investments/admin/fa/ActionForm";
 import Table from "@/components/investments/admin/fa/Table";
-import { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
+import { FundModeNote } from "@/components/investments/admin/fa/FundPicker";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { listCurrencies, listFundSettings, listFunds, listFxRates, pageAccess } from "@/lib/investments/services/reportService";
 import { fmtDecimal, short } from "@/lib/investments/format";
@@ -20,7 +20,7 @@ export default async function FundsPage() {
     const codes = currencies.data.map((c) => ({ value: c.code, label: c.code }));
     return (
         <div className="space-y-6">
-            <SimulatedNote />
+            <FundModeNote />
             <Section title="Funds">
                 <Table keyOf={(r) => r.id} rows={funds.data} empty="No fund has been created yet."
                     cols={[

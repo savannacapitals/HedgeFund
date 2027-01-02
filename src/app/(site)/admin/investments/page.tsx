@@ -19,10 +19,9 @@ export const dynamic = "force-dynamic";
 const empty: Loaded = { data: [], error: false };
 const GROUP_TONE: Record<string, string> = { Money: "text-emerald-300 bg-emerald-500/15", Fund: "text-sky-300 bg-sky-500/15", Oversight: "text-violet-300 bg-violet-500/15" };
 
-export default async function InvestmentsOverview({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
+export default async function InvestmentsOverview() {
     const a = await getInvestmentAccess();
     if (a.status !== "ok") return null; // layout has already handled these cases
-    const sp = await searchParams;
     const has = (r: string) => can(a.access, r as any, "read");
     const today = todayUtc();
     const maybe = <T,>(ok: boolean, f: () => Promise<T>, fallback: T) => (ok ? f() : Promise.resolve(fallback));
@@ -41,8 +40,7 @@ export default async function InvestmentsOverview({ searchParams }: { searchPara
         maybe(has("enquiries"), () => overviewCounts(), null),
     ]);
 
-    const publishedOperational = navs.data.filter((n: any) => n.status === "published" && n.data_status === "operational").length;
-    const mode = chooseMode(sp.mode, publishedOperational);
+    const mode = chooseMode(fund?.recording_mode);
     const inMode = (r: any) => r.data_status === mode;
     const money = (rows: any[]) => sumByCurrency(rows).map((t) => `${fmtDecimal(t.total, 2)} ${t.currency}`);
     const n = (rows: any[], f: (r: any) => boolean) => rows.filter((r) => inMode(r) && f(r)).length;
@@ -73,7 +71,6 @@ export default async function InvestmentsOverview({ searchParams }: { searchPara
     });
     const total = attention.reduce((x, y) => x + y.count, 0);
     const mods = ADMIN_MODULES.filter((m) => moduleVisible(m, has));
-    const modeLink = (m: string) => `/admin/investments?mode=${m}`;
 
     return (
         <div className="space-y-7">
@@ -82,24 +79,18 @@ export default async function InvestmentsOverview({ searchParams }: { searchPara
                     <span>Your roles</span>
                     {a.access.roles.map((r) => <Pill key={r} tone="warn">{ROLE_LABELS[r]}</Pill>)}
                 </div>
-                {fid && (
-                    <span className="inline-flex overflow-hidden rounded-full border border-terminal-border text-xs font-medium">
-                        <Link href={modeLink("simulated")} className={`px-3.5 py-1.5 ${mode === "simulated" ? "bg-terminal-gold/15 text-terminal-gold" : "text-terminal-muted hover:text-terminal-text"}`}>Simulated</Link>
-                        <Link href={modeLink("operational")} className={`px-3.5 py-1.5 ${mode === "operational" ? "bg-terminal-gold/15 text-terminal-gold" : "text-terminal-muted hover:text-terminal-text"}`}>Operational</Link>
-                    </span>
-                )}
             </div>
 
             {showMoney && (
                 <section aria-label="Money">
-                    <h2 className="mb-3 text-sm font-semibold text-terminal-text">Money{fund ? <span className="font-normal text-terminal-muted"> · {fund.name}, {mode} records</span> : null}</h2>
+                    <h2 className="mb-3 text-sm font-semibold text-terminal-text">Money{fund ? <span className="font-normal text-terminal-muted"> · {fund.name}</span> : null}</h2>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         <StatCard size="lg" tone="emerald" icon="cash" label="Money received" lines={money(receivedRows)} sub={`${receivedRows.length} confirmed ${receivedRows.length === 1 ? "receipt" : "receipts"}`} href="/admin/investments/capital" />
                         <StatCard size="lg" tone="amber" icon="clock" label="Awaiting confirmation" lines={money(waitingRows)} sub={`${waitingRows.length} ${waitingRows.length === 1 ? "receipt" : "receipts"} recorded, not yet confirmed`} href="/admin/investments/capital" />
                         <StatCard size="lg" tone="sky" icon="coins" label="Committed" lines={money(committedRows)} sub={`${committedRows.length} approved ${committedRows.length === 1 ? "commitment" : "commitments"}`} href="/admin/investments/capital" />
                         <StatCard size="lg" tone="violet" icon="inbox" label="Called" lines={money(calledRows)} sub={`${calledRows.length} approved ${calledRows.length === 1 ? "call" : "calls"}`} href="/admin/investments/capital" />
                     </div>
-                    <p className="mt-2 text-xs text-terminal-muted">Amounts in different currencies are never added together.{mode === "simulated" ? " Simulated records are rehearsal data and are never shown to investors." : ""}</p>
+                    <p className="mt-2 text-xs text-terminal-muted">Amounts in different currencies are never added together.</p>
                 </section>
             )}
 
