@@ -6,7 +6,7 @@ import { INVESTOR_UPLOAD_LABEL, INVESTOR_UPLOAD_TYPES } from "@/lib/investments/
 
 const field = "w-full rounded-2xl border border-terminal-border bg-terminal-surface px-3 py-2 text-xs text-terminal-text";
 
-export default function UploadForm() {
+export default function UploadForm({ required = [] }: { required?: string[] }) {
     const router = useRouter();
     const fileRef = useRef<HTMLInputElement>(null);
     const [title, setTitle] = useState("");
@@ -48,7 +48,7 @@ export default function UploadForm() {
                 <div>
                     <label htmlFor="up-type" className="mb-1 block text-xs text-terminal-muted">What is it?</label>
                     <select id="up-type" className={field} value={type} onChange={(e) => setType(e.target.value)}>
-                        {INVESTOR_UPLOAD_TYPES.map((t) => <option key={t} value={t}>{INVESTOR_UPLOAD_LABEL[t]}</option>)}
+                        {INVESTOR_UPLOAD_TYPES.map((t) => <option key={t} value={t}>{INVESTOR_UPLOAD_LABEL[t]}{required.includes(t) ? " (required)" : ""}</option>)}
                     </select>
                 </div>
             </div>

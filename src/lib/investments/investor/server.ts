@@ -63,6 +63,13 @@ export async function myDocuments(): Promise<Row[]> {
     return (data as Row[]) || [];
 }
 
+/** The investor's own category (decides which documents are required). */
+export async function myCategory(userId: string): Promise<string | null> {
+    const supabase = await createClient();
+    const { data } = await supabase.from("investor_profiles").select("investor_category").eq("user_id", userId).order("created_at").limit(1);
+    return ((data as Row[] | null)?.[0]?.investor_category as string) || null;
+}
+
 /** Documents THIS investor sent (RLS: own uploads only; storage paths are not readable). Works before verification. */
 export async function myUploads(userId: string): Promise<Row[]> {
     const supabase = await createClient();

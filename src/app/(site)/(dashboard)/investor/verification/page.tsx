@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import UploadForm from "@/components/investor/UploadForm";
+import RequiredChecklist from "@/components/investor/RequiredChecklist";
+import { requiredTypes } from "@/lib/investments/investor/requiredDocuments";
 import { Empty } from "@/components/investor/Gate";
 import Table from "@/components/investments/admin/fa/Table";
 import { adminPreview } from "@/components/investor/Gate";
-import { getInvestorSession, myUploads } from "@/lib/investments/investor/server";
+import { getInvestorSession, myCategory, myUploads } from "@/lib/investments/investor/server";
 import { VERIFICATION_COPY } from "@/lib/investments/investor/state";
 import { INVESTOR_UPLOAD_LABEL, canOfferUpload, uploadStatusCopy, type InvestorUploadType } from "@/lib/investments/investor/uploads";
 import { fmtBytes, fmtDateTime } from "@/lib/investments/format";
@@ -25,15 +27,16 @@ export default async function VerificationPage() {
     if (s.state.kind === "not_linked") return <Empty title="No investor profile yet"><p>This login is not linked to an investor profile. Investor access is by invitation.</p><p><Link className="text-terminal-emerald" href="/investments">About the fund</Link></p></Empty>;
 
     const profile = s.state.profile;
-    const uploads = await myUploads(s.userId);
+    const [uploads, category] = await Promise.all([myUploads(s.userId), myCategory(s.userId)]);
     return (
         <div className="space-y-5">
             <div>
                 <h1 className="text-2xl font-semibold tracking-[-0.03em] text-terminal-text">Verification</h1>
                 <p className="mt-1 text-xs text-terminal-muted">{profile.verification_status === "verified" ? "You are verified." : VERIFICATION_COPY[profile.verification_status] || "Your verification is not complete."} Documents you send here are reviewed by our team; nothing is shown to other investors.</p>
             </div>
+            <RequiredChecklist category={category} documents={uploads as never[]} />
             {canOfferUpload(profile.verification_status)
-                ? <UploadForm />
+                ? <UploadForm required={requiredTypes(category)} />
                 : <Empty title="Sending documents is closed"><p>Documents cannot be sent for this profile. Please contact us.</p></Empty>}
             <section className="space-y-2">
                 <h2 className="text-sm font-bold text-terminal-text">Documents you have sent</h2>
