@@ -3,7 +3,7 @@ import { NoAccess } from "@/components/investments/admin/NoAccess";
 import { Pill, Section } from "@/components/investments/admin/ui";
 import ActionButton from "@/components/investments/admin/fa/ActionButton";
 import ActionForm from "@/components/investments/admin/fa/ActionForm";
-import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
+import FundPicker, { FundModeNote } from "@/components/investments/admin/fa/FundPicker";
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { investorNames, listFeeAutoAttempts, listFeeCharges, listFeeRuns, listFeeTerms, listFunds, listNav, pageAccess, pickFund } from "@/lib/investments/services/reportService";
@@ -38,7 +38,7 @@ export default async function FeesPage({ searchParams }: { searchParams: Promise
     return (
         <div className="space-y-6">
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/fees" />
-            <SimulatedNote />
+            <FundModeNote />
             {stuck.length > 0 && (
                 <div role="status" className="rounded border border-amber-500/40 bg-amber-500/5 p-3 text-xs text-terminal-text">
                     <p className="font-medium">A fee draft could not be prepared automatically</p>

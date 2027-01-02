@@ -4,7 +4,7 @@ import { NoAccess } from "@/components/investments/admin/NoAccess";
 import { Pill, Section } from "@/components/investments/admin/ui";
 import ActionButton from "@/components/investments/admin/fa/ActionButton";
 import ActionForm from "@/components/investments/admin/fa/ActionForm";
-import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
+import FundPicker, { FundModeNote } from "@/components/investments/admin/fa/FundPicker";
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { listFunds, listFxRates, listInstruments, listBatches, listNav, pageAccess, pickFund } from "@/lib/investments/services/reportService";
@@ -27,7 +27,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
     return (
         <div className="space-y-6">
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/valuation" />
-            <SimulatedNote />
+            <FundModeNote />
             <Section title="Valuation batches">
                 <p className="mb-3 text-xs text-terminal-muted">Three different people: one prepares, one reviews, one approves. The database enforces it.</p>
                 <Table keyOf={(r) => r.id} rows={batches.data} empty="No valuation batches."

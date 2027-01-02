@@ -3,7 +3,7 @@ import { NoAccess } from "@/components/investments/admin/NoAccess";
 import { Pill, Section } from "@/components/investments/admin/ui";
 import ActionButton from "@/components/investments/admin/fa/ActionButton";
 import ActionForm from "@/components/investments/admin/fa/ActionForm";
-import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
+import FundPicker, { FundModeNote } from "@/components/investments/admin/fa/FundPicker";
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { listFunds, listHoldings, listInstruments, pageAccess, pickFund } from "@/lib/investments/services/reportService";
@@ -25,7 +25,7 @@ export default async function PortfolioPage({ searchParams }: { searchParams: Pr
     return (
         <div className="space-y-6">
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/portfolio" />
-            <SimulatedNote />
+            <FundModeNote />
             <Section title="Instruments">
                 <Table keyOf={(r) => r.id} rows={instruments.data} empty="No instruments."
                     cols={[{ h: "Name", render: (r) => r.name }, { h: "Type", render: (r) => r.instrument_type }, { h: "Currency", render: (r) => r.currency }, { h: "Identifier", render: (r) => r.identifier || "—" }, { h: "Active", render: (r) => (r.is_active ? "yes" : "no") },

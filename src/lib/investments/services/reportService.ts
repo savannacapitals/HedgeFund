@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getInvestmentAccess } from "../permissions/server";
 import { can } from "../permissions/investmentPermissions";
@@ -10,10 +11,21 @@ import { can } from "../permissions/investmentPermissions";
 export type Row = Record<string, any>;
 export interface Loaded<T = Row[]> { data: T; error: boolean }
 
+/** Tables whose rows are marked simulated or operational. */
+const MODE_TABLES = new Set(["capital_calls", "capital_receipts", "fund_interests", "fund_nav_records", "investor_commitments", "investor_fee_runs", "journal_entries", "portfolio_holdings", "redemption_requests", "subscription_requests", "unit_register_entries", "valuation_batches"]);
+
+/** Once a fund records real data, its lists show real records only. Rehearsal rows stay in the database, out of sight. */
+const fundIsOperational = cache(async (fund: string): Promise<boolean> => {
+    const supabase = await createClient();
+    const { data } = await supabase.from("funds").select("recording_mode").eq("id", fund).maybeSingle();
+    return data?.recording_mode === "operational";
+});
+
 async function read(table: string, cols: string, opts: { order?: [string, boolean]; limit?: number; eq?: Record<string, string> } = {}): Promise<Loaded> {
     const supabase = await createClient();
     let q: any = supabase.from(table).select(cols);
     for (const [k, v] of Object.entries(opts.eq || {})) q = q.eq(k, v);
+    if (MODE_TABLES.has(table) && opts.eq?.fund_id && (await fundIsOperational(opts.eq.fund_id))) q = q.eq("data_status", "operational");
     if (opts.order) q = q.order(opts.order[0], { ascending: opts.order[1] });
     const { data, error } = await q.limit(opts.limit ?? 200);
     return { data: (data as Row[]) || [], error: !!error };

@@ -4,7 +4,7 @@ import { NoAccess } from "@/components/investments/admin/NoAccess";
 import { Pill, Section } from "@/components/investments/admin/ui";
 import ActionButton from "@/components/investments/admin/fa/ActionButton";
 import ActionForm from "@/components/investments/admin/fa/ActionForm";
-import FundPicker, { SimulatedNote } from "@/components/investments/admin/fa/FundPicker";
+import FundPicker, { FundModeNote } from "@/components/investments/admin/fa/FundPicker";
 import Table from "@/components/investments/admin/fa/Table";
 import { can } from "@/lib/investments/permissions/investmentPermissions";
 import { listAccounts, listCurrencies, listFunds, listFxRates, listJournals, listPeriods, pageAccess, pickFund, todayUtc, trialBalance } from "@/lib/investments/services/reportService";
@@ -25,7 +25,7 @@ export default async function AccountingPage({ searchParams }: { searchParams: P
     return (
         <div className="space-y-6">
             <FundPicker funds={funds.data} current={fund.id} base="/admin/investments/accounting" />
-            <SimulatedNote />
+            <FundModeNote />
             <Section title="Accounting periods">
                 <Table keyOf={(r) => r.id} rows={periods.data} empty="No periods."
                     cols={[{ h: "Name", render: (r) => r.name }, { h: "From", render: (r) => r.start_date }, { h: "To", render: (r) => r.end_date }, { h: "Status", render: (r) => <Pill tone={r.status === "open" ? "good" : "neutral"}>{r.status}</Pill> },
@@ -51,7 +51,7 @@ export default async function AccountingPage({ searchParams }: { searchParams: P
             <Section title={`Trial balance as of ${todayUtc()}`}>
                 <Table keyOf={(r) => String(r.account_id)} rows={tb.data} empty={tb.error ? "Trial balance unavailable." : "No accounts."}
                     cols={[{ h: "Account", render: (r) => `${r.code} ${r.name}` }, { h: "Type", render: (r) => r.account_type }, { h: "Debit", align: "right", render: (r) => fmtDecimal(String(r.debit_total), 2) }, { h: "Credit", align: "right", render: (r) => fmtDecimal(String(r.credit_total), 2) }, { h: "Balance", align: "right", render: (r) => fmtDecimal(String(r.balance), 2) }]} />
-                <p className="mt-2 text-xs text-terminal-muted">Includes both simulated and operational entries while the fund is proposed. Figures from this report are rounded-xl for display.</p>
+                <p className="mt-2 text-xs text-terminal-muted">Figures from this report are rounded-xl for display.</p>
             </Section>
         </div>
     );

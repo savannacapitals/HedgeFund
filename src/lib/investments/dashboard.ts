@@ -64,10 +64,12 @@ export function navPoints(rows: { valuation_date?: any; nav?: any; nav_per_unit?
         .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 
-/** Data mode: operational if any published operational NAV exists, otherwise simulated. A request for a mode is honoured. */
-export function chooseMode(requested: string | undefined, publishedOperational: number): "simulated" | "operational" {
-    if (requested === "simulated" || requested === "operational") return requested;
-    return publishedOperational > 0 ? "operational" : "simulated";
+/**
+ * Which records a fund shows: the real ones once the fund is operational. A fund that has not been switched to
+ * operational recording yet (a newly created one) still shows its own rehearsal records, so nothing it holds is hidden.
+ */
+export function chooseMode(recordingMode: string | null | undefined): "simulated" | "operational" {
+    return recordingMode === "operational" ? "operational" : "simulated";
 }
 
 export interface AllocationSlice { type: string; value: string; percent: string | null; count: number }
